@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard interativo do Programa de Benefícios Institucionais do Conselho da Justiça Federal.">
+  <title>Programa de benefícios institucionais | CJF</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23002F6C'/%3E%3Cpath d='M32 9l11 11-11 11-11-11z' fill='white'/%3E%3Cpath d='M45 22l11 11-11 11-11-11z' fill='%23007A33'/%3E%3Cpath d='M19 22l11 11-11 11L8 33z' fill='%2397999F'/%3E%3Cpath d='M32 35l11 11-11 11-11-11z' fill='%234E87BB'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --azul: #002f6c;
+      --azul-escuro: #001f49;
+      --azul-claro: #eaf1f8;
+      --verde: #007a33;
+      --verde-claro: #e7f4ec;
+      --cinza: #97999f;
+      --cinza-100: #f5f6f7;
+      --cinza-200: #e4e7eb;
+      --cinza-500: #626a73;
+      --texto: #18212a;
+      --branco: #ffffff;
+      --alerta: #a56200;
+      --alerta-claro: #fff5df;
+      --erro: #9f2d2d;
+      --sombra: 0 18px 45px rgba(0, 47, 108, .10);
+      --raio: 18px;
+      --largura: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--texto);
+      background: #f1f3f6;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      z-index: 1000;
+      padding: 10px 14px;
+      color: var(--branco);
+      background: var(--azul);
+      border-radius: 8px;
+    }
+    .skip-link:focus { left: 8px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      background: rgba(0, 31, 73, .96);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      width: min(var(--largura), calc(100% - 36px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--branco);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      position: relative;
+      transform: rotate(45deg);
+    }
+    .brand-mark span { position: absolute; width: 15px; height: 15px; }
+    .brand-mark span:nth-child(1) { inset: 0 auto auto 0; background: var(--branco); }
+    .brand-mark span:nth-child(2) { inset: 0 0 auto auto; background: var(--verde); }
+    .brand-mark span:nth-child(3) { inset: auto auto 0 0; background: var(--cinza); }
+    .brand-mark span:nth-child(4) { inset: auto 0 0 auto; background: #4e87bb; }
+    .brand strong { display: block; font-size: .96rem; letter-spacing: .02em; }
+    .brand small { display: block; color: #c5d3e1; font-size: .72rem; }
+    .nav { display: flex; gap: 4px; overflow-x: auto; }
+    .nav a {
+      color: #dbe6f0;
+      text-decoration: none;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: .82rem;
+      white-space: nowrap;
+    }
+    .nav a:hover, .nav a:focus-visible { background: rgba(255,255,255,.10); color: #fff; outline: none; }
+
+    .hero {
+      color: var(--branco);
+      background: var(--azul);
+      position: relative;
+      overflow: hidden;
+      padding: 76px 0 68px;
+    }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      transform: rotate(45deg);
+      opacity: .16;
+    }
+    .hero::before { width: 310px; height: 310px; background: var(--verde); right: -110px; top: -125px; }
+    .hero::after { width: 190px; height: 190px; border: 32px solid #fff; right: 90px; bottom: -150px; }
+    .hero-inner {
+      width: min(var(--largura), calc(100% - 36px));
+      margin: 0 auto;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      font-size: clamp(2.35rem, 5vw, 4.75rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+      margin: 0;
+      max-width: 900px;
+    }
+    .hero-lead {
+      max-width: 900px;
+      color: #dbe6f0;
+      font-size: 1.34rem;
+      line-height: 1.6;
+      margin: 24px 0 0;
+    }
+    .hero-note {
+      border-top: 1px solid rgba(255,255,255,.25);
+      padding-top: 18px;
+    }
+    .hero-note strong { font-size: 1.02rem; display: block; margin-bottom: 8px; }
+    .hero-note p { color: #c8d7e6; font-size: .9rem; margin: 0; }
+
+    main { width: min(var(--largura), calc(100% - 36px)); margin: 0 auto; }
+    section { scroll-margin-top: 84px; }
+    .section { padding: 76px 0; }
+    .section + .section { border-top: 1px solid var(--cinza-200); }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(230px, .65fr) minmax(0, 1.35fr);
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+    h2 { margin: 0; font-size: clamp(2.05rem, 3.4vw, 3.2rem); line-height: 1.04; letter-spacing: -.035em; color: var(--azul-escuro); }
+    .section-intro { margin: 0; font-size: 1.24rem; line-height: 1.55; color: #303a44; max-width: 780px; }
+
+    .decision-strip {
+      margin-top: -30px;
+      position: relative;
+      z-index: 4;
+      background: var(--branco);
+      box-shadow: var(--sombra);
+      border-left: 6px solid var(--verde);
+      border-radius: var(--raio);
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+    .decision-strip strong { color: var(--azul); font-size: 1.08rem; }
+    .decision-strip p { margin: 4px 0 0; color: var(--cinza-500); }
+    .decision-tag { color: var(--verde); background: var(--verde-claro); border: 1px solid #b8dec7; border-radius: 999px; padding: 7px 12px; font-size: .77rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .kpi-card {
+      min-height: 230px;
+      background: var(--branco);
+      border: 1px solid var(--cinza-200);
+      border-radius: var(--raio);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .kpi-card:hover { transform: translateY(-3px); border-color: #b6c9dc; box-shadow: 0 16px 38px rgba(0,47,108,.08); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .kpi-source { font-size: .72rem; font-weight: 800; color: var(--cinza-500); text-transform: uppercase; letter-spacing: .09em; }
+    .evidence {
+      font-size: .68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      border-radius: 999px;
+      padding: 5px 9px;
+      white-space: nowrap;
+    }
+    .evidence.strong { color: var(--verde); background: var(--verde-claro); }
+    .evidence.context { color: var(--azul); background: var(--azul-claro); }
+    .evidence.caution { color: var(--alerta); background: var(--alerta-claro); }
+    .kpi-value { color: var(--azul); font-size: clamp(2.2rem, 4vw, 3.7rem); line-height: 1; font-weight: 850; letter-spacing: -.05em; margin: 24px 0 10px; }
+    .kpi-title { font-weight: 750; line-height: 1.25; }
+    .kpi-foot { margin-top: auto; padding-top: 15px; font-size: .78rem; color: var(--cinza-500); border-top: 1px solid var(--cinza-200); }
+    .kpi-foot a { color: var(--azul); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .research-card {
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+      border-radius: var(--raio);
+      background: var(--branco);
+      border: 1px solid #cbd3dc;
+      box-shadow: 0 12px 34px rgba(0, 31, 73, .07);
+      position: relative;
+      overflow: hidden;
+    }
+    .motion-ready .research-card { opacity: 0; transform: translateY(30px) scale(.985); }
+    .motion-ready .research-card.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity .7s ease var(--reveal-delay, 0ms), transform .95s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0ms);
+    }
+    .research-card-dark {
+      color: var(--branco);
+      background: var(--azul-escuro);
+      border-color: var(--azul-escuro);
+    }
+    .research-card-dark h3,
+    .research-card-dark .research-kicker { color: var(--branco); }
+    .research-kicker {
+      color: var(--verde);
+      font-weight: 850;
+      font-size: .78rem;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .research-card h3 {
+      margin: 9px 0 25px;
+      color: var(--azul-escuro);
+      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      line-height: 1.16;
+      letter-spacing: -.025em;
+    }
+    .bar-chart { display: grid; gap: 18px; margin: 3px 0 26px; }
+    .scale-note { display: block; margin: -12px 0 15px; color: var(--cinza-500); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 1fr) minmax(130px, 1.3fr) 52px;
+      gap: 13px;
+      align-items: center;
+    }
+    .bar-label { font-size: 1rem; font-weight: 750; }
+    .bar-track { height: 17px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.17); position: relative; }
+    .bar-track i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #37a967, #74e3a0);
+      box-shadow: 0 0 22px rgba(116,227,160,.42);
+      transition: width 1.45s cubic-bezier(.16,1,.3,1) var(--bar-delay, 0ms);
+      position: relative;
+      overflow: hidden;
+    }
+    .bar-track i::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: translateX(-130%);
+    }
+    .research-card.is-visible .bar-track i::after { animation: shimmer 1s ease .9s both; }
+    .bar-row strong { font-size: 1.24rem; color: #a6efc1; font-variant-numeric: tabular-nums; }
+    .bar-chart.light .bar-track { background: #dce3ea; }
+    .bar-chart.light .bar-track i { background: linear-gradient(90deg, var(--azul), #3976ae); box-shadow: 0 0 20px rgba(0,47,108,.24); }
+    .bar-chart.light .bar-row strong { color: var(--azul); }
+    @keyframes shimmer { from { transform: translateX(-130%); } to { transform: translateX(350%); } }
+    .research-note { margin: auto 0 13px; color: #4a5662; font-size: .9rem; }
+    .research-card-dark .research-note { color: #c7d7e6; }
+    .research-source { color: var(--azul); font-size: .84rem; font-weight: 800; text-underline-offset: 4px; }
+    .research-card-dark .research-source { color: #9ed7b5; }
+    .steps-chart {
+      height: 190px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 44px;
+      padding: 12px 10px 0;
+      border-bottom: 2px solid #cbd3dc;
+      margin-bottom: 24px;
+    }
+    .steps-column { height: 100%; width: 126px; display: flex; flex-direction: column; align-items: center; justify-content: end; }
+    .steps-column strong { color: var(--azul); font-size: 1.75rem; margin-bottom: 7px; font-variant-numeric: tabular-nums; }
+    .steps-column small { min-height: 40px; margin-top: 8px; color: #414b55; font-size: .78rem; text-align: center; }
+    .steps-bar { display: block; width: 72px; height: 0; max-height: 105px; background: linear-gradient(180deg, #18a455, var(--verde)); border-radius: 8px 8px 0 0; box-shadow: 0 -8px 24px rgba(0,122,51,.22); transition: height 1.45s cubic-bezier(.16,1,.3,1) var(--bar-delay, 0ms); }
+    .steps-bar.secondary { background: var(--azul); }
+    .research-callout {
+      background: #e3ecf5;
+      border-color: #9db5cc;
+      justify-content: center;
+      grid-column: 1 / -1;
+      min-height: 280px;
+    }
+    .callout-number {
+      color: var(--azul);
+      font-weight: 900;
+      font-size: clamp(3.1rem, 6vw, 5.4rem);
+      line-height: .95;
+      letter-spacing: -.06em;
+      margin: 26px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .logic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: var(--branco); border: 1px solid var(--cinza-200); border-radius: var(--raio); overflow: hidden; }
+    .logic-step { padding: 26px 23px; position: relative; border-right: 1px solid var(--cinza-200); }
+    .logic-step:last-child { border-right: 0; }
+    .logic-step::after { content: "›"; position: absolute; right: -11px; top: 42%; z-index: 2; color: var(--verde); background: #fff; font-size: 2rem; line-height: 1; }
+    .logic-step:last-child::after { display: none; }
+    .logic-number { font-weight: 850; color: var(--verde); font-size: .82rem; }
+    .logic-step h3 { color: var(--azul); font-size: 1.05rem; margin: 9px 0 7px; }
+    .logic-step p { margin: 0; color: var(--cinza-500); font-size: .88rem; }
+
+    .category-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 26px;
+    }
+    .filter-btn {
+      border: 1px solid #cbd3dc;
+      background: var(--branco);
+      color: var(--azul);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: .92rem;
+      font-weight: 750;
+    }
+    .filter-btn:hover, .filter-btn:focus-visible { border-color: var(--azul); outline: none; }
+    .filter-btn.active { color: var(--branco); background: var(--azul); border-color: var(--azul); }
+
+    .company-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .company-card {
+      background: var(--branco);
+      border: 1px solid var(--cinza-200);
+      border-radius: var(--raio);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .company-card[hidden] { display: none; }
+    .company-header { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: start; }
+    .category-label { color: var(--verde); font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 850; }
+    .company-card h3 { color: var(--azul-escuro); font-size: 2rem; margin: 5px 0 0; letter-spacing: -.025em; }
+    .public-status { padding: 7px 10px; border-radius: 10px; font-size: .7rem; font-weight: 800; text-align: center; max-width: 140px; }
+    .public-status.yes { color: var(--verde); background: var(--verde-claro); }
+    .public-status.partial { color: var(--alerta); background: var(--alerta-claro); }
+    .public-status.none { color: #545b63; background: #edf0f2; }
+    .company-desc { color: #414b55; margin: 15px 0 18px; font-size: 1rem; }
+    .company-link {
+      align-self: flex-start;
+      color: var(--azul);
+      text-decoration: none;
+      font-size: .92rem;
+      font-weight: 800;
+      border-bottom: 2px solid #a8c0d7;
+      padding-bottom: 2px;
+    }
+    .company-link:hover { border-color: var(--verde); }
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+    .mini-panel { padding: 15px; border-radius: 13px; background: var(--cinza-100); }
+    .mini-panel h4 { margin: 0 0 8px; font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; }
+    .mini-panel.pro h4 { color: var(--verde); }
+    .mini-panel.con h4 { color: var(--erro); }
+    .mini-panel ul { margin: 0; padding-left: 17px; color: #414b55; font-size: .9rem; }
+    .mini-panel li + li { margin-top: 5px; }
+    .contract-box { margin-top: auto; padding-top: 18px; }
+    .contract-box strong { display: block; color: var(--azul); font-size: .82rem; margin-bottom: 5px; }
+    .contract-box p { margin: 0; font-size: .88rem; color: #414b55; }
+    .contract-box a { color: var(--azul); font-weight: 700; }
+    .compare-action {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--azul);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+    .compare-action input { accent-color: var(--verde); width: 17px; height: 17px; }
+
+    .compare-panel {
+      margin-top: 28px;
+      scroll-margin-top: 82px;
+      background: var(--azul-escuro);
+      color: #fff;
+      border-radius: var(--raio);
+      padding: 26px;
+    }
+    .compare-panel h3 { margin: 0; font-size: 1.65rem; }
+    .compare-panel > p { margin: 6px 0 18px; color: #d7e2ed; font-size: .95rem; }
+    .compare-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .compare-preset {
+      border: 1px solid rgba(255,255,255,.28);
+      color: #fff;
+      background: rgba(255,255,255,.07);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: .78rem;
+      font-weight: 750;
+    }
+    .compare-preset:hover, .compare-preset:focus-visible { background: var(--verde); border-color: var(--verde); }
+    .compare-empty { color: #c8d7e6; border: 1px dashed rgba(255,255,255,.3); border-radius: 12px; padding: 18px; text-align: center; }
+    .compare-table-wrap { overflow-x: auto; }
+    .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .86rem; }
+    .compare-table th, .compare-table td { padding: 14px; border-bottom: 1px solid rgba(255,255,255,.15); text-align: left; vertical-align: top; min-width: 225px; line-height: 1.48; }
+    .compare-table thead th { position: sticky; top: 0; color: #fff; background: #073464; font-size: .95rem; }
+    .compare-table thead th:first-child { min-width: 155px; }
+    .compare-table tbody th { min-width: 155px; color: #9ed7b5; font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; background: rgba(255,255,255,.035); }
+    .compare-table td strong { color: #fff; }
+    .compare-table a { color: #9ed7b5; font-weight: 750; text-underline-offset: 3px; }
+    .compare-note { margin-top: 14px; color: #b9cadb; font-size: .76rem; }
+
+    .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .phase { background: var(--branco); border-radius: 14px; border-top: 5px solid var(--azul); padding: 20px; }
+    .phase:nth-child(2) { border-color: #2d6093; }
+    .phase:nth-child(3) { border-color: var(--verde); }
+    .phase:nth-child(4) { border-color: var(--cinza); }
+    .phase small { color: var(--cinza-500); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .phase h3 { color: var(--azul); margin: 8px 0; font-size: 1.05rem; }
+    .phase p { color: var(--cinza-500); font-size: .84rem; margin: 0; }
+
+    .criteria-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .criterion { background: #fff; border: 1px solid var(--cinza-200); border-radius: 13px; padding: 18px; }
+    .criterion strong { color: var(--azul); display: block; margin-bottom: 6px; }
+    .criterion p { color: var(--cinza-500); margin: 0; font-size: .84rem; }
+
+    .sources-box { background: #eef2f6; border-radius: var(--raio); padding: 30px; }
+    .sources-box h3 { margin: 0 0 15px; color: var(--azul); }
+    .sources-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px 24px; margin: 0; padding-left: 21px; }
+    .sources-list li { color: var(--cinza-500); font-size: .82rem; }
+    .sources-list a { color: var(--azul); text-underline-offset: 3px; }
+    .method-note { margin: 18px 0 0; color: var(--cinza-500); font-size: .78rem; }
+
+    footer { margin-top: 30px; background: var(--azul-escuro); color: #c8d7e6; }
+    .footer-inner { width: min(var(--largura), calc(100% - 36px)); margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; padding: 26px 0; font-size: .78rem; }
+    .footer-inner a { color: #fff; }
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--verde);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(0,122,51,.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; }
+    :focus-visible { outline: 3px solid #f2bf4b; outline-offset: 3px; }
+
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .hero-inner, .section-head { grid-template-columns: 1fr; gap: 24px; }
+      .hero-note { max-width: 650px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .research-grid { grid-template-columns: 1fr; }
+      .logic-grid, .roadmap { grid-template-columns: repeat(2, 1fr); }
+      .logic-step:nth-child(2) { border-right: 0; }
+      .logic-step:nth-child(2)::after { display: none; }
+      .logic-step:nth-child(-n+2) { border-bottom: 1px solid var(--cinza-200); }
+      .company-grid { grid-template-columns: 1fr; }
+      .criteria-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 54px 0 58px; }
+      h1 { font-size: 2.7rem; }
+      .decision-strip { grid-template-columns: 1fr; padding: 22px; }
+      .decision-tag { justify-self: start; }
+      .section { padding: 58px 0; }
+      .research-card { padding: 23px; min-height: 390px; }
+      .bar-row { grid-template-columns: 1fr 48px; gap: 8px 12px; }
+      .bar-label { grid-column: 1 / -1; }
+      .steps-chart { gap: 24px; }
+      .steps-column { width: 110px; }
+      .kpi-grid, .logic-grid, .roadmap, .criteria-grid, .sources-list { grid-template-columns: 1fr; }
+      .logic-step { border-right: 0; border-bottom: 1px solid var(--cinza-200); }
+      .logic-step::after { display: none; }
+      .logic-step:last-child { border-bottom: 0; }
+      .pros-cons { grid-template-columns: 1fr; }
+      .company-card { min-height: auto; padding: 21px; }
+      .company-header { grid-template-columns: 1fr; }
+      .public-status { justify-self: start; }
+      .footer-inner { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+      .motion-ready .research-card { opacity: 1 !important; transform: none !important; }
+    }
+    @media print {
+      .topbar, .category-controls, .compare-action, .compare-panel, .back-top { display: none !important; }
+      body { background: #fff; }
+      .hero { padding: 35px 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .decision-strip { margin-top: 20px; box-shadow: none; }
+      .section { padding: 32px 0; break-inside: avoid; }
+      .company-card, .kpi-card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Programa de benefícios institucionais do CJF">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span><strong>Programa de benefícios</strong><small>Conselho da Justiça Federal</small></span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#evidencias">Evidências</a>
+        <a href="#mercado">Empresas</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <h1>Programa de benefícios institucionais</h1>
+        <p class="hero-lead">Evidências e alternativas de mercado para ampliar atividade física, engajamento e capacidade para o trabalho no Conselho da Justiça Federal.</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="conteudo">
+
+    <section class="section" id="evidencias">
+      <div class="section-head">
+        <div><h2>Qualidade de vida também produz valor institucional</h2></div>
+        <p class="section-intro">Programas de promoção da saúde e incentivos à atividade física se associam a melhor capacidade para o trabalho, produtividade e presença.</p>
+      </div>
+
+      <div class="research-grid">
+        <article class="research-card research-card-dark">
+          <div class="research-kicker">Engajamento e desempenho</div>
+          <h3>Equipes mais engajadas apresentam resultados superiores</h3>
+          <div class="bar-chart" aria-label="Resultados associados a equipes altamente engajadas segundo a Gallup">
+            <div class="bar-row"><span class="bar-label">Menos absenteísmo</span><span class="bar-track"><i data-width="78"></i></span><strong class="count" data-value="78" data-suffix="%">0%</strong></div>
+            <div class="bar-row"><span class="bar-label">Menos incidentes de segurança</span><span class="bar-track"><i data-width="63"></i></span><strong class="count" data-value="63" data-suffix="%">0%</strong></div>
+            <div class="bar-row"><span class="bar-label">Mais produtividade</span><span class="bar-track"><i data-width="14"></i></span><strong class="count" data-value="14" data-suffix="%">0%</strong></div>
+          </div>
+          <p class="research-note">Diferenças medianas entre equipes dos quartis superior e inferior de engajamento. É associação organizacional, não efeito isolado de um benefício.</p>
+          <a class="research-source" href="https://www.gallup.com/q12-employee-engagement-survey/" target="_blank" rel="noopener">Gallup Q12 · mais de 3,3 milhões de trabalhadores ↗</a>
+        </article>
+
+        <article class="research-card">
+          <div class="research-kicker">Atividade física e retorno institucional</div>
+          <h3>Trabalhadores ativos apresentam menos faltas e menor custo assistencial</h3>
+          <small class="scale-note">Escalas próprias por indicador</small>
+          <div class="bar-chart light" aria-label="Associações entre atividade física, faltas e custos assistenciais resumidas pelo CDC">
+            <div class="bar-row"><span class="bar-label">Menos dias de ausência por ano</span><span class="bar-track"><i data-width="82"></i></span><strong class="count" data-value="4.1" data-decimals="1" data-prefix="−" data-suffix=" dias">0</strong></div>
+            <div class="bar-row"><span class="bar-label">Menor custo assistencial anual</span><span class="bar-track"><i data-width="50"></i></span><strong class="count" data-value="250" data-prefix="US$ ">0</strong></div>
+            <div class="bar-row"><span class="bar-label">Gasto associado à inatividade</span><span class="bar-track"><i data-width="36"></i></span><strong class="count" data-value="11.1" data-decimals="1" data-suffix="%">0%</strong></div>
+          </div>
+          <p class="research-note">Associações e casos organizacionais dos Estados Unidos. Não são projeções de economia para o CJF.</p>
+          <a class="research-source" href="https://www.cdc.gov/workplace-health-promotion/media/pdfs/2024/08/physicalactivity-employerguide-508.pdf" target="_blank" rel="noopener">Guia do CDC para empregadores · fontes e casos ↗</a>
+        </article>
+
+        <article class="research-card research-callout">
+          <div class="research-kicker">Custo humano e institucional</div>
+          <div class="callout-number"><span class="count" data-value="12">0</span> bilhões</div>
+          <h3>de dias de trabalho são perdidos por ano por ansiedade e depressão</h3>
+          <p class="research-note">Único dado de saúde mental mantido no painel. É uma estimativa global e não representa a realidade específica do CJF.</p>
+          <a class="research-source" href="https://www.who.int/teams/mental-health-and-substance-use/promotion-prevention/mental-health-in-the-workplace" target="_blank" rel="noopener">Organização Mundial da Saúde ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="mercado">
+      <div class="section-head">
+        <div><h2>Propostas organizadas por categoria</h2></div>
+        <p class="section-intro">Explore as empresas por categoria e compare até três alternativas.</p>
+      </div>
+      <div class="category-controls" role="group" aria-label="Filtrar empresas por categoria">
+        <button class="filter-btn active" data-filter="todas" aria-pressed="true">Todas</button>
+        <button class="filter-btn" data-filter="vantagens" aria-pressed="false">Clube de vantagens</button>
+        <button class="filter-btn" data-filter="bem-estar" aria-pressed="false">Bem-estar integrado</button>
+        <button class="filter-btn" data-filter="psicologica" aria-pressed="false">Saúde psicológica</button>
+        <button class="filter-btn" data-filter="medicamentos" aria-pressed="false">Medicamentos</button>
+      </div>
+
+      <div class="company-grid" id="companyGrid">
+        <article class="company-card" data-category="vantagens" data-company="Allya" data-role="Clube de vantagens" data-public="Credenciamento público comprovado" data-priority="Alta">
+          <div class="company-header"><div><span class="category-label">Clube de vantagens</span><h3>Allya</h3></div><span class="public-status yes">Setor público comprovado</span></div>
+          <p class="company-desc">Plataforma nacional de descontos em educação, cultura, lazer, farmácias, restaurantes, serviços e varejo.</p>
+          <a class="company-link" href="https://allya.com.br/" target="_blank" rel="noopener">Abrir página oficial ↗</a>
+          <div class="pros-cons">
+            <div class="mini-panel pro"><h4>Vantagens</h4><ul><li>Ampla variedade de categorias</li><li>Ganho rápido e adesão voluntária</li><li>Pagamento direto ao fornecedor</li></ul></div>
+            <div class="mini-panel con"><h4>Pontos de atenção</h4><ul><li>Descontos variam em qualidade</li><li>Rede útil em Brasília deve ser auditada</li><li>Exige gestão de reclamações</li></ul></div>
+          </div>
+          <div class="contract-box"><strong>Evidência pública</strong><p>Termo de Credenciamento nº 2/2019 com o Ministério da Economia para clube de descontos de servidores federais, sem transferência de recursos. <a href="https://transparencia.mpf.mp.br/conteudo/diarios-e-boletins/diario-oficial-da-uniao-1/2020/dou3_2020_01_02.pdf" target="_blank" rel="noopener">Ver DOU</a>.</p></div>
+          <label class="compare-action"><input type="checkbox" class="compare-check"> Comparar esta empresa</label>
+        </article>
+
+        <article class="company-card" data-category="vantagens" data-company="New Value" data-role="Clube de vantagens" data-public="Não localizado em fonte oficial" data-priority="Alta">
+          <div class="company-header"><div><span class="category-label">Clube de vantagens</span><h3>New Value</h3></div><span class="public-status none">Contrato não localizado</span></div>
+          <p class="company-desc">Clube nacional personalizável, com possibilidade de incluir parceiros próprios e vantagens regionais em uma identidade do CJF.</p>
+          <a class="company-link" href="https://www.newvalue.com.br/" target="_blank" rel="noopener">Abrir página oficial ↗</a>
+          <div class="pros-cons">
+            <div class="mini-panel pro"><h4>Vantagens</h4><ul><li>Personalização regional</li><li>Integra parceiros negociados pelo CJF</li><li>Organiza benefícios dispersos</li></ul></div>
+            <div class="mini-panel con"><h4>Pontos de atenção</h4><ul><li>Demanda governança interna</li><li>Rede local precisa ser comprovada</li><li>Experiência pública deve ser atestada</li></ul></div>
+          </div>
+          <div class="contract-box"><strong>Evidência pública</strong><p>Não foi localizado contrato com órgão público em fonte oficial na pesquisa aberta. Isso não demonstra inexistência; exige comprovação no ETP.</p></div>
+          <label class="compare-action"><input type="checkbox" class="compare-check"> Comparar esta empresa</label>
+        </article>
+
+        <article class="company-card" data-category="bem-estar" data-company="Wellhub" data-role="Bem-estar integrado" data-public="Contrato público comprovado" data-priority="Alta">
+          <div class="company-header"><div><span class="category-label">Bem-estar integrado</span><h3>Wellhub</h3></div><span class="public-status yes">Setor público comprovado</span></div>
+          <p class="company-desc">Rede de academias, estúdios e aplicativos para atividade física, meditação, nutrição, sono e apoio emocional.</p>
+          <a class="company-link" href="https://wellhub.com/pt-br/" target="_blank" rel="noopener">Abrir página oficial ↗</a>
+          <div class="pros-cons">
+            <div class="mini-panel pro"><h4>Vantagens</h4><ul><li>Cobertura nacional e digital</li><li>Diversidade de modalidades</li><li>Referências públicas robustas</li></ul></div>
+            <div class="mini-panel con"><h4>Pontos de atenção</h4><ul><li>Rede varia por faixa de plano</li><li>Pode haver custo ao usuário</li><li>Baixa ativação gera ociosidade</li></ul></div>
+          </div>
+          <div class="contract-box"><strong>Evidência pública</strong><p>Contrato Administrativo nº 1/2026 do Ministério da Cultura, valor inicial de R$ 879.712,00 e vigência até janeiro de 2028. <a href="https://www.gov.br/cultura/pt-br/acesso-a-informacao/licitacoes-e-contratos/contratos1/2026/contrato-administrativo-no-1-2026-2013-gpbr-participacoes-ltda" target="_blank" rel="noopener">Ver contrato</a>.</p></div>
+          <label class="compare-action"><input type="checkbox" class="compare-check"> Comparar esta empresa</label>
+        </article>
+
+        <article class="company-card" data-category="bem-estar" data-company="TotalPass" data-role="Bem-estar integrado" data-public="Contratos públicos comprovados" data-priority="Alta">
+          <div class="company-header"><div><span class="category-label">Bem-estar integrado</span><h3>TotalPass</h3></div><span class="public-status yes">Setor público comprovado</span></div>
+          <p class="company-desc">Rede de academias e estúdios com recursos digitais de terapia, meditação e nutrição, concorrente direta da Wellhub.</p>
+          <a class="company-link" href="https://www.totalpass.com/br/corporativo/" target="_blank" rel="noopener">Abrir página oficial ↗</a>
+          <div class="pros-cons">
+            <div class="mini-panel pro"><h4>Vantagens</h4><ul><li>Forte presença declarada no DF</li><li>Variedade de modalidades</li><li>Contratações públicas recentes</li></ul></div>
+            <div class="mini-panel con"><h4>Pontos de atenção</h4><ul><li>Serviços variam conforme o plano</li><li>Custo total exige simulação</li><li>Risco de duplicidade de serviços</li></ul></div>
+          </div>
+          <div class="contract-box"><strong>Evidência pública</strong><p>Contratação pelo Coren-BA em 2025, valor global informado de R$ 28.728,00, e pela Câmara de Três Corações/MG em 2026. <a href="https://www.coren-ba.gov.br/contratacao-direta-dispensa-no15-2025-plataforma-digital-de-saude-e-bem-estar/" target="_blank" rel="noopener">Ver Coren-BA</a>.</p></div>
+          <label class="compare-action"><input type="checkbox" class="compare-check"> Comparar esta empresa</label>
+        </article>
+
+        <article class="company-card" data-category="psicologica" data-company="orienteme" data-role="Saúde psicológica e organizacional" data-public="Não localizado em fonte oficial" data-priority="Condicionada">
+          <div class="company-header"><div><span class="category-label">Saúde psicológica e organizacional</span><h3>orienteme</h3></div><span class="public-status none">Contrato não localizado</span></div>
+          <p class="company-desc">Plataforma corporativa com psicologia, nutrição, orientação física, capacitação e leitura agregada de riscos psicossociais.</p>
+          <a class="company-link" href="https://orienteme.com.br/plataforma-de-saude-corporativa-orienteme/" target="_blank" rel="noopener">Abrir página oficial ↗</a>
+          <div class="pros-cons">
+            <div class="mini-panel pro"><h4>Vantagens</h4><ul><li>Atua além da atividade física</li><li>Apoia gestores e segurança psicológica</li><li>Permite diagnóstico agregado</li></ul></div>
+            <div class="mini-panel con"><h4>Pontos de atenção</h4><ul><li>Trata dados sensíveis</li><li>Pode duplicar terapia existente</li><li>Não substitui mudanças organizacionais</li></ul></div>
+          </div>
+          <div class="contract-box"><strong>Evidência pública</strong><p>Não foi localizado contrato com órgão público em fonte oficial. O ETP deve exigir atestados, governança clínica e comprovação de experiência comparável.</p></div>
+          <label class="compare-action"><input type="checkbox" class="compare-check"> Comparar esta empresa</label>
+        </article>
+
+        <article class="company-card" data-category="medicamentos" data-company="Vidalink" data-role="Benefício em medicamentos" data-public="Relação pública parcial" data-priority="Posterior">
+          <div class="company-header"><div><span class="category-label">Benefício em medicamentos</span><h3>Vidalink</h3></div><span class="public-status partial">Evidência pública parcial</span></div>
+          <p class="company-desc">Benefício em medicamentos por rede credenciada, compra on-line, subsídio e reembolso, conforme o desenho contratado.</p>
+          <a class="company-link" href="https://vidalink.com.br/" target="_blank" rel="noopener">Abrir página oficial ↗</a>
+          <div class="pros-cons">
+            <div class="mini-panel pro"><h4>Vantagens</h4><ul><li>Rede nacional de farmácias</li><li>Reduz desembolso do usuário</li><li>Regras de cobertura configuráveis</li></ul></div>
+            <div class="mini-panel con"><h4>Pontos de atenção</h4><ul><li>Impacto financeiro incerto</li><li>Alto risco de sobreposição</li><li>Dados revelam condições de saúde</li></ul></div>
+          </div>
+          <div class="contract-box"><strong>Evidência pública</strong><p>Foi localizada cooperação técnica de 2024 com a Universidade Municipal de São Caetano do Sul. Não equivale a contrato de benefício corporativo para servidores. <a href="https://cultura.saocaetanodosul.sp.gov.br/storage/uploads/Oh8fx3aDlFl1sATgo05u98xQbzAwJVBNeJv55awi.pdf" target="_blank" rel="noopener">Ver publicação</a>.</p></div>
+          <label class="compare-action"><input type="checkbox" class="compare-check"> Comparar esta empresa</label>
+        </article>
+      </div>
+
+      <div class="compare-panel" id="comparePanel" aria-live="polite">
+        <h3>Comparador detalhado</h3>
+        <p>Compare até três propostas por preço público, rede, experiência digital, diferencial e relação custo-benefício.</p>
+        <div class="compare-presets" aria-label="Comparações sugeridas">
+          <button class="compare-preset" type="button" data-companies="Wellhub,TotalPass">Wellhub × TotalPass</button>
+          <button class="compare-preset" type="button" data-companies="Allya,New Value">Allya × New Value</button>
+          <button class="compare-preset" type="button" data-companies="orienteme,Vidalink">Soluções complementares</button>
+          <button class="compare-preset" type="button" data-companies="">Limpar seleção</button>
+        </div>
+        <div id="compareContent" class="compare-empty">Nenhuma empresa selecionada.</div>
+        <div class="compare-note">Preços ao colaborador e condições podem variar conforme a negociação institucional. A comparação não substitui cotação formal nem validação da rede disponível em Brasília.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>Programa de benefícios institucionais · Painel exploratório para apoio à decisão · 8 de outubro de 2026</span>
+      <span>Paleta baseada no <a href="https://www.cjf.jus.br/cjf/identidade-visual-1/ManualdeIdentidadeJustiaFederal.pdf" target="_blank" rel="noopener">Manual de Identidade Visual da Justiça Federal</a></span>
+    </div>
+  </footer>
+  <button class="back-top" id="backTop" aria-label="Voltar ao início">↑</button>
+
+  <script>
+    document.documentElement.classList.add('motion-ready');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const researchCards = [...document.querySelectorAll('.research-card')];
+
+    function formatNumber(value, decimals) {
+      return new Intl.NumberFormat('pt-BR', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(value);
+    }
+
+    function animateCount(element) {
+      if (element.dataset.animated === 'true') return;
+      element.dataset.animated = 'true';
+      const target = Number(element.dataset.value || 0);
+      const decimals = Number(element.dataset.decimals || 0);
+      const prefix = element.dataset.prefix || '';
+      const suffix = element.dataset.suffix || '';
+      const duration = reducedMotion ? 0 : 1450;
+      const start = performance.now();
+
+      function update(now) {
+        const progress = duration === 0 ? 1 : Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        element.textContent = `${prefix}${formatNumber(target * eased, decimals)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function revealResearchCard(card, index) {
+      card.style.setProperty('--reveal-delay', reducedMotion ? '0ms' : `${index * 90}ms`);
+      card.classList.add('is-visible');
+      card.querySelectorAll('.bar-track i').forEach((bar, barIndex) => {
+        bar.style.setProperty('--bar-delay', reducedMotion ? '0ms' : `${260 + barIndex * 150}ms`);
+        requestAnimationFrame(() => { bar.style.width = `${bar.dataset.width}%`; });
+      });
+      card.querySelectorAll('.steps-bar').forEach((bar, barIndex) => {
+        bar.style.setProperty('--bar-delay', reducedMotion ? '0ms' : `${260 + barIndex * 160}ms`);
+        requestAnimationFrame(() => { bar.style.height = `${bar.dataset.height}%`; });
+      });
+      card.querySelectorAll('.count').forEach(animateCount);
+    }
+
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const researchObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const index = researchCards.indexOf(entry.target);
+          revealResearchCard(entry.target, index);
+          researchObserver.unobserve(entry.target);
+        });
+      }, { threshold: .22 });
+      researchCards.forEach(card => researchObserver.observe(card));
+    } else {
+      researchCards.forEach(revealResearchCard);
+    }
+
+    const filterButtons = [...document.querySelectorAll('.filter-btn')];
+    const cards = [...document.querySelectorAll('.company-card')];
+    const compareChecks = [...document.querySelectorAll('.compare-check')];
+    const compareContent = document.getElementById('compareContent');
+    const comparePresetButtons = [...document.querySelectorAll('.compare-preset')];
+
+    const companyProfiles = {
+      'Allya': {
+        category: 'Clube de vantagens',
+        focus: 'Economia cotidiana em educação, lazer, farmácias, restaurantes, serviços e varejo.',
+        price: 'Preço corporativo sob cotação. Não foi localizada tabela pública atual comparável.',
+        network: 'Mais de 30 mil parceiros físicos e on-line. Exemplos divulgados: Raia, Drogasil, Pague Menos, Cinemark, Estácio, Alura, China in Box e Gendai.',
+        digital: 'Aplicativo e web, geolocalização, indicação de parceiros, campanhas prontas e painel administrativo.',
+        online: 'Sim. Ofertas de e-commerce, educação, delivery e outros serviços digitais. Não é uma plataforma de treinos.',
+        costBenefit: 'Potencialmente alta para benefício amplo e de implantação simples, sem subsídio direto ao consumo. Deve ser validada pela economia real e pelo uso em Brasília.',
+        differentiator: 'Escala nacional, contratação a partir de cinco vidas e inclusão dos convênios já mantidos pela organização.',
+        attention: 'Auditar se os descontos superam promoções abertas ao público e medir parceiros realmente úteis no Distrito Federal.',
+        publicEvidence: 'Credenciamento público federal localizado, sem transferência direta de recursos aos usuários.',
+        source: 'https://allya.com.br/',
+        sourceLabel: 'Página oficial'
+      },
+      'New Value': {
+        category: 'Clube de vantagens',
+        focus: 'Clube personalizável para reunir descontos nacionais, parceiros locais e benefícios também extensíveis à família.',
+        price: 'Preço corporativo sob cotação. A empresa oferece teste gratuito de 10 dias, mas não publica mensalidade comparável.',
+        network: 'Quantidade total de parceiros não divulgada na página consultada. Categorias: alimentação, fitness, cultura, turismo, pets e compras.',
+        digital: 'Aplicativo para usuários e painel administrativo para gestão da equipe e dos benefícios.',
+        online: 'Sim. Benefícios e contratação são acessíveis pelo aplicativo; não oferece atividade física digital própria.',
+        costBenefit: 'Pode ser alta quando a personalização local for decisiva. A falta de dados públicos sobre rede e preço aumenta a necessidade de prova prática.',
+        differentiator: 'Personalização do Clube CJF, extensão familiar e período de teste para avaliar experiência e relevância das ofertas.',
+        attention: 'Exigir demonstração da rede ativa em Brasília, volume de resgates e referências de organizações públicas.',
+        publicEvidence: 'Contrato público equivalente não localizado em fonte oficial na pesquisa aberta.',
+        source: 'https://www.newvalue.com.br/',
+        sourceLabel: 'Página oficial'
+      },
+      'Wellhub': {
+        category: 'Bem-estar integrado',
+        focus: 'Atividade física presencial e digital, nutrição, sono e aplicativos de bem-estar em uma assinatura.',
+        price: 'Colaborador: R$ 0 a R$ 779,99/mês nos 11 planos publicados. Preço institucional depende do número de elegíveis e dos serviços contratados.',
+        network: 'Mais de 40 mil academias e estúdios no Brasil e presença declarada em mais de 2.100 municípios. Exemplos: Bodytech, Bluefit, Cia Athletica, Selfit, Pure Pilates e Pratique.',
+        digital: 'De 11 a 72 aplicativos conforme o plano, incluindo Strava, Apple Fitness+, Headspace, MyFitnessPal e Trainiac.',
+        online: 'Treinos sob demanda, aulas, personal on-line e aplicativos de atividade física, nutrição e sono.',
+        costBenefit: 'Alta quando capilaridade, variedade digital e redes premium forem prioritárias. O valor depende da combinação entre licença institucional, plano escolhido e adesão.',
+        differentiator: 'Maior diversidade digital e redes premium exclusivas divulgadas, além de check-in internacional em países atendidos.',
+        attention: 'A rede muda por faixa de plano. Confirmar unidades úteis em Brasília e evitar pagar por elegíveis sem adesão.',
+        publicEvidence: 'Contrato do Ministério da Cultura e outras referências públicas já comprovadas no levantamento.',
+        source: 'https://wellhub.com/pt-br/plans-pricing/',
+        sourceLabel: 'Planos e preços'
+      },
+      'TotalPass': {
+        category: 'Bem-estar integrado',
+        focus: 'Academias, estúdios e serviços digitais com integração direta ao ecossistema Smart Fit.',
+        price: 'Colaborador: R$ 0 a R$ 699,90/mês nos planos publicados. Valores e serviços podem variar conforme a negociação institucional.',
+        network: 'De mais de 2 mil a mais de 40 mil academias e parceiros, conforme o plano. Toda a rede Smart Fit aparece a partir do TP2; Bio Ritmo e espaços premium nos planos superiores.',
+        digital: 'Aplicativo TotalPass, Queima Diária, Positiv, Nutri+, GymRats Pro e Smart Fit Coach, conforme o plano.',
+        online: 'Treinos, desafios, nutrição e personal on-line. Planos superiores incluem serviços médicos remotos que podem ser excluídos do escopo do CJF.',
+        costBenefit: 'Alta se a rede Smart Fit e a tabela de entrada mais transparente atenderem ao público. Comparar custo do plano útil, não apenas o plano inicial.',
+        differentiator: 'Integração com toda a rede Smart Fit em faixas intermediárias e preços públicos claros para o colaborador.',
+        attention: 'Separar no ETP os serviços desejados dos serviços fora do escopo e verificar a rede real por plano no Distrito Federal.',
+        publicEvidence: 'Contratações pelo Coren-BA e pela Câmara de Três Corações foram localizadas.',
+        source: 'https://www.totalpass.com/br/planos/',
+        sourceLabel: 'Planos e preços'
+      },
+      'orienteme': {
+        category: 'Saúde psicológica e organizacional',
+        focus: 'Atendimento digital em psicologia, nutrição e orientação física, com riscos psicossociais, NR-1 e dados agregados.',
+        price: 'Página pública lista R$ 359 por usuário no pacote de 4 videochamadas e R$ 499 no de 6. Grandes bases recebem proposta personalizada.',
+        network: 'Não utiliza rede de academias. Atua com profissionais on-line, ações presenciais e suporte emergencial.',
+        digital: 'Aplicativos iOS e Android, acesso web, videochamada, mensagens, conteúdos e portal corporativo com indicadores.',
+        online: 'É o núcleo da oferta: sessões on-line, trilhas, campanhas, palestras e orientação física remota.',
+        costBenefit: 'Condicionada à existência de lacuna não atendida pelas plataformas integradas. É mais cara por usuário, mas entrega profundidade clínica e gestão organizacional.',
+        differentiator: 'Combina atendimento, engajamento, consultoria NR-1 e painel de riscos psicossociais em uma mesma solução.',
+        attention: 'Evitar duplicidade com terapia existente e proteger prontuários, diagnósticos e pequenos grupos contra reidentificação.',
+        publicEvidence: 'Contrato público equivalente não localizado em fonte oficial na pesquisa aberta.',
+        source: 'https://orienteme.com.br/para-empresas/',
+        sourceLabel: 'Planos para empresas'
+      },
+      'Vidalink': {
+        category: 'Benefício em medicamentos',
+        focus: 'Subsídio ou coparticipação em medicamentos prescritos, com saldo, regras de cobertura e reembolso.',
+        price: 'Preço atual sob cotação, conforme número de vidas, saldo mensal, cobertura e coparticipação. Não há tabela pública vigente comparável.',
+        network: 'Mais de 25 mil farmácias físicas e on-line, incluindo Raia e Drogasil, com reembolso fora da rede quando previsto.',
+        digital: 'Aplicativo com cartão virtual, saldo, limites, geolocalização, envio de receita e solicitação de reembolso.',
+        online: 'Compra em farmácias on-line parceiras e gestão integral pelo app. Academia e outros serviços são complementos opcionais.',
+        costBenefit: 'Condicionada a uma lacuna comprovada. Gera valor financeiro direto ao usuário, mas pode elevar custo institucional e sobrepor benefícios já existentes.',
+        differentiator: 'Não oferece apenas desconto: permite saldo subsidiado e política configurável de medicamentos, titulares e dependentes.',
+        attention: 'Exige fundamento normativo, orçamento, proteção reforçada dos dados de saúde e análise de sobreposição.',
+        publicEvidence: 'Foi localizada parceria com universidade pública, mas não contratação equivalente ao benefício proposto.',
+        source: 'https://vidalink.com.br/blog/plano-de-medicamentos-para-empresas/',
+        sourceLabel: 'Como funciona o plano'
+      }
+    };
+
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        cards.forEach(card => {
+          card.hidden = filter !== 'todas' && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    compareChecks.forEach(check => {
+      check.addEventListener('change', event => {
+        const selected = compareChecks.filter(item => item.checked);
+        if (selected.length > 3) {
+          event.target.checked = false;
+          window.alert('Selecione no máximo três empresas para manter a comparação legível.');
+        }
+        renderComparison();
+      });
+    });
+
+    comparePresetButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const names = button.dataset.companies ? button.dataset.companies.split(',') : [];
+        compareChecks.forEach(check => {
+          const card = check.closest('.company-card');
+          check.checked = names.includes(card.dataset.company);
+        });
+        renderComparison();
+        document.getElementById('comparePanel').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+
+    function renderComparison() {
+      const selectedCards = compareChecks
+        .filter(item => item.checked)
+        .map(item => item.closest('.company-card'));
+
+      if (!selectedCards.length) {
+        compareContent.className = 'compare-empty';
+        compareContent.textContent = 'Nenhuma empresa selecionada.';
+        return;
+      }
+
+      const rows = [
+        ['Categoria', 'category'],
+        ['Proposta central', 'focus'],
+        ['Referência de preço', 'price'],
+        ['Rede e exemplos', 'network'],
+        ['Aplicativo e dados', 'digital'],
+        ['Atividades on-line', 'online'],
+        ['Relação custo-benefício', 'costBenefit'],
+        ['Diferencial decisivo', 'differentiator'],
+        ['Principal atenção', 'attention'],
+        ['Experiência pública', 'publicEvidence']
+      ];
+      const header = selectedCards.map(card => {
+        const profile = companyProfiles[card.dataset.company];
+        return `<th scope="col"><strong>${escapeHtml(card.dataset.company)}</strong><br><a href="${escapeHtml(profile.source)}" target="_blank" rel="noopener">${escapeHtml(profile.sourceLabel)} ↗</a></th>`;
+      }).join('');
+      const body = rows.map(([label, key]) => {
+        const values = selectedCards.map(card => `<td>${escapeHtml(companyProfiles[card.dataset.company][key])}</td>`).join('');
+        return `<tr><th scope="row">${label}</th>${values}</tr>`;
+      }).join('');
+
+      compareContent.className = 'compare-table-wrap';
+      compareContent.innerHTML = `<table class="compare-table"><thead><tr><th scope="col">Critério</th>${header}</tr></thead><tbody>${body}</tbody></table>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>'"]/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+    }
+
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('visible', window.scrollY > 700), { passive: true });
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
