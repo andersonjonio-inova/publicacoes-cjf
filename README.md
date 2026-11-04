@@ -7,6 +7,11 @@
 - **Programa de benefícios institucionais do CJF, versão 4**: painel executivo, comparador em dez dimensões e propostas estruturadas por camadas.
 - Fonte canônica publicada: `index.html`.
 
+## Radar Gerencial
+
+- **Delegar para garantir continuidade**: versão web responsiva e interativa da edição 01 do Radar Gerencial.
+- Rota: [`radar-gerencial/delegacao/`](https://andersonjonio-inova.github.io/publicacoes-cjf/radar-gerencial/delegacao/).
+
 ## Atualização
 
 1. Atualizar a fonte canônica.
