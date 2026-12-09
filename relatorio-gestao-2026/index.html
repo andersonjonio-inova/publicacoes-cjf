@@ -258,10 +258,18 @@ details.ex>summary>span:first-of-type{flex:1}
 
 <style>
 /* Guia de preenchimento: um passo por parte do formulário, com o destino de cada informação no relatório. */
+/* A caixa abre junto ao bloco escolhido: a página rola até ele, o título e a orientação ficam iluminados e a caixa aponta para eles. */
+html{scrollbar-gutter:stable}
 html:has(dialog.gd[open]){overflow:hidden}
-dialog.gd{width:min(660px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 24px 70px rgb(0 0 0/.38)}
-dialog.gd[open]{display:flex;flex-direction:column;animation:gdIn .22s ease-out}
-dialog.gd::backdrop{background:rgb(0 18 45/.62)}
+dialog.gd{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden}
+dialog.gd[open]{display:block}
+dialog.gd::backdrop{background:transparent}
+.gdspot{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:14px;box-shadow:0 0 0 200vmax rgb(0 18 45/.62);pointer-events:none;transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.gdspot.on{outline:3px solid var(--g);outline-offset:2px}
+.gdcard{position:absolute;left:12px;top:12px;width:min(560px,calc(100% - 24px));display:flex;flex-direction:column;background:var(--paper);border-radius:16px;box-shadow:0 24px 70px rgb(0 0 0/.38);animation:gdIn .22s ease-out}
+.gdcard[data-seta]::before{content:"";position:absolute;left:var(--seta,44px);width:16px;height:16px;background:var(--paper);transform:translateX(-50%) rotate(45deg)}
+.gdcard[data-seta=cima]::before{top:-7px}
+.gdcard[data-seta=baixo]::before{bottom:-7px}
 .gdh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 0 22px}
 .gdk{font-size:13px;font-weight:700;color:var(--g);letter-spacing:.03em}
 .gdx{width:44px;height:44px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-size:26px;line-height:1;cursor:pointer;flex:none}
@@ -282,6 +290,7 @@ dialog.gd::backdrop{background:rgb(0 18 45/.62)}
 .gdr{background:var(--g2);border-left:4px solid var(--g);border-radius:8px;padding:11px 14px;font-size:15px;margin:0 0 14px}
 .gdr strong{display:block;color:var(--h);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
 .gdmt{font-weight:700;color:var(--h);font-size:15px;margin:0 0 8px}
+.gdmt span{font-weight:400;color:var(--mut)}
 .gdmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;list-style:none;margin:0 0 16px;padding:0}
 .gdmap button{width:100%;min-height:40px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
 .gdmap button:hover{border-color:var(--g);color:var(--g)}
@@ -292,11 +301,14 @@ dialog.gd::backdrop{background:rgb(0 18 45/.62)}
 @media(max-width:600px){.gdh{padding-left:16px}.gds{margin-inline:16px}.gdb{padding-inline:16px}.gdf{padding-inline:16px}.gdmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 </style>
 <dialog class="gd" id="guia" aria-labelledby="gdK">
+ <div class="gdspot" id="gdSpot" aria-hidden="true"></div>
+ <div class="gdcard" id="gdCard">
   <div class="gdh"><span class="gdk" id="gdK">Guia de preenchimento</span><button type="button" class="gdx" id="gdX" aria-label="Fechar o guia">×</button></div>
   <ol class="gds" id="gdS" aria-label="Passos do guia"></ol>
   <div class="gdb" id="gdB"></div>
   <p class="sr" id="gdLive" aria-live="polite"></p>
   <div class="gdf"><button type="button" class="btn sm x" id="gdSkip">Pular o guia</button><span class="sp"></span><button type="button" class="btn" id="gdPrev">Voltar</button><button type="button" class="btn pri" id="gdNext" autofocus>Próximo</button></div>
+ </div>
 </dialog>
 
 <script>
@@ -591,46 +603,46 @@ const GUIA=[
       "A barra no alto da página leva direto a cada bloco, e o botão <b>Como preencher</b> de cada bloco reabre este guia na parte certa."],
   relT:"Como o relatório é montado",
   rel:"Encerrado o prazo, as respostas viram um único documento: os destaques abastecem a mensagem do dirigente, as ações prioritárias são reunidas num quadro geral, as perspectivas para 2027 ganham uma seção própria e cada unidade tem o seu capítulo, na ordem do organograma."},
- {k:"Identificação",go:"b-id",goL:"Ir para a Identificação",t:"Identificação",
+ {k:"Identificação",go:"b-id",goL:"Preencher a Identificação",t:"Identificação",
   lead:"Quem responde e por qual unidade.",
   li:["Escolha a unidade na lista. Se a sua secretaria tiver subunidades, cada uma pode enviar o próprio relatório.",
       "Informe o responsável pelo preenchimento. Cargo, e-mail e telefone são opcionais e ajudam a equipe a tirar dúvidas.",
       "Escolhida a unidade, as ações do Plano de Gestão aparecem no bloco 1."],
   rel:"Aparece no início do documento da unidade, com o protocolo e a data do envio."},
- {k:"1 · Ações prioritárias",go:"b1",goL:"Ir para o bloco 1",t:"1 · Ações Prioritárias do Plano de Gestão",
+ {k:"1 · Ações prioritárias",go:"b1",ate:".dest",goL:"Preencher o bloco 1",t:"1 · Ações Prioritárias do Plano de Gestão",
   lead:"O centro do relatório: o que a unidade fez nas ações prioritárias do Plano de Gestão 2026–2028.",
   li:["Abra um eixo e marque as ações em que a unidade atuou entre agosto e dezembro. Para cada ação marcada abre-se uma ficha logo abaixo da lista.",
       "Na ficha, conte o que foi feito e registre os marcos com data, os resultados em números, os próximos passos e o processo SEI.",
       "Marcou por engano? Use <b>Desmarcar esta ação</b>: a ficha sai do envio.",
       "Iniciativas que não constam do Plano vão em <b>Outros programas e projetos</b>, no fim do bloco, com a origem da demanda."],
   rel:"Seção 1 do capítulo, organizada por eixo, com o quadro Data | Marco de cada ação. No relatório consolidado, um quadro geral mostra quais unidades informaram cada ação."},
- {k:"2 · Produtos",go:"b2",goL:"Ir para o bloco 2",t:"2 · Produtos",
+ {k:"2 · Produtos",go:"b2",goL:"Preencher o bloco 2",t:"2 · Produtos",
   lead:"As entregas concretas do período.",
   li:["Normativos, sistemas, painéis, eventos, cursos, publicações e contratações: insira um produto de cada vez.",
       "Informe o tipo e o mês de entrega e, se houver, a ação do Plano a que o produto se vincula, o processo SEI e um link."],
   rel:"Seção 2 do capítulo, em quadro com o produto, o tipo, a entrega, a ação, o processo SEI e o link."},
- {k:"3 · Parcerias",go:"b3",goL:"Ir para o bloco 3",t:"3 · Parcerias e relações externas",
+ {k:"3 · Parcerias",go:"b3",goL:"Preencher o bloco 3",t:"3 · Parcerias e relações externas",
   lead:"A atuação da unidade com outras instituições.",
   li:["Acordos, termos de cooperação, redes, visitas e articulações com TRFs, CNJ, STJ e organismos internacionais.",
       "Indique a natureza, a situação, o objeto e os resultados obtidos."],
   rel:"Seção 3 do capítulo, em quadro com cada parceria."},
- {k:"4 · Apresentação e destaques",go:"b4",goL:"Ir para o bloco 4",t:"4 · Apresentação e destaques",
+ {k:"4 · Apresentação e destaques",go:"b4",goL:"Preencher o bloco 4",t:"4 · Apresentação e destaques",
   lead:"Deixe este bloco para o fim: ele resume o que foi informado nos demais.",
   li:["<b>Apresentação</b>: até 3.000 caracteres sobre o que a unidade priorizou, as principais entregas e como o trabalho está organizado.",
       "<b>Destaques</b>: até três resultados, com até 2.000 caracteres cada. Escreva o resultado e o seu efeito, com número quando houver."],
   rel:"A apresentação abre o capítulo da unidade. Os destaques formam a seção 4 e abastecem a mensagem do dirigente."},
- {k:"5 · Perspectivas 2027",go:"b5",goL:"Ir para o bloco 5",t:"5 · Perspectivas para 2027",
+ {k:"5 · Perspectivas 2027",go:"b5",goL:"Preencher o bloco 5",t:"5 · Perspectivas para 2027",
   lead:"A visão de conjunto da unidade para o próximo ano.",
   li:["Registre cada frente de trabalho no formato “frente: o que se pretende”. Ex.: “Implantação do sistema nos TRFs: concluir a implantação em todos os tribunais.”",
       "Os próximos passos de cada ação continuam no bloco 1. Aqui entram as grandes frentes da unidade."],
   rel:"Seção 5 do capítulo. No relatório consolidado, as perspectivas de todas as unidades são reunidas numa seção própria."},
- {k:"6 · Anexos",go:"b6",goL:"Ir para o bloco 6",t:"6 · Anexos",
+ {k:"6 · Anexos",go:"b6",goL:"Preencher o bloco 6",t:"6 · Anexos",
   lead:"O material que ilustra e sustenta o que foi informado.",
   li:["<b>Fotos</b> do período, com legenda (o que, onde e quando) e crédito.",
       "A <b>planilha de gráficos e indicadores</b> e, para cada gráfico, uma descrição ligada à ação, ao projeto ou à parceria a que ele se refere.",
       "<b>Outros documentos</b> de apoio e <b>observações</b> para a equipe que consolida o relatório."],
   rel:"Seção 6 do capítulo: as fotos com legenda, os links dos arquivos e o quadro dos gráficos descritos. As observações aparecem no fim do capítulo."},
- {k:"Envio",t:"Enviar e guardar o protocolo",
+ {k:"Envio",alvo:"#enviar",t:"Enviar e guardar o protocolo",
   lead:"Quando terminar, use o botão <b>Enviar relatório</b>, no rodapé da página.",
   li:["Se faltar algum item obrigatório, o formulário avisa antes de enviar.",
       "Com muitas fotos, o envio pode levar alguns minutos. Não feche a página até ver o protocolo.",
@@ -638,39 +650,69 @@ const GUIA=[
   relT:"Dúvidas durante o preenchimento",
   rel:"O botão <b>Como preencher</b>, no alto de cada bloco, reabre este guia na parte correspondente."}
 ];
-const gd=$("#guia");let gi=0,gdAlvo=null;
+const gd=$("#guia"),gdCard=$("#gdCard"),gdSpot=$("#gdSpot");let gi=0,gdAlvo=null,gdY=0;
 function gdRender(anunciar){
   const s=GUIA[gi],n=GUIA.length;
   $("#gdK").textContent=`Guia de preenchimento · passo ${gi+1} de ${n}`;
   $("#gdS").innerHTML=GUIA.map((x,i)=>`<li><button type="button" data-gdi="${i}" aria-label="Passo ${i+1}: ${esc(x.k)}"${i===gi?' aria-current="step"':""}${i<gi?' class="done"':""}></button></li>`).join("");
   const c=document.createElement("div");c.className="gdc";
   c.innerHTML=`<h3>${esc(s.t)}</h3><p class="gdl">${s.lead}</p>`
-   +(s.map?`<p class="gdmt">As partes do formulário</p><ol class="gdmap">${GUIA.slice(1).map((x,i)=>`<li><button type="button" data-gdi="${i+1}">${esc(x.k)}</button></li>`).join("")}</ol>`:"")
+   +(s.map?`<p class="gdmt">As partes do formulário <span>· escolha uma para vê-la no formulário</span></p><ol class="gdmap">${GUIA.slice(1).map((x,i)=>`<li><button type="button" data-gdi="${i+1}">${esc(x.k)}</button></li>`).join("")}</ol>`:"")
    +`<ul class="gdli">${s.li.map(x=>`<li>${x}</li>`).join("")}</ul>`
    +`<div class="gdr"><strong>${esc(s.relT||"No relatório")}</strong>${s.rel}</div>`
-   +(s.go?`<p style="margin:0 0 8px"><button type="button" class="btn sm" data-gdgo="${s.go}">${esc(s.goL)} →</button></p>`:"");
+   +(s.go?`<p style="margin:0 0 8px"><button type="button" class="btn sm" data-gdgo>${esc(s.goL)} →</button></p>`:"");
   $("#gdB").replaceChildren(c);$("#gdB").scrollTop=0;
   $("#gdPrev").hidden=gi===0;$("#gdSkip").hidden=gi===n-1;$("#gdNext").textContent=gi===n-1?"Começar a preencher":"Próximo";
   if(anunciar)$("#gdLive").textContent=`Passo ${gi+1} de ${n}: ${s.t}`;
   if(gd.open&&!gd.contains(document.activeElement))$("#gdNext").focus();
 }
-function gdStep(i){gi=Math.max(0,Math.min(GUIA.length-1,i));gdRender(true)}
-function abrirGuia(i){gi=i||0;$("#gdLive").textContent="";gdRender(false);if(!gd.open)gd.showModal();$("#gdNext").focus()}
+/* Área iluminada do passo: o título do bloco até a orientação (ou o elemento indicado em "alvo"); com pouco espaço na tela, só o título. */
+function gdRect(s,curto){
+  if(s.alvo)return $(s.alvo).getBoundingClientRect();
+  const sec=document.getElementById(s.go),a=sec.getBoundingClientRect(),b=((!curto&&sec.querySelector(s.ate||".hint"))||sec.querySelector("h2")).getBoundingClientRect();
+  return{left:a.left,right:a.right,top:a.top,bottom:Math.min(b.bottom+(curto?6:14),a.bottom)}}
+/* Rola a página até o bloco do passo, ilumina-o e põe a caixa logo abaixo (ou acima, se faltar espaço), com a seta apontando para ele. */
+function gdPosiciona(rolar){
+  const s=GUIA[gi],vw=document.documentElement.clientWidth,vh=window.innerHeight,M=12,P=6,G=14;
+  gdCard.style.width=Math.min(560,vw-2*M)+"px";
+  if(!s.go&&!s.alvo){/* passo geral: caixa centralizada, sem foco */
+    Object.assign(gdSpot.style,{left:vw/2+"px",top:vh/2+"px",width:"0px",height:"0px"});gdSpot.classList.remove("on");gdCard.removeAttribute("data-seta");
+    gdCard.style.maxHeight=(vh-2*M)+"px";gdCard.style.left=(vw-gdCard.offsetWidth)/2+"px";gdCard.style.top=Math.max(M,(vh-gdCard.offsetHeight)/2)+"px";gdY=scrollY;return}
+  if(rolar&&s.go){const sec=document.getElementById(s.go),nav=$(".nav").getBoundingClientRect().height;window.scrollTo(0,Math.max(0,scrollY+sec.getBoundingClientRect().top-nav-G))}
+  gdY=scrollY;
+  let r=gdRect(s);if(!s.alvo&&vh-r.bottom-P-G-M<380)r=gdRect(s,true);
+  const sp={l:r.left-P,t:r.top-P,w:r.right-r.left+2*P,h:r.bottom-r.top+2*P};
+  Object.assign(gdSpot.style,{left:sp.l+"px",top:sp.t+"px",width:sp.w+"px",height:sp.h+"px"});gdSpot.classList.add("on");
+  const abaixo=vh-(sp.t+sp.h)-G-M,acima=sp.t-G-M,emBaixo=abaixo>=acima||abaixo>=320;
+  gdCard.style.maxHeight=Math.max(220,emBaixo?abaixo:acima)+"px";
+  const cw=gdCard.offsetWidth,ch=gdCard.offsetHeight,left=Math.min(Math.max(M,s.alvo?r.right-cw:r.left),vw-cw-M);
+  gdCard.style.left=left+"px";gdCard.style.top=(emBaixo?sp.t+sp.h+G:sp.t-G-ch)+"px";gdCard.dataset.seta=emBaixo?"cima":"baixo";
+  gdCard.style.setProperty("--seta",Math.min(Math.max(28,(s.alvo?(r.left+r.right)/2:r.left+44)-left),cw-28)+"px")}
+function gdStep(i){gi=Math.max(0,Math.min(GUIA.length-1,i));gdRender(true);gdPosiciona(true)}
+function abrirGuia(i){gi=i||0;$("#gdLive").textContent="";gdRender(false);if(!gd.open)gd.showModal();gdPosiciona(true);$("#gdNext").focus()}
+addEventListener("resize",()=>{if(gd.open)gdPosiciona(false)});
 gd.addEventListener("click",e=>{
   const p=e.target.closest("[data-gdi]");if(p){gdStep(+p.dataset.gdi);return}
-  const g=e.target.closest("[data-gdgo]");if(g){gdAlvo=g.dataset.gdgo;gd.close();return}
-  if(e.target===gd){const r=gd.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gd.close()}});/* clique no fundo, fora da caixa */
+  if(e.target.closest("[data-gdgo]")){gdAlvo="campo";gd.close();return}
+  if(e.target.closest(".gdcard"))return;
+  /* clique fora da caixa fecha o guia; no bloco iluminado, leva ao primeiro campo dele */
+  const r=gdSpot.getBoundingClientRect();if(gdSpot.classList.contains("on")&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)gdAlvo="campo";
+  gd.close()});
 gd.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&gi<GUIA.length-1){e.preventDefault();gdStep(gi+1)}else if(e.key==="ArrowLeft"&&gi>0){e.preventDefault();gdStep(gi-1)}});
-$("#gdNext").addEventListener("click",()=>{if(gi<GUIA.length-1)gdStep(gi+1);else{gdAlvo=$("#unidade").value?null:"b-id";gd.close()}});
+$("#gdNext").addEventListener("click",()=>{if(gi<GUIA.length-1)gdStep(gi+1);else{gdAlvo=$("#unidade").value?null:"inicio";gd.close()}});
 $("#gdPrev").addEventListener("click",()=>gdStep(gi-1));
 $("#gdSkip").addEventListener("click",()=>gd.close());
 $("#gdX").addEventListener("click",()=>gd.close());
+/* Ao fechar, a página fica no bloco mostrado pelo guia e o foco vai para ele (ou para o primeiro campo, em "Preencher"). */
 gd.addEventListener("close",()=>{
-  const id=gdAlvo;gdAlvo=null;if(!id)return;
-  setTimeout(()=>{const s=document.getElementById(id);if(!s)return;
-    const f=id==="b-id"&&!$("#unidade").value?$("#unidade"):s.querySelector("h2");
-    if(f.tagName==="H2")f.tabIndex=-1;
-    s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});f.focus({preventScroll:true})},0)});
+  const s=GUIA[gi];let alvo=gdAlvo;gdAlvo=null;
+  if(alvo==="campo"&&s.go==="b1"&&!$("#unidade").value)alvo="inicio";/* sem unidade, o bloco 1 ainda não tem ações */
+  setTimeout(()=>{
+    if(alvo==="inicio"){const sec=$("#b-id"),nav=$(".nav").getBoundingClientRect().height;window.scrollTo(0,Math.max(0,scrollY+sec.getBoundingClientRect().top-nav-14));$("#unidade").focus({preventScroll:true});return}
+    window.scrollTo(0,gdY);if(!s.go)return;
+    const sec=document.getElementById(s.go);
+    const f=(alvo==="campo"&&sec.querySelector("select,input:not([type=hidden]),textarea,details.ex>summary,button[data-add]"))||sec.querySelector("h2");
+    if(f.tagName==="H2")f.tabIndex=-1;f.focus({preventScroll:true})},0)});
 /* botão no cabeçalho e "Como preencher" em cada bloco */
 $("#gdOpen").hidden=false;$("#gdOpen").addEventListener("click",()=>abrirGuia(0));
 GUIA.forEach((x,i)=>{const s=x.go&&document.getElementById(x.go),h=s&&s.querySelector("h2");if(!h)return;
