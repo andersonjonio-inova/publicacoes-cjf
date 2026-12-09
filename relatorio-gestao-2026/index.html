@@ -316,10 +316,8 @@ const ACOES=[
 /* Modo de teste (?teste=1): só a unidade sintética TESTE, que o serviço marca e exclui do consolidado. */
 const TESTE=new URLSearchParams(location.search).get("teste")==="1";
 if(TESTE)UNITS.splice(0,UNITS.length,["Teste técnico",[["TESTE","Envio de teste — dados sintéticos"]]]);
-/* Código de acesso: chega no link do convite (…/#c=CJF-…), fica guardado neste navegador e sai da barra de endereço.
-   Depois do #, ele não é enviado ao servidor do GitHub Pages. */
-const CODIGO=(()=>{const k="cjf-relgestao-2026-codigo";let c="";try{c=(new URLSearchParams(location.hash.slice(1)).get("c")||"").trim().toUpperCase();
-  if(c){history.replaceState(null,"",location.pathname+location.search);localStorage.setItem(k,c)}else c=localStorage.getItem(k)||""}catch(e){}return c})();
+/* O envio não exige código de acesso; apaga o código guardado por versões anteriores do formulário. */
+try{localStorage.removeItem("cjf-relgestao-2026-codigo");if(/^#c=/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}
 const UNAME={},UMACRO={};UNITS.forEach(([g,us])=>us.forEach(([c,n])=>{UNAME[c]=n;UMACRO[c]=g}));
 const AMAP={};ACOES.forEach(a=>AMAP[a[0]]=a);
 const STATUS=["","Concluída","Em andamento — no prazo","Em andamento — com atraso","Não iniciada","Suspensa / cancelada","Sem atuação da unidade no período"];
@@ -333,7 +331,6 @@ const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const siglas=l=>l.map(c=>UNAME[c]?c:c).join(", ")||"—";
 if(!LIVE){$("#demoBar").classList.add("on");$("#enviar").textContent="Envio ainda não habilitado";}
-else if(!CODIGO){$("#demoBar .wrap").textContent="Para enviar, abra este formulário pelo link recebido no e-mail de convite: ele traz o código de acesso. Enquanto isso, o rascunho fica salvo neste navegador, sem os arquivos anexos.";$("#demoBar").classList.add("on")}
 else if(TESTE){$("#demoBar .wrap").textContent="Modo de teste: os envios usam a unidade sintética TESTE, ficam marcados como teste e não entram no relatório consolidado.";$("#demoBar").classList.add("on")}
 
 /* ---- seletor de unidades ---- */
@@ -490,17 +487,17 @@ const ov=$("#ov"),ovT=$("#ovT"),ovB=$("#ovBody"),bar=$("#ovProg i");
 function dlg(t,html,pct,close){ovT.textContent=t;ovB.innerHTML=html;bar.parentElement.style.display=pct==null?"none":"block";bar.style.width=(pct||0)+"%";$("#ovClose").hidden=!close;ov.classList.add("on")}
 $("#ovClose").addEventListener("click",()=>ov.classList.remove("on"));
 const call=async(fn,arg)=>{
-  if(IS_GAS)return new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](arg,CODIGO));
+  if(IS_GAS)return new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](arg));
   if(!API_URL)throw new Error("O recebimento de respostas ainda não foi habilitado. Nenhuma informação foi enviada.");
   // text/plain evita a pré-verificação CORS; o Apps Script responde com JSON
-  let r;try{r=await fetch(API_URL,{method:"POST",body:JSON.stringify({fn,arg,codigo:CODIGO}),redirect:"follow"})}
+  let r;try{r=await fetch(API_URL,{method:"POST",body:JSON.stringify({fn,arg}),redirect:"follow"})}
   catch(e){throw new Error("Não foi possível conectar ao serviço de recebimento. Verifique a conexão e tente de novo; nada foi confirmado como recebido.")}
   let j;try{j=await r.json()}catch(e){throw new Error("Resposta inesperada do servidor ("+r.status+").")}
   if(!j.ok)throw new Error(j.erro||"Falha no envio.");return j.resultado};
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(f)});
 function shrink(f){return new Promise(ok=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type)){b64(f).then(d=>ok({data:d,mime:f.type,name:f.name}));return}
   const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);ok({data:c.toDataURL("image/jpeg",.84).split(",")[1],mime:"image/jpeg",name:f.name.replace(/\.\w+$/,"")+".jpg"})};img.onerror=()=>b64(f).then(d=>ok({data:d,mime:f.type,name:f.name}));img.src=URL.createObjectURL(f)})}
-function validate(p){const e=[];if(!p.unidade.sigla)e.push("Escolha a unidade.");if(LIVE&&!CODIGO)e.push("Abra o formulário pelo link do e-mail de convite: ele traz o código de acesso.");if(!p.identificacao.responsavel)e.push("Informe o responsável pelo preenchimento.");
+function validate(p){const e=[];if(!p.unidade.sigla)e.push("Escolha a unidade.");if(!p.identificacao.responsavel)e.push("Informe o responsável pelo preenchimento.");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.identificacao.email))e.push("Informe um e-mail válido.");
   p.destaques.forEach((d,i)=>{if(!d)e.push(`Escreva o destaque ${i+1}.`)});
   $$("#fotos .row").forEach((r,i)=>{const f=r.querySelector("input[type=file]").files[0];const v=rowVals(r);if(f&&!v.credito)e.push(`Foto ${i+1}: informe o crédito.`)});
@@ -536,7 +533,7 @@ $("#enviar").addEventListener("click",async()=>{
     const res=await call("submitReport",p);
     clearTimeout(tm);try{localStorage.removeItem(KEY+p.unidade.sigla)}catch(e){}
     dlg("Relatório recebido",`<p>Obrigado. Guarde o protocolo:</p><p class="proto">${esc(res.protocolo||p.protocolo)}</p><p class="hint" style="margin:8px 0 0">Se precisar corrigir algo, envie de novo: a versão mais recente da unidade é a que entra no relatório consolidado.</p>${LIVE?"":'<p class="hint">Pré-visualização: nada foi gravado.</p>'}`,100,true);
-  }catch(err){const m=String(err&&err.message||err);dlg("Não foi possível enviar",`<p>${esc(m)}</p><p class="hint">${/código de acesso/i.test(m)?"Abra o formulário de novo pelo link do e-mail de convite mais recente e envie outra vez. ":""}Seu rascunho continua salvo neste navegador. Tente de novo em instantes.</p>`,null,true)}
+  }catch(err){const m=String(err&&err.message||err);dlg("Não foi possível enviar",`<p>${esc(m)}</p><p class="hint">Seu rascunho continua salvo neste navegador. Tente de novo em instantes.</p>`,null,true)}
 });
 }
 </script>

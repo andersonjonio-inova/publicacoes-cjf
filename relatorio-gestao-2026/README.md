@@ -6,8 +6,8 @@ Formulário para as unidades do Conselho da Justiça Federal informarem o que fo
 
 - **Formulário**: https://andersonjonio-inova.github.io/publicacoes-cjf/relatorio-gestao-2026/
 - **Código no GitHub**: https://github.com/andersonjonio-inova/publicacoes-cjf/tree/main/relatorio-gestao-2026
-- **Situação do recebimento**: habilitado desde 9/12/2026. O envio exige o código de acesso, que chega embutido no **link do convite**; o protocolo só aparece depois que o serviço confirma a gravação no Drive.
-- **Serviço (app da Web do Apps Script)**: https://script.google.com/macros/s/AKfycbyeyXFrH22SF7RFxGbBIePXGBLfmDF9ZerHRa71UxmLRrWYxpWUEVAc2iPnFgM8cri_/exec — um GET devolve só `{ok, servico, configurado}`, sem dados.
+- **Situação do recebimento**: habilitado desde 9/12/2026. Não há código de acesso: qualquer pessoa com o link do formulário pode enviar. O protocolo só aparece depois que o serviço confirma a gravação no Drive.
+- **Serviço (app da Web do Apps Script)**: https://script.google.com/macros/s/AKfycbyeyXFrH22SF7RFxGbBIePXGBLfmDF9ZerHRa71UxmLRrWYxpWUEVAc2iPnFgM8cri_/exec — um GET devolve só `{ok, servico, configurado, recebendo}`, sem dados.
 - **Modo de teste**: https://andersonjonio-inova.github.io/publicacoes-cjf/relatorio-gestao-2026/?teste=1 — mostra apenas a unidade sintética TESTE; os envios ficam marcados e não entram no consolidado.
 - O formulário está em uma subpasta do repositório de publicações, preservando as demais páginas. Este repositório reúne materiais de trabalho e não representa um portal oficial do CJF.
 
@@ -27,18 +27,13 @@ O serviço já está publicado (projeto **Relatório de Gestão CJF — formulá
 
 Para recriar em outra conta:
 1. Crie o projeto (pelo editor em script.google.com ou com `clasp create-script --type standalone`) com `apps-script/Code.gs` e `apps-script/appsscript.json`.
-2. No editor, execute **`configurar`** e autorize: cria a pasta, a planilha e as abas e define um código de acesso aleatório.
-3. Veja o código em **Configurações do projeto → Propriedades do script → `ACCESS_CODE`**. Nunca o publique no GitHub.
+2. No editor, execute **`configurar`** e autorize: cria a pasta, a planilha e as abas.
+3. **Implantar → Nova implantação → App da Web** (*Executar como*: Eu · *Quem pode acessar*: Qualquer pessoa) e copie a URL terminada em `/exec`.
 
-### Link do convite
-O formulário não tem campo de código: ele vem no link enviado por e-mail às unidades, depois do `#`:
-```
-https://andersonjonio-inova.github.io/publicacoes-cjf/relatorio-gestao-2026/#c=<código>
-```
-Ao abrir o link, o formulário guarda o código no navegador e o retira da barra de endereço. O trecho após `#` não é enviado ao servidor do GitHub Pages. Quem abrir o formulário sem o link pode preencher o rascunho, mas vê o aviso para usar o link do convite e não consegue enviar. Para testar: `…/relatorio-gestao-2026/?teste=1#c=<código>`.
-4. **Implantar → Nova implantação → App da Web** (*Executar como*: Eu · *Quem pode acessar*: Qualquer pessoa) e copie a URL terminada em `/exec`.
-
-**Sem `ACCESS_CODE` configurado, o serviço recusa todos os envios** — ele nunca fica aberto por falta de configuração.
+### Abrir e encerrar o recebimento
+- O recebimento fica aberto a partir da implantação.
+- Ao fim do prazo, execute **`encerrarRecebimento`** no editor: o serviço passa a recusar novos envios, com aviso a quem tentar enviar. Nada do que já foi gravado é alterado.
+- Para voltar a receber, execute **`reabrirRecebimento`**.
 
 ## 2. Ligar o formulário ao serviço
 Em `docs/index.html` (no GitHub, `relatorio-gestao-2026/index.html`), a constante `API_URL` guarda a URL `/exec`. Se ela ficar vazia, o formulário volta ao modo de rascunho: o envio fica bloqueado, com aviso, e nada é gravado nem confirmado como recebido.
@@ -70,7 +65,7 @@ Ao encerrar o prazo, execute **`consolidar`** no Apps Script: sai um Google Doc 
 - **Unidade nova?** Inclua a sigla em `UNITS` (formulário) **e** em `ORDEM_UNIDADES` (serviço): o serviço recusa siglas fora dessa lista.
 
 ## Segurança
-- O repositório e a URL do serviço são públicos; o **código de acesso** impede envios de quem não recebeu o convite. Ele fica só nas Propriedades do script. Se vazar, execute **`gerarNovoCodigoAcesso`** no editor (o novo código aparece no registro de execução) e envie às unidades o novo link do convite; quem abrir o link novo passa a usar o código novo.
+- O formulário e a URL do serviço são públicos e **não há código de acesso**: qualquer pessoa que encontre o formulário pode enviar. Confira a coluna de responsável e e-mail ao consolidar e use `encerrarRecebimento` ao fim do prazo.
 - O serviço só aceita as siglas do organograma (e `TESTE`), confere o protocolo e grava como texto qualquer valor que comece com `=`, `+`, `-` ou `@`, para que nada vire fórmula na planilha.
 - Os anexos e as respostas ficam somente no Google Drive de quem implantou o serviço; nada é gravado no GitHub.
-- Fotos são reduzidas a 1600 px no navegador; planilhas e documentos até 20 MB cada.
+- Fotos são reduzidas a 1600 px no navegador; planilhas e documentos até 20 MB cada. O serviço também recusa arquivos acima de 20 MB.

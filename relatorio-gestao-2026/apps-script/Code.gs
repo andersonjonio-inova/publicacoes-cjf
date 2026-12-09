@@ -80,20 +80,20 @@ function pastaEnvio_(c, sigla, protocolo) {
 }
 
 /* ============ Web app ============ */
-/** Verificação de funcionamento: não expõe dados, só informa se o recebimento está configurado. */
+/** Verificação de funcionamento: não expõe dados, só informa se o serviço está configurado e recebendo. */
 function doGet() {
   const p = PropertiesService.getScriptProperties();
-  const configurado = !!(p.getProperty('ACCESS_CODE') && p.getProperty('SHEET_ID'));
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, servico: TITULO, configurado: configurado }))
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, servico: TITULO,
+    configurado: !!p.getProperty('SHEET_ID'), recebendo: !recebimentoEncerrado_() }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Recebe as chamadas do formulário publicado no GitHub Pages. Corpo: {fn, arg, codigo}. */
+/** Recebe as chamadas do formulário publicado no GitHub Pages. Corpo: {fn, arg}. Não há código de acesso. */
 function doPost(e) {
   let out;
   try {
+    if (recebimentoEncerrado_()) throw new Error('O recebimento de relatórios foi encerrado. Nenhuma informação foi gravada.');
     const req = JSON.parse(e.postData.contents);
-    verificarCodigo_(req.codigo);
     const fns = { uploadFile: uploadFile, submitReport: submitReport };
     if (!fns[req.fn]) throw new Error('Operação desconhecida.');
     out = { ok: true, resultado: fns[req.fn](req.arg) };
@@ -103,57 +103,28 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/**
- * Código de acesso guardado em Propriedades do script (ACCESS_CODE).
- * Sem código configurado, o serviço recusa todos os envios: nunca fica aberto por falta de configuração.
- */
-function verificarCodigo_(codigo) {
-  const esperado = PropertiesService.getScriptProperties().getProperty('ACCESS_CODE');
-  if (!esperado) throw new Error('O recebimento ainda não foi configurado. Nenhuma informação foi gravada.');
-  if (!iguais_(normalizarCodigo_(codigo), normalizarCodigo_(esperado))) throw new Error('Código de acesso inválido. Nenhuma informação foi gravada.');
-}
-function normalizarCodigo_(v) { return String(v || '').trim().toUpperCase(); }
-/** Comparação em tempo constante, para não revelar o código pelo tempo de resposta. */
-function iguais_(a, b) {
-  if (a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
-}
-/** Gera um código no formato CJF-XXXX-XXXX, sem caracteres ambíguos (0/O, 1/I/L). */
-function gerarCodigo_() {
-  const alfabeto = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid() + Date.now());
-  let s = '';
-  for (let i = 0; i < 8; i++) s += alfabeto.charAt((bytes[i] + 256) % alfabeto.length);
-  return 'CJF-' + s.slice(0, 4) + '-' + s.slice(4);
-}
-
-/**
- * Rode uma vez no editor (Executar → configurar): cria a pasta, a planilha e as abas e,
- * se ainda não houver, define o código de acesso. O código fica em
- * Configurações do projeto → Propriedades do script → ACCESS_CODE. Não o publique no GitHub.
- */
+/** Rode uma vez no editor (Executar → configurar): cria a pasta, a planilha e as abas no Drive. */
 function configurar() {
-  const r = setup();
-  const props = PropertiesService.getScriptProperties();
-  if (!props.getProperty('ACCESS_CODE')) {
-    // CODIGO_INICIAL_ só existe se um arquivo local, fora do repositório, for enviado junto na primeira configuração.
-    const inicial = (typeof CODIGO_INICIAL_ === 'string' && CODIGO_INICIAL_) ? normalizarCodigo_(CODIGO_INICIAL_) : gerarCodigo_();
-    props.setProperty('ACCESS_CODE', inicial);
-    Logger.log('Código de acesso definido. Consulte-o em Configurações do projeto → Propriedades do script.');
-  } else {
-    Logger.log('Código de acesso já existente: mantido.');
-  }
-  return r;
+  return setup();
 }
 
-/** Troca o código de acesso (use se ele vazar). O novo código aparece no registro de execução. */
-function gerarNovoCodigoAcesso() {
-  const novo = gerarCodigo_();
-  PropertiesService.getScriptProperties().setProperty('ACCESS_CODE', novo);
-  Logger.log('Novo código de acesso: ' + novo + ' (envie às unidades; o anterior deixou de valer).');
+/* ============ Abertura e encerramento do recebimento ============ */
+function recebimentoEncerrado_() {
+  return PropertiesService.getScriptProperties().getProperty('RECEBIMENTO_ENCERRADO') === 'sim';
 }
+/** Rode no editor ao fim do prazo: o serviço passa a recusar novos envios (nada já gravado é alterado). */
+function encerrarRecebimento() {
+  PropertiesService.getScriptProperties().setProperty('RECEBIMENTO_ENCERRADO', 'sim');
+  Logger.log('Recebimento encerrado: novos envios serão recusados.');
+}
+/** Rode no editor para voltar a aceitar envios. */
+function reabrirRecebimento() {
+  PropertiesService.getScriptProperties().deleteProperty('RECEBIMENTO_ENCERRADO');
+  Logger.log('Recebimento reaberto.');
+}
+
+/** Tamanho máximo por arquivo, igual ao limite do formulário (20 MB), medido no texto base64 recebido. */
+const MAX_BASE64 = Math.ceil(20 * 1048576 / 3) * 4;
 
 /** Aceita só as siglas do organograma e a sigla de teste; o protocolo precisa começar pela sigla. */
 function validarEnvio_(sigla, protocolo) {
@@ -171,6 +142,7 @@ function uploadFile(m) {
   if (!m) throw new Error('Arquivo não informado.');
   validarEnvio_(m.sigla, m.protocolo);
   if (!m.data) throw new Error('Arquivo vazio.');
+  if (String(m.data).length > MAX_BASE64) throw new Error('Arquivo acima de 20 MB. Nenhuma informação foi gravada.');
   const c = cfg_();
   const pasta = pastaEnvio_(c, m.sigla, m.protocolo);
   const nome = (m.tipo === 'Foto' ? 'foto-' : '') + String(m.name || 'arquivo').replace(/[\\/:*?"<>|]/g, '_');
