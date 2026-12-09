@@ -15,15 +15,20 @@ const ORDEM_UNIDADES = ['ASI','SG','SPO','SGO','STI','DG','SGP','SAD','AJ','CESE
 /** Sigla reservada aos envios de teste (formulário aberto com ?teste=1). Fica marcada e não entra no consolidado. */
 const SIGLA_TESTE = 'TESTE';
 
+/* Colunas novas entram sempre no FIM de cada aba: consolidar() lê a coluna 17 (JSON) da aba Respostas pela posição. */
 const ABAS = {
-  'Respostas':   ['Data/hora','Protocolo','Macrounidade','Sigla','Unidade','Responsável','Cargo','E-mail','Telefone','Titular que validou','Destaque 1','Destaque 2','Destaque 3','Observações','Relatório (Google Doc)','Pasta de anexos','Dados completos (JSON)'],
-  'Ações':       ['Protocolo','Sigla','Nº','Ação','Eixo','Papel da unidade','Situação','% execução','O que foi feito','Resultados em números','Próximos passos e dificuldades'],
-  'Outros projetos': ['Protocolo','Sigla','Nome','Eixo','Situação','Descrição'],
-  'Produtos':    ['Protocolo','Sigla','Produto','Tipo','Mês de entrega','Ação vinculada','Descrição','Link'],
-  'Parcerias':   ['Protocolo','Sigla','Instituição','Natureza','Situação','Objeto','Mês','Ação vinculada','Resultados'],
+  'Respostas':   ['Data/hora','Protocolo','Macrounidade','Sigla','Unidade','Responsável','Cargo','E-mail','Telefone','Titular que validou','Destaque 1','Destaque 2','Destaque 3','Observações','Relatório (Google Doc)','Pasta de anexos','Dados completos (JSON)','Apresentação'],
+  'Ações':       ['Protocolo','Sigla','Nº','Ação','Eixo','Papel da unidade','Situação','% execução','O que foi feito','Resultados em números','Próximos passos e dificuldades','Processo SEI'],
+  'Outros projetos': ['Protocolo','Sigla','Nome','Eixo','Situação','Descrição','Origem','Detalhe da origem','Processo SEI'],
+  'Produtos':    ['Protocolo','Sigla','Produto','Tipo','Mês de entrega','Ação vinculada','Descrição','Link','Processo SEI'],
+  'Parcerias':   ['Protocolo','Sigla','Instituição','Natureza','Situação','Objeto','Mês','Ação vinculada','Resultados','Processo SEI'],
+  'Marcos':      ['Protocolo','Sigla','Tipo','Ação ou projeto','Data','Marco'],
+  'Perspectivas': ['Protocolo','Sigla','Frente','O que se pretende em 2027','Ação vinculada'],
   'Destaques':   ['Protocolo','Macrounidade','Sigla','Unidade','Nº','Destaque','Caracteres'],
   'Anexos':      ['Protocolo','Sigla','Tipo','Arquivo','Legenda','Crédito','Ação vinculada','Link','ID do arquivo']
 };
+/** Mude quando ABAS mudar: o serviço acrescenta sozinho as abas e colunas novas na planilha existente. */
+const VERSAO_ABAS = '2';
 
 /* ============ Configuração (rode uma vez) ============ */
 function setup() {
@@ -44,29 +49,47 @@ function setup() {
     DriveApp.getFileById(ss.getId()).moveTo(root);
     props.setProperty('SHEET_ID', ss.getId());
   }
-  Object.keys(ABAS).forEach(function (nome, i) {
-    let sh = ss.getSheetByName(nome);
-    if (!sh) sh = (i === 0 && ss.getSheets().length === 1 && ss.getSheets()[0].getLastRow() === 0)
-      ? ss.getSheets()[0].setName(nome) : ss.insertSheet(nome);
-    if (sh.getLastRow() === 0) {
-      sh.getRange(1, 1, 1, ABAS[nome].length).setValues([ABAS[nome]])
-        .setFontWeight('bold').setBackground('#002f6c').setFontColor('#ffffff').setWrap(true);
-      sh.setFrozenRows(1);
-    }
-  });
+  prepararAbas_(ss);
+  props.setProperty('VERSAO_ABAS', VERSAO_ABAS);
   Logger.log('Pasta: ' + root.getUrl());
   Logger.log('Planilha: ' + ss.getUrl());
   return { pasta: root.getUrl(), planilha: ss.getUrl() };
 }
 
+/** Cria as abas que faltam e completa cabeçalhos antigos com as colunas novas (sem mexer nas respostas gravadas). */
+function prepararAbas_(ss) {
+  Object.keys(ABAS).forEach(function (nome, i) {
+    let sh = ss.getSheetByName(nome);
+    if (!sh) {
+      if (i === 0 && ss.getSheets().length === 1 && ss.getSheets()[0].getLastRow() === 0) sh = ss.getSheets()[0].setName(nome);
+      else { try { sh = ss.insertSheet(nome, ss.getNumSheets()); } catch (e) { sh = ss.getSheetByName(nome); if (!sh) throw e; } }
+    }
+    const cab = ABAS[nome];
+    if (sh.getLastRow() === 0 || sh.getLastColumn() < cab.length) {
+      sh.getRange(1, 1, 1, cab.length).setValues([cab])
+        .setFontWeight('bold').setBackground('#002f6c').setFontColor('#ffffff').setWrap(true);
+      sh.setFrozenRows(1);
+    }
+    if (nome === 'Marcos') sh.getRange('E2:E').setNumberFormat('dd/mm/yyyy');
+  });
+}
+
 function cfg_() {
   const p = PropertiesService.getScriptProperties();
   if (!p.getProperty('SHEET_ID')) setup();
+  const ss = SpreadsheetApp.openById(p.getProperty('SHEET_ID'));
+  if (p.getProperty('VERSAO_ABAS') !== VERSAO_ABAS) {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(30000);
+    try {
+      if (p.getProperty('VERSAO_ABAS') !== VERSAO_ABAS) { prepararAbas_(ss); p.setProperty('VERSAO_ABAS', VERSAO_ABAS); }
+    } finally { lock.releaseLock(); }
+  }
   return {
     root: DriveApp.getFolderById(p.getProperty('ROOT_ID')),
     docs: DriveApp.getFolderById(p.getProperty('DOCS_ID')),
     anexos: DriveApp.getFolderById(p.getProperty('ANEXOS_ID')),
-    ss: SpreadsheetApp.openById(p.getProperty('SHEET_ID'))
+    ss: ss
   };
 }
 
@@ -171,15 +194,25 @@ function submitReport(p) {
     const sg = p.unidade.sigla, pr = p.protocolo, id = p.identificacao || {};
     const acao = function (n) { return n ? n : ''; };
     append_(c.ss, 'Respostas', [[new Date(), pr, p.unidade.macro, sg, p.unidade.nome, id.responsavel, id.cargo, id.email, id.telefone, id.titular,
-      p.destaques[0], p.destaques[1], p.destaques[2], p.observacoes, doc.getUrl(), pasta.getUrl(), json.getUrl()]]);
-    append_(c.ss, 'Ações', (p.acoes || []).filter(temConteudoAcao_).map(function (a) {
-      return [pr, sg, a.id, a.titulo, a.eixo, a.papel, a.status, Number(a.pct || 0) / 100, a.feito, a.numeros, a.proximos]; }));
-    append_(c.ss, 'Outros projetos', (p.projetos || []).filter(function (x) { return x.nome; }).map(function (x) {
-      return [pr, sg, x.nome, x.eixo, x.status, x.descricao]; }));
+      p.destaques[0], p.destaques[1], p.destaques[2], p.observacoes, doc.getUrl(), pasta.getUrl(), json.getUrl(), p.apresentacao]]);
+    const acoes = (p.acoes || []).filter(temConteudoAcao_);
+    const projetos = (p.projetos || []).filter(function (x) { return x.nome; });
+    append_(c.ss, 'Ações', acoes.map(function (a) {
+      return [pr, sg, a.id, a.titulo, a.eixo, a.papel, a.status, Number(a.pct || 0) / 100, a.feito, a.numeros, a.proximos, a.sei]; }));
+    append_(c.ss, 'Outros projetos', projetos.map(function (x) {
+      return [pr, sg, x.nome, x.eixo, x.status, x.descricao, x.origem, x.origemDet, x.sei]; }));
     append_(c.ss, 'Produtos', (p.produtos || []).filter(function (x) { return x.nome; }).map(function (x) {
-      return [pr, sg, x.nome, x.tipo, x.data, acao(x.acao), x.descricao, x.link]; }));
+      return [pr, sg, x.nome, x.tipo, x.data, acao(x.acao), x.descricao, x.link, x.sei]; }));
     append_(c.ss, 'Parcerias', (p.parcerias || []).filter(function (x) { return x.instituicao; }).map(function (x) {
-      return [pr, sg, x.instituicao, x.tipo, x.situacao, x.objeto, x.data, acao(x.acao), x.resultados]; }));
+      return [pr, sg, x.instituicao, x.tipo, x.situacao, x.objeto, x.data, acao(x.acao), x.resultados, x.sei]; }));
+    const marcos = [];
+    acoes.forEach(function (a) { listaMarcos_(a.marcos).forEach(function (m) {
+      marcos.push([pr, sg, 'Ação do Plano', a.id + ' ' + a.titulo, data_(m.data), m.marco]); }); });
+    projetos.forEach(function (x) { listaMarcos_(x.marcos).forEach(function (m) {
+      marcos.push([pr, sg, 'Outro projeto', x.nome, data_(m.data), m.marco]); }); });
+    append_(c.ss, 'Marcos', marcos);
+    append_(c.ss, 'Perspectivas', listaPerspectivas_(p.perspectivas).map(function (x) {
+      return [pr, sg, x.frente, x.pretende, acao(x.acao)]; }));
     append_(c.ss, 'Destaques', (p.destaques || []).map(function (d, i) {
       return [pr, p.unidade.macro, sg, p.unidade.nome, i + 1, d, String(d || '').length]; })
       .filter(function (r) { return r[5]; })); // destaques são opcionais: só grava os preenchidos
@@ -206,7 +239,24 @@ function celula_(v) {
   return v;
 }
 function num_(v) { return v === '' || v == null || isNaN(Number(v)) ? '' : Number(v); }
-function temConteudoAcao_(a) { return a.status || a.feito || a.numeros || a.proximos || Number(a.pct) > 0; }
+function temConteudoAcao_(a) { return a.status || a.feito || a.numeros || a.proximos || a.sei || listaMarcos_(a.marcos).length || Number(a.pct) > 0; }
+/** Marcos preenchidos, em ordem de data (os sem data ficam no fim). */
+function listaMarcos_(l) {
+  return (Array.isArray(l) ? l : []).filter(function (m) { return m && (m.data || m.marco); })
+    .sort(function (a, b) { return String(a.data || '9999').localeCompare(String(b.data || '9999')); });
+}
+function listaPerspectivas_(l) {
+  return (Array.isArray(l) ? l : []).filter(function (x) { return x && (x.frente || x.pretende); });
+}
+/** 'aaaa-mm-dd' do formulário → data da planilha (meio-dia, para não virar o dia em outro fuso). */
+function data_(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12) : String(s || '');
+}
+function dataBR_(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  return m ? m[3] + '/' + m[2] + '/' + m[1] : String(s || '');
+}
 
 /* ============ Google Docs ============ */
 const COR = '#004164';      // azul dos títulos do portal cjf.jus.br
@@ -235,13 +285,44 @@ function rot_(body, rotulo, valor) {
   par.appendText(rotulo + ': ').setBold(true);
   par.appendText(String(valor)).setBold(false);
 }
-function tabela_(body, cab, linhas) {
+function tabela_(body, cab, linhas, larguras) {
   if (!linhas.length) return;
   const t = body.appendTable([cab].concat(linhas).map(function (r) { return r.map(function (v) { return v == null ? '' : String(v); }); }));
   t.setBorderColor('#d9dfdc');
   const h = t.getRow(0);
   for (let i = 0; i < h.getNumCells(); i++) h.getCell(i).setBackgroundColor(COR_TAB).editAsText().setForegroundColor('#ffffff').setBold(true);
   for (let r = 0; r < t.getNumRows(); r++) for (let i = 0; i < t.getRow(r).getNumCells(); i++) t.getRow(r).getCell(i).editAsText().setFontSize(9);
+  (larguras || []).forEach(function (w, i) { if (w) t.setColumnWidth(i, w); });
+}
+/** Texto corrido: cada quebra de linha do formulário vira um parágrafo. */
+function paragrafos_(body, texto) {
+  String(texto || '').split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean)
+    .forEach(function (s) { body.appendParagraph(s); });
+}
+/** Quadro "Data | Marco" de uma ação ou projeto. */
+function marcos_(body, lista) {
+  const ms = listaMarcos_(lista);
+  if (!ms.length) return;
+  const par = body.appendParagraph('');
+  par.appendText('Marcos:').setBold(true);
+  tabela_(body, ['Data', 'Marco'], ms.map(function (m) { return [dataBR_(m.data), m.marco]; }), [78]);
+}
+/** Lista "frente: o que se pretende", com a frente em negrito. Devolve quantas escreveu. */
+function perspectivas_(body, lista) {
+  const ps = listaPerspectivas_(lista);
+  ps.forEach(function (x) {
+    const frente = String(x.frente || '').trim();
+    const resto = String(x.pretende || '').trim() + (x.acao ? ' (ação ' + x.acao + ')' : '');
+    const li = body.appendListItem(frente ? frente + (resto.trim() ? ': ' + resto.trim() : '') : resto.trim())
+      .setGlyphType(DocumentApp.GlyphType.BULLET);
+    li.editAsText().setBold(false);
+    if (frente) li.editAsText().setBold(0, frente.length - 1, true);
+  });
+  return ps.length;
+}
+/** Junta a ação vinculada e o processo SEI numa mesma célula de tabela. */
+function vinculo_(x) {
+  return [x.acao, x.sei ? 'SEI ' + x.sei : ''].filter(Boolean).join(' · ');
 }
 function imagem_(body, fileId, largura) {
   try {
@@ -269,6 +350,10 @@ function escreverUnidade_(body, p, completo) {
     rot_(body, 'Titular que validou', id.titular);
     rot_(body, 'Protocolo', p.protocolo + ' · enviado em ' + p.enviadoEm);
   }
+  if (String(p.apresentacao || '').trim()) {
+    h_(body, 'Apresentação', H2);
+    paragrafos_(body, p.apresentacao);
+  }
 
   h_(body, '0. Programas e projetos', H2);
   const comConteudo = (p.acoes || []).filter(temConteudoAcao_);
@@ -279,26 +364,36 @@ function escreverUnidade_(body, p, completo) {
     h_(body, a.id + ' ' + a.titulo + ' — ' + a.papel.toLowerCase(), H4);
     rot_(body, 'Situação', (a.status || 'não informada') + ' · execução acumulada ' + (a.pct || 0) + '%');
     rot_(body, 'O que foi feito', a.feito);
+    marcos_(body, a.marcos);
     rot_(body, 'Resultados em números', a.numeros);
     rot_(body, 'Próximos passos e dificuldades', a.proximos);
+    rot_(body, 'Processo SEI', a.sei);
   });
   if (semRegistro.length) body.appendParagraph('Sem registro no período: ' + semRegistro.map(function (a) { return a.id + ' ' + a.titulo; }).join('; ') + '.').editAsText().setFontSize(9).setItalic(true);
   const projs = (p.projetos || []).filter(function (x) { return x.nome; });
   if (projs.length) {
     h_(body, 'Outros programas e projetos', H3);
-    projs.forEach(function (x) { h_(body, x.nome, H4); rot_(body, 'Eixo', x.eixo); rot_(body, 'Situação', x.status); rot_(body, 'Descrição', x.descricao); });
+    projs.forEach(function (x) {
+      h_(body, x.nome, H4);
+      rot_(body, 'Eixo', x.eixo);
+      rot_(body, 'Origem', [x.origem, x.origemDet].filter(Boolean).join(' — '));
+      rot_(body, 'Situação', x.status);
+      rot_(body, 'Descrição', x.descricao);
+      marcos_(body, x.marcos);
+      rot_(body, 'Processo SEI', x.sei);
+    });
   }
 
   h_(body, '1. Produtos', H2);
   const prods = (p.produtos || []).filter(function (x) { return x.nome; });
-  if (prods.length) tabela_(body, ['Produto', 'Tipo', 'Entrega', 'Ação', 'Descrição', 'Link'],
-    prods.map(function (x) { return [x.nome, x.tipo, x.data, x.acao, x.descricao, x.link]; }));
+  if (prods.length) tabela_(body, ['Produto', 'Tipo', 'Entrega', 'Ação / SEI', 'Descrição', 'Link'],
+    prods.map(function (x) { return [x.nome, x.tipo, x.data, vinculo_(x), x.descricao, x.link]; }));
   else body.appendParagraph('Nenhum produto informado.');
 
   h_(body, '2. Parcerias e relações externas', H2);
   const parcs = (p.parcerias || []).filter(function (x) { return x.instituicao; });
-  if (parcs.length) tabela_(body, ['Instituição', 'Natureza', 'Situação', 'Objeto', 'Ação', 'Resultados'],
-    parcs.map(function (x) { return [x.instituicao, x.tipo, x.situacao, x.objeto, x.acao, x.resultados]; }));
+  if (parcs.length) tabela_(body, ['Instituição', 'Natureza', 'Situação', 'Objeto', 'Ação / SEI', 'Resultados'],
+    parcs.map(function (x) { return [x.instituicao, x.tipo, x.situacao, x.objeto, vinculo_(x), x.resultados]; }));
   else body.appendParagraph('Nenhuma parceria informada.');
 
   h_(body, '3. Destaques do semestre', H2);
@@ -306,7 +401,10 @@ function escreverUnidade_(body, p, completo) {
   dest.forEach(function (d) { body.appendListItem(d).setGlyphType(DocumentApp.GlyphType.NUMBER); });
   if (!dest.length) body.appendParagraph('Nenhum destaque informado.');
 
-  h_(body, '4. Anexos', H2);
+  h_(body, '4. Perspectivas para 2027', H2);
+  if (!perspectivas_(body, p.perspectivas)) body.appendParagraph('Nenhuma perspectiva informada.');
+
+  h_(body, '5. Anexos', H2);
   (p.fotos || []).forEach(function (f) {
     if (!f.arquivoId) return;
     imagem_(body, f.arquivoId, 380);
@@ -363,6 +461,16 @@ function consolidar() {
   });
   linhas.sort(function (a, b) { return a[0].localeCompare(b[0], 'pt', { numeric: true }); });
   tabela_(body, ['Nº', 'Ação', 'Unidade', 'Papel', 'Situação', 'Execução'], linhas);
+
+  h_(body, 'Perspectivas para 2027', DocumentApp.ParagraphHeading.HEADING1);
+  let comPerspectivas = 0;
+  envios.forEach(function (p) {
+    if (!listaPerspectivas_(p.perspectivas).length) return; // perspectivas são opcionais
+    body.appendParagraph(p.unidade.sigla + ' — ' + p.unidade.nome).editAsText().setBold(true);
+    perspectivas_(body, p.perspectivas);
+    comPerspectivas++;
+  });
+  if (!comPerspectivas) body.appendParagraph('Nenhuma unidade informou perspectivas.');
 
   envios.forEach(function (p) {
     body.appendPageBreak();

@@ -47,12 +47,14 @@ Se usar um repositório dedicado com a estrutura desta pasta local, configure **
 ```
 Relatório de Gestão CJF — Ago-Dez 2026/          (no Drive de quem implantou o Apps Script)
 ├─ Respostas — Relatório de Gestão CJF   abas: Respostas, Ações, Outros projetos, Produtos,
-│                                         Parcerias, Destaques, Anexos
+│                                         Parcerias, Marcos, Perspectivas, Destaques, Anexos
 ├─ Relatórios por unidade/               um Google Doc por envio, com as fotos
 ├─ Anexos/<SIGLA>/<protocolo>/           fotos, planilhas, documentos e o JSON completo do envio
 └─ Relatório de Gestão … consolidado     gerado pela função consolidar()
 ```
-Ao encerrar o prazo, execute **`consolidar`** no Apps Script: sai um Google Doc com os destaques de todas as unidades (insumo para a mensagem do dirigente), a tabela de execução das ações e o relatório de cada unidade na ordem do organograma. Reenvios são aceitos; vale o mais recente de cada unidade. Envios de teste (sigla `TESTE`) nunca entram no consolidado.
+Ao encerrar o prazo, execute **`consolidar`** no Apps Script: sai um Google Doc com os destaques de todas as unidades (insumo para a mensagem do dirigente), a tabela de execução das ações, as perspectivas para 2027 de todas as unidades e o relatório de cada unidade na ordem do organograma. O capítulo de cada unidade abre com a apresentação do período e traz, em cada ação ou projeto, o quadro "Data | Marco" e o processo SEI. Reenvios são aceitos; vale o mais recente de cada unidade. Envios de teste (sigla `TESTE`) nunca entram no consolidado.
+
+Campos de rastreio: processo SEI (ações, outros projetos, produtos e parcerias), marcos com data (ações e outros projetos, gravados um por linha na aba Marcos) e origem dos outros projetos. A aba Perspectivas tem uma linha por frente informada.
 
 ### Envios de teste
 - Abra o formulário com `?teste=1`: só a unidade sintética **TESTE** aparece. O serviço aceita essa sigla, grava com a marca TESTE em todas as abas e cria o documento com o prefixo “[TESTE — dados sintéticos]”.
@@ -63,6 +65,7 @@ Ao encerrar o prazo, execute **`consolidar`** no Apps Script: sai um Google Doc 
 - **Ordem no consolidado**: `ORDEM_UNIDADES` em `apps-script/Code.gs`.
 - **Alterou o `Code.gs`?** Publique uma nova versão na **mesma implantação**, para a URL não mudar: no editor, **Implantar → Gerenciar implantações → Editar → Nova versão**; pelo terminal, `clasp push` e `clasp create-deployment -i AKfycbyeyXFrH22SF7RFxGbBIePXGBLfmDF9ZerHRa71UxmLRrWYxpWUEVAc2iPnFgM8cri_ -d "descrição"`. Não crie uma implantação nova: ela teria outra URL.
 - **Unidade nova?** Inclua a sigla em `UNITS` (formulário) **e** em `ORDEM_UNIDADES` (serviço): o serviço recusa siglas fora dessa lista.
+- **Coluna ou aba nova?** Acrescente-a em `ABAS` (`Code.gs`), sempre no **fim** da aba (o `consolidar` lê a coluna 17 da aba Respostas pela posição), e aumente `VERSAO_ABAS`. No primeiro envio seguinte, o serviço cria as abas que faltam e completa os cabeçalhos, sem mexer nas respostas gravadas.
 
 ## Segurança
 - O formulário e a URL do serviço são públicos e **não há código de acesso**: qualquer pessoa que encontre o formulário pode enviar. Confira a coluna de responsável e e-mail ao consolidar e use `encerrarRecebimento` ao fim do prazo.
