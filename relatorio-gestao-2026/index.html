@@ -231,8 +231,7 @@ const UNITS=[
  ["Diretoria-Geral",[["DG","Diretoria-Geral (gabinete)"],["SGP","Secretaria de Gestão de Pessoas"],["SAD","Secretaria de Administração"],["AJ","Assessoria Jurídica"],["CESEGI","DG/CESEGI"]]],
  ["Secretaria de Estratégia e Projetos",[["SE","Secretaria de Estratégia e Projetos (gabinete)"],["SPI","Secretaria de Projetos e Inovação (inclui Ipê-Lab)"],["SGI","Secretaria de Governança e Inteligência Analítica"],["DPJ","Departamento de Pesquisas Judiciárias"]]],
  ["Secretaria de Auditoria",[["SA","Secretaria de Auditoria"]]],
- ["Corregedoria-Geral da Justiça Federal",[["CG","Corregedoria-Geral da Justiça Federal (gabinete)"],["CEJ","Centro de Estudos Judiciários (CEJ)"],["TNU","Turma Nacional de Uniformização"]]],
- ["Serviços Compartilhados STJ × CJF",[["COM","Secretaria de Comunicação"],["SSI","Secretaria de Segurança Institucional"],["SRI","Secretaria de Relações Internacionais"],["CER","Assessoria de Cerimonial e Eventos"],["OUV","Ouvidoria"]]]
+ ["Corregedoria-Geral da Justiça Federal",[["CG","Corregedoria-Geral da Justiça Federal (gabinete)"],["CEJ","Centro de Estudos Judiciários (CEJ)"],["TNU","Turma Nacional de Uniformização"]]]
 ];
 const EIXOS={"1":"Eixo 1 — Coordenação Integrada e Governança Baseada em Evidências","2":"Eixo 2 — Transformação Digital e Integração Tecnológica","3":"Eixo 3 — Gestão da Litigiosidade e Articulação Interinstitucional","4":"Eixo 4 — Capital Humano e Gestão do Conhecimento","5":"Eixo 5 — Inovação, Pesquisa e Rede Nacional da JF","6":"Eixo 6 — Justiça Federal mais próxima à sociedade","P":"Pilar — Recursos, Infraestrutura e Governança","C":"Identidade e Cultura Institucional CJF–STJ"};
 // [nº, título, descrição, responsáveis, participantes]
@@ -359,7 +358,7 @@ function renderActs(){
   if(!c){box.innerHTML='<div class="empty">Escolha a unidade na Identificação para ver as ações.</div>';$("#addAcBox").hidden=true;info.classList.remove("on");refreshActSelects();return}
   const {r,p}=unitActs(c);
   const ex=extra.map(id=>AMAP[id]).filter(a=>a&&!r.includes(a)&&!p.includes(a));
-  info.innerHTML=`<strong>${esc(UMACRO[c])}</strong> · ${esc(UNAME[c])}<br>${r.length} ação(ões) como responsável e ${p.length} como participante na matriz.${c==="SRI"?" A matriz não atribui ações a esta unidade: use “Outros programas e projetos” e o bloco de Parcerias.":""}`;info.classList.add("on");
+  info.innerHTML=`<strong>${esc(UMACRO[c])}</strong> · ${esc(UNAME[c])}<br>${r.length} ação(ões) como responsável e ${p.length} como participante na matriz.`;info.classList.add("on");
   const items=[...r.map(a=>[a,"Responsável"]),...p.map(a=>[a,"Participante"]),...ex.map(a=>[a,"Incluída pela unidade"])];
   const grp=(role,t)=>{const l=items.filter(x=>x[1]===role);return l.length?`<div class="pg">${t}</div>`+l.map(([a])=>`<label class="pi"><input type="checkbox" data-pick="${a[0]}"${role==="Incluída pela unidade"?" checked":""}><span class="num">${a[0]}</span><span class="pt">${esc(a[1])}<small>${esc(EIXOS[a[0].split(".")[0]])}</small></span><span class="tag ${role==="Responsável"?"":"p"}">${role==="Incluída pela unidade"?"Incluída":role}</span></label>`).join(""):""};
   box.innerHTML=items.length?`<div class="pick" role="group" aria-label="Ações relacionadas à unidade"><div class="pall"><button type="button" class="btn sm" data-all="1">Marcar todas</button><button type="button" class="btn sm x" data-all="0">Desmarcar todas</button></div>${grp("Responsável","Sob responsabilidade da unidade")}${grp("Participante","Com participação da unidade")}${grp("Incluída pela unidade","Incluídas pela unidade")}</div>
