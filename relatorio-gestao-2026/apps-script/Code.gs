@@ -11,7 +11,7 @@
  */
 
 const TITULO = 'Relatório de Gestão CJF — Ago-Dez 2026';
-const ORDEM_UNIDADES = ['ASI','SG','SPO','SGO','STI','DG','SGP','SAD','AJ','SE','SPI','SGI','DPJ','SA','COM','SSI','SRI','CER','OUV','CEJ','CG','TNU','CESEGI'];
+const ORDEM_UNIDADES = ['ASI','SG','SPO','SGO','STI','DG','SGP','SAD','AJ','CESEGI','SE','SPI','SGI','DPJ','SA','CG','CEJ','TNU','COM','SSI','SRI','CER','OUV'];
 /** Sigla reservada aos envios de teste (formulário aberto com ?teste=1). Fica marcada e não entra no consolidado. */
 const SIGLA_TESTE = 'TESTE';
 
@@ -157,6 +157,7 @@ function uploadFile(m) {
 function submitReport(p) {
   if (!p || !p.unidade || !p.unidade.sigla) throw new Error('Unidade não informada.');
   validarEnvio_(p.unidade.sigla, p.protocolo);
+  if (!p.identificacao || !String(p.identificacao.responsavel || '').trim()) throw new Error('Informe o responsável pelo preenchimento.');
   p.destaques = p.destaques || [];
   const c = cfg_();
   const pasta = pastaEnvio_(c, p.unidade.sigla, p.protocolo);
@@ -180,7 +181,8 @@ function submitReport(p) {
     append_(c.ss, 'Parcerias', (p.parcerias || []).filter(function (x) { return x.instituicao; }).map(function (x) {
       return [pr, sg, x.instituicao, x.tipo, x.situacao, x.objeto, x.data, acao(x.acao), x.resultados]; }));
     append_(c.ss, 'Destaques', (p.destaques || []).map(function (d, i) {
-      return [pr, p.unidade.macro, sg, p.unidade.nome, i + 1, d, String(d || '').length]; }));
+      return [pr, p.unidade.macro, sg, p.unidade.nome, i + 1, d, String(d || '').length]; })
+      .filter(function (r) { return r[5]; })); // destaques são opcionais: só grava os preenchidos
     const fotoPorId = {};
     (p.fotos || []).forEach(function (f) { if (f.arquivoId) fotoPorId[f.arquivoId] = f; });
     append_(c.ss, 'Anexos', (p.anexos || []).map(function (a) {
@@ -300,14 +302,16 @@ function escreverUnidade_(body, p, completo) {
   else body.appendParagraph('Nenhuma parceria informada.');
 
   h_(body, '3. Destaques do semestre', H2);
-  (p.destaques || []).forEach(function (d) { if (d) body.appendListItem(d).setGlyphType(DocumentApp.GlyphType.NUMBER); });
+  const dest = (p.destaques || []).filter(String);
+  dest.forEach(function (d) { body.appendListItem(d).setGlyphType(DocumentApp.GlyphType.NUMBER); });
+  if (!dest.length) body.appendParagraph('Nenhum destaque informado.');
 
   h_(body, '4. Anexos', H2);
   (p.fotos || []).forEach(function (f) {
     if (!f.arquivoId) return;
     imagem_(body, f.arquivoId, 380);
-    const leg = body.appendParagraph((f.legenda || 'Sem legenda') + ' — Foto: ' + (f.credito || 's/ crédito'));
-    leg.editAsText().setFontSize(9).setItalic(true);
+    const legenda = [f.legenda, f.credito ? 'Foto: ' + f.credito : ''].filter(String).join(' — ');
+    if (legenda) body.appendParagraph(legenda).editAsText().setFontSize(9).setItalic(true);
   });
   (p.anexos || []).filter(function (a) { return a.tipo === 'Planilha de dados' || a.tipo === 'Documento'; }).forEach(function (a) {
     const par = body.appendParagraph(a.tipo + ': ');
@@ -346,8 +350,10 @@ function consolidar() {
 
   h_(body, 'Insumos para a mensagem do dirigente', DocumentApp.ParagraphHeading.HEADING1);
   envios.forEach(function (p) {
+    const dest = (p.destaques || []).filter(String);
+    if (!dest.length) return; // destaques são opcionais
     body.appendParagraph(p.unidade.sigla + ' — ' + p.unidade.nome).editAsText().setBold(true);
-    (p.destaques || []).forEach(function (d) { if (d) body.appendListItem(d); });
+    dest.forEach(function (d) { body.appendListItem(d); });
   });
 
   h_(body, 'Execução das ações do Plano de Gestão', DocumentApp.ParagraphHeading.HEADING1);

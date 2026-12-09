@@ -87,7 +87,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
     </label>
     <label class="f"><span class="req">Responsável pelo preenchimento</span><input type="text" id="resp" required autocomplete="name"></label>
     <label class="f"><span>Cargo ou função</span><input type="text" id="cargo"></label>
-    <label class="f"><span class="req">E-mail institucional</span><input type="email" id="email" required autocomplete="email"></label>
+    <label class="f"><span>E-mail institucional</span><input type="email" id="email" autocomplete="email"></label>
     <label class="f"><span>Telefone / ramal</span><input type="tel" id="tel"></label>
   </div>
   <div class="unitInfo" id="unitInfo" aria-live="polite"></div>
@@ -165,11 +165,11 @@ details.ac>summary::-webkit-details-marker{display:none}
 </style>
 <section class="blk" id="b4">
   <h2>3 · Destaques do semestre</h2>
-  <p class="hint">Os três principais resultados da unidade, em até 300 caracteres cada. Este bloco abastece a mensagem do dirigente: escreva o resultado e o seu efeito, com número quando houver.</p>
+  <p class="hint">Até três principais resultados da unidade, em até 300 caracteres cada. Este bloco abastece a mensagem do dirigente: escreva o resultado e o seu efeito, com número quando houver.</p>
   <div class="grid">
-    <label class="f full"><span class="req">Destaque 1</span><textarea id="d1" maxlength="300" required></textarea><span class="cnt" data-for="d1">0/300</span></label>
-    <label class="f full"><span class="req">Destaque 2</span><textarea id="d2" maxlength="300" required></textarea><span class="cnt" data-for="d2">0/300</span></label>
-    <label class="f full"><span class="req">Destaque 3</span><textarea id="d3" maxlength="300" required></textarea><span class="cnt" data-for="d3">0/300</span></label>
+    <label class="f full"><span>Destaque 1</span><textarea id="d1" maxlength="300"></textarea><span class="cnt" data-for="d1">0/300</span></label>
+    <label class="f full"><span>Destaque 2</span><textarea id="d2" maxlength="300"></textarea><span class="cnt" data-for="d2">0/300</span></label>
+    <label class="f full"><span>Destaque 3</span><textarea id="d3" maxlength="300"></textarea><span class="cnt" data-for="d3">0/300</span></label>
   </div>
 </section>
 
@@ -181,7 +181,7 @@ details.ac>summary::-webkit-details-marker{display:none}
 </style>
 <section class="blk" id="b5">
   <h2>4 · Anexos</h2>
-  <p class="hint">Fotos com legenda e crédito; a planilha com os dados de origem dos números informados; outros documentos de apoio. As fotos são reduzidas a 1600 px antes do envio.</p>
+  <p class="hint">Fotos, de preferência com legenda e crédito; a planilha com os dados de origem dos números informados; outros documentos de apoio. As fotos são reduzidas a 1600 px antes do envio.</p>
   <h3 style="font-size:19px;margin:0 0 10px">Fotos</h3>
   <div class="rows" id="fotos" data-empty="Nenhuma foto inserida."></div>
   <button type="button" class="btn sm" data-add="fotos">+ Inserir foto</button>
@@ -228,11 +228,11 @@ details.ac>summary::-webkit-details-marker{display:none}
 const UNITS=[
  ["Assessoria de Segurança Institucional da JF",[["ASI","Assessoria de Segurança Institucional da Justiça Federal"]]],
  ["Secretaria-Geral",[["SG","Secretaria-Geral (gabinete)"],["SPO","Secretaria de Planejamento, Orçamento e Finanças da JF"],["SGO","Secretaria de Gestão de Obras da JF"],["STI","Secretaria de Tecnologia da Informação"]]],
- ["Diretoria-Geral",[["DG","Diretoria-Geral (gabinete)"],["SGP","Secretaria de Gestão de Pessoas"],["SAD","Secretaria de Administração"],["AJ","Assessoria Jurídica"]]],
+ ["Diretoria-Geral",[["DG","Diretoria-Geral (gabinete)"],["SGP","Secretaria de Gestão de Pessoas"],["SAD","Secretaria de Administração"],["AJ","Assessoria Jurídica"],["CESEGI","DG/CESEGI"]]],
  ["Secretaria de Estratégia e Projetos",[["SE","Secretaria de Estratégia e Projetos (gabinete)"],["SPI","Secretaria de Projetos e Inovação (inclui Ipê-Lab)"],["SGI","Secretaria de Governança e Inteligência Analítica"],["DPJ","Departamento de Pesquisas Judiciárias"]]],
  ["Secretaria de Auditoria",[["SA","Secretaria de Auditoria"]]],
- ["Serviços Compartilhados STJ × CJF",[["COM","Secretaria de Comunicação"],["SSI","Secretaria de Segurança Institucional"],["SRI","Secretaria de Relações Internacionais"],["CER","Assessoria de Cerimonial e Eventos"],["OUV","Ouvidoria"]]],
- ["Outras unidades citadas na matriz",[["CEJ","Centro de Estudos Judiciários (SCE/CEJ)"],["CG","Corregedoria-Geral da JF"],["TNU","Turma Nacional de Uniformização"],["CESEGI","DG/CESEGI"]]]
+ ["Corregedoria-Geral da Justiça Federal",[["CG","Corregedoria-Geral da Justiça Federal (gabinete)"],["CEJ","Centro de Estudos Judiciários (CEJ)"],["TNU","Turma Nacional de Uniformização"]]],
+ ["Serviços Compartilhados STJ × CJF",[["COM","Secretaria de Comunicação"],["SSI","Secretaria de Segurança Institucional"],["SRI","Secretaria de Relações Internacionais"],["CER","Assessoria de Cerimonial e Eventos"],["OUV","Ouvidoria"]]]
 ];
 const EIXOS={"1":"Eixo 1 — Coordenação Integrada e Governança Baseada em Evidências","2":"Eixo 2 — Transformação Digital e Integração Tecnológica","3":"Eixo 3 — Gestão da Litigiosidade e Articulação Interinstitucional","4":"Eixo 4 — Capital Humano e Gestão do Conhecimento","5":"Eixo 5 — Inovação, Pesquisa e Rede Nacional da JF","6":"Eixo 6 — Justiça Federal mais próxima à sociedade","P":"Pilar — Recursos, Infraestrutura e Governança","C":"Identidade e Cultura Institucional CJF–STJ"};
 // [nº, título, descrição, responsáveis, participantes]
@@ -498,9 +498,7 @@ const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(Stri
 function shrink(f){return new Promise(ok=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type)){b64(f).then(d=>ok({data:d,mime:f.type,name:f.name}));return}
   const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);ok({data:c.toDataURL("image/jpeg",.84).split(",")[1],mime:"image/jpeg",name:f.name.replace(/\.\w+$/,"")+".jpg"})};img.onerror=()=>b64(f).then(d=>ok({data:d,mime:f.type,name:f.name}));img.src=URL.createObjectURL(f)})}
 function validate(p){const e=[];if(!p.unidade.sigla)e.push("Escolha a unidade.");if(!p.identificacao.responsavel)e.push("Informe o responsável pelo preenchimento.");
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.identificacao.email))e.push("Informe um e-mail válido.");
-  p.destaques.forEach((d,i)=>{if(!d)e.push(`Escreva o destaque ${i+1}.`)});
-  $$("#fotos .row").forEach((r,i)=>{const f=r.querySelector("input[type=file]").files[0];const v=rowVals(r);if(f&&!v.credito)e.push(`Foto ${i+1}: informe o crédito.`)});
+  if(p.identificacao.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.identificacao.email))e.push("Confira o e-mail: o formato não é válido (ou deixe o campo em branco).");
   [...$("#planilhas").files,...$("#docs").files].forEach(f=>{if(f.size>20*1048576)e.push(`${f.name} passa de 20 MB.`)});return e}
 $("#enviar").addEventListener("click",async()=>{
   if(!LIVE){dlg("Envio ainda não habilitado","<p>O recebimento de respostas está em preparação. Nenhuma informação foi enviada.</p><p class=\"hint\">Seu rascunho continua salvo apenas neste navegador, sem os arquivos anexos. Aguarde a habilitação do envio para encaminhar o relatório.</p>",null,true);return}
@@ -532,7 +530,7 @@ $("#enviar").addEventListener("click",async()=>{
     dlg("Gerando o relatório da unidade…","<p>Gravando as respostas na planilha e montando o documento no Google Docs.</p>",95);
     const res=await call("submitReport",p);
     clearTimeout(tm);try{localStorage.removeItem(KEY+p.unidade.sigla)}catch(e){}
-    dlg("Relatório recebido",`<p>Obrigado. Guarde o protocolo:</p><p class="proto">${esc(res.protocolo||p.protocolo)}</p><p class="hint" style="margin:8px 0 0">Se precisar corrigir algo, envie de novo: a versão mais recente da unidade é a que entra no relatório consolidado.</p>${LIVE?"":'<p class="hint">Pré-visualização: nada foi gravado.</p>'}`,100,true);
+    dlg("Relatório recebido",`<p>Obrigado. Guarde o protocolo:</p><p class="proto">${esc(res.protocolo||p.protocolo)}</p>${LIVE?"":'<p class="hint">Pré-visualização: nada foi gravado.</p>'}`,100,true);
   }catch(err){const m=String(err&&err.message||err);dlg("Não foi possível enviar",`<p>${esc(m)}</p><p class="hint">Seu rascunho continua salvo neste navegador. Tente de novo em instantes.</p>`,null,true)}
 });
 }
