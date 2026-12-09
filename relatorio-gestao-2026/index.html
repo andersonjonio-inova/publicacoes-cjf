@@ -580,7 +580,7 @@ $("#frm").addEventListener("input",save);$("#frm").addEventListener("change",sav
 if(!TESTE)try{[["ASI","ASIJF"],["AJ","ASJUR"]].forEach(([v,n])=>{const d=localStorage.getItem(KEY+v);if(d){if(!localStorage.getItem(KEY+n))localStorage.setItem(KEY+n,d);localStorage.removeItem(KEY+v)}if(localStorage.getItem(KEY+"last")===v)localStorage.setItem(KEY+"last",n)})}catch(e){}
 try{const last=localStorage.getItem(KEY+"last");if(last&&UNAME[last]){$("#unidade").value=last;const d=loadDraftFor(last);renderActs();if(d)applyDraft(d)}}catch(e){}
 
-/* ---- guia de preenchimento (abre sozinho na primeira visita; "Como preencher" reabre no bloco) ---- */
+/* ---- guia de preenchimento (abre pelo botão do cabeçalho ou pelo "Como preencher" de cada bloco) ---- */
 const GUIA=[
  {k:"Início",t:"Como funciona este formulário",map:1,
   lead:"Cada unidade do CJF escreve aqui o seu capítulo do Relatório de Gestão de agosto a dezembro de 2026. Este guia mostra o que vai em cada parte do formulário e onde a informação aparece no relatório.",
@@ -636,7 +636,7 @@ const GUIA=[
   relT:"Dúvidas durante o preenchimento",
   rel:"O botão <b>Como preencher</b>, no alto de cada bloco, reabre este guia na parte correspondente."}
 ];
-const gd=$("#guia"),GKEY=KEY+"guia-visto";let gi=0,gdAlvo=null;
+const gd=$("#guia");let gi=0,gdAlvo=null;
 function gdRender(anunciar){
   const s=GUIA[gi],n=GUIA.length;
   $("#gdK").textContent=`Guia de preenchimento · passo ${gi+1} de ${n}`;
@@ -663,7 +663,7 @@ $("#gdNext").addEventListener("click",()=>{if(gi<GUIA.length-1)gdStep(gi+1);else
 $("#gdPrev").addEventListener("click",()=>gdStep(gi-1));
 $("#gdSkip").addEventListener("click",()=>gd.close());
 $("#gdX").addEventListener("click",()=>gd.close());
-gd.addEventListener("close",()=>{try{localStorage.setItem(GKEY,"1")}catch(e){}
+gd.addEventListener("close",()=>{
   const id=gdAlvo;gdAlvo=null;if(!id)return;
   setTimeout(()=>{const s=document.getElementById(id);if(!s)return;
     const f=id==="b-id"&&!$("#unidade").value?$("#unidade"):s.querySelector("h2");
@@ -674,7 +674,6 @@ $("#gdOpen").hidden=false;$("#gdOpen").addEventListener("click",()=>abrirGuia(0)
 GUIA.forEach((x,i)=>{const s=x.go&&document.getElementById(x.go),h=s&&s.querySelector("h2");if(!h)return;
   const b=document.createElement("button");b.type="button";b.className="gq";b.textContent="Como preencher";b.setAttribute("aria-label","Como preencher: "+h.textContent);
   b.addEventListener("click",()=>abrirGuia(i));h.before(b)});
-try{if(!localStorage.getItem(GKEY))abrirGuia(0)}catch(e){}
 
 
 /* ---- envio ---- */
