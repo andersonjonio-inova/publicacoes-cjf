@@ -457,7 +457,7 @@ const T={
   <label class="f"><span>Crédito</span><input type="text" data-f="credito" placeholder="Nome do fotógrafo / unidade"></label>
   <label class="f"><span>Ação vinculada</span><select data-f="acao"></select></label></div>`
 };
-function addRow(k,vals){const box=$("#"+k);if(!box.classList.contains("rows"))box.classList.add("rows");const d=document.createElement("div");d.className="row";d.dataset.k=k;d.innerHTML=T[k]()+'<button type="button" class="btn sm x rm">Remover</button>';box.appendChild(d);
+function addRow(k,vals){const box=$("#"+k);if(!box)return null;/* bloco fora da página (ex.: indicadores) */if(!box.classList.contains("rows"))box.classList.add("rows");const d=document.createElement("div");d.className="row";d.dataset.k=k;d.innerHTML=T[k]()+'<button type="button" class="btn sm x rm">Remover</button>';box.appendChild(d);
   $$("select[data-f=acao]",d).forEach(s=>s.innerHTML=actOptions());
   if(vals)$$("[data-f]",d).forEach(el=>{const v=vals[el.dataset.f];if(v==null||el.type==="file")return;if(el.type==="checkbox")el.checked=!!v;else el.value=v});
   if(vals&&vals.marcos)fillMk(d,vals.marcos);
@@ -517,7 +517,7 @@ const KEY="cjf-relgestao-2026-";let tm;
 function save(){clearTimeout(tm);tm=setTimeout(()=>{const c=$("#unidade").value;try{localStorage.setItem(KEY+"last",c);if(c)localStorage.setItem(KEY+c,JSON.stringify(collect()));$("#draftMsg").textContent="Rascunho salvo neste navegador às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" (sem os arquivos)."}catch(e){$("#draftMsg").textContent="Este navegador não guarda rascunho: envie ao terminar."}},600)}
 function loadDraftFor(c){try{return c?JSON.parse(localStorage.getItem(KEY+c)||"null"):null}catch(e){return null}}
 function applyDraft(d){const i=d.identificacao||{};$("#resp").value=i.responsavel||"";$("#cargo").value=i.cargo||"";$("#email").value=i.email||"";$("#tel").value=i.telefone||"";
-  applyActs(d.acoes);["projs","prods","parcs","inds","fotos","persp"].forEach(k=>{$("#"+k).innerHTML=""});
+  applyActs(d.acoes);["projs","prods","parcs","inds","fotos","persp"].forEach(k=>{const b=$("#"+k);if(b)b.innerHTML=""});
   (d.projetos||[]).forEach(v=>addRow("projs",v));(d.produtos||[]).forEach(v=>addRow("prods",v));(d.parcerias||[]).forEach(v=>addRow("parcs",v));(d.indicadores||[]).forEach(v=>addRow("inds",v));(d.fotos||[]).forEach(v=>addRow("fotos",v));(d.perspectivas||[]).forEach(v=>addRow("persp",v));
   $("#apres").value=d.apresentacao||"";(d.destaques||[]).forEach((t,i)=>{$("#d"+(i+1)).value=t||""});$$(".cnt").forEach(c=>c._up());$("#obs").value=d.observacoes||""}
 $("#frm").addEventListener("input",save);$("#frm").addEventListener("change",save);
