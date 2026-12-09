@@ -4,6 +4,8 @@ Formulário para as unidades do Conselho da Justiça Federal informarem o que fo
 
 O formulário tem a Identificação e seis blocos: **1 · Ações prioritárias do Plano de Gestão** (a unidade abre cada eixo e marca as ações em que atuou; para cada ação marcada abrem-se os campos de preenchimento; logo abaixo, "Outros programas e projetos"), **2 · Produtos**, **3 · Parcerias e relações externas**, **4 · Apresentação e destaques**, **5 · Perspectivas para 2027** e **6 · Anexos** (fotos, planilha de gráficos e indicadores com a descrição de cada gráfico, outros documentos e observações). As ações não vêm mais pré-atribuídas a cada unidade: qualquer unidade pode marcar qualquer ação do Plano, o que evita vincular a unidade a ações pelas quais ela não responde.
 
+Na primeira visita abre-se o **guia de preenchimento**: nove passos curtos (boas-vindas, Identificação, blocos 1 a 6 e envio), cada um com o que informar e onde a informação aparece no relatório, e um atalho para o bloco. O guia pode ser reaberto pelo botão "Ver o guia de preenchimento", no cabeçalho, e pelo botão "Como preencher" de cada bloco, que abre o passo correspondente.
+
 ## Acesso web e localização
 
 - **Formulário**: https://andersonjonio-inova.github.io/publicacoes-cjf/relatorio-gestao-2026/
@@ -66,6 +68,7 @@ Na aba Ações, as colunas "Papel da unidade", "Situação" e "% execução" for
 
 ## Manutenção
 - **Unidades e ações**: constantes `UNITS`, `EIXOS` e `ACOES` no início do `<script>` de `docs/index.html` (`ACOES`: `[nº, título, descrição, [responsáveis], [participantes]]`). O eixo sai do número da ação (1.3 → eixo 1). As listas de responsáveis e participantes ficaram só como referência da matriz: o formulário não as usa mais.
+- **Guia de preenchimento**: constante `GUIA` em `docs/index.html`. Atualize-a sempre que mudar um bloco do formulário ou a estrutura do documento gerado. A marca de "guia já visto" fica no navegador, na chave `cjf-relgestao-2026-guia-visto`.
 - **Ordem no consolidado**: `ORDEM_UNIDADES` em `apps-script/Code.gs`.
 - **Alterou o `Code.gs`?** Publique uma nova versão na **mesma implantação**, para a URL não mudar: no editor, **Implantar → Gerenciar implantações → Editar → Nova versão**; pelo terminal, `clasp push` e `clasp create-deployment -i AKfycbyeyXFrH22SF7RFxGbBIePXGBLfmDF9ZerHRa71UxmLRrWYxpWUEVAc2iPnFgM8cri_ -d "descrição"`. Não crie uma implantação nova: ela teria outra URL.
 - **Unidade nova?** Inclua a sigla em `UNITS` (formulário) **e** em `ORDEM_UNIDADES` (serviço): o serviço recusa siglas fora dessa lista.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relatório de Gestão CJF</title>
-<meta name="claude:search" content="Formulário para as unidades do Conselho da Justiça Federal informarem o que fizeram entre agosto e dezembro de 2026. A unidade marca, por eixo do Plano de Gestão, as ações prioritárias em que atuou e descreve cada uma, com marcos com data e processo SEI, além de produtos, parcerias, apresentação do período, destaques, perspectivas para 2027, fotos e a planilha de gráficos e indicadores com a descrição de cada gráfico. Coleta de dados para relatório de gestão semestral.">
+<meta name="claude:search" content="Formulário para as unidades do Conselho da Justiça Federal informarem o que fizeram entre agosto e dezembro de 2026. A unidade marca, por eixo do Plano de Gestão, as ações prioritárias em que atuou e descreve cada uma, com marcos com data e processo SEI, além de produtos, parcerias, apresentação do período, destaques, perspectivas para 2027, fotos e a planilha de gráficos e indicadores com a descrição de cada gráfico. Um guia de preenchimento explica cada parte do formulário e onde a informação aparece no relatório. Coleta de dados para relatório de gestão semestral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f1f2f3,#0b1220);--paper:light-dark(#ffffff,#121c2e);--ink:light-dark(#2d2d30,#e6ebf2);--mut:light-dark(#5d6670,#9aa8b8);--line:light-dark(#d5dce4,#26334a);--g:light-dark(#0167b4,#5aa9e6);--h:light-dark(#004164,#9cc9ee);--g2:light-dark(#e8f1f8,#16273f);--nav:#001f47;--top:#0b3066;--acc:light-dark(#b3261e,#f2867e);--ok:light-dark(#1d7a46,#6fd39f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Ubuntu,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Ubuntu,system-ui,sans-serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0;color:var(--h)}
 .wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
@@ -36,6 +37,10 @@ input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
 .top p{max-width:64ch;margin:14px 0 0;color:#dbe6f3}
 .demo{display:none;background:#fff3c4;color:#4a3b00;font-size:14px;padding:8px 0}
 .demo.on{display:block}
+.gbtn{margin-top:20px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px 10px 12px;border-radius:9px;border:1px solid #9cc0ea;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.gbtn:hover{background:rgb(255 255 255/.08)}
+.gbtn::before,.gq::before{content:"?";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:700;flex:none}
+.gbtn::before{background:#fff;color:var(--nav)}
 </style>
 <div class="demo" id="demoBar" role="status"><div class="wrap">Formulário em preparação: o recebimento de respostas ainda não foi habilitado. O rascunho fica salvo apenas neste navegador, sem os arquivos anexos.</div></div>
 <div class="tbar"><div class="wrap"><span>Conselho da Justiça Federal</span><span>Plano de Gestão 2026–2028</span></div></div>
@@ -44,6 +49,7 @@ input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
   <div class="k">Relatório de Gestão · coleta junto às unidades</div>
   <h1>Relatório de Gestão — agosto a dezembro de 2026</h1>
   <p>Escolha a sua unidade e marque, por eixo do Plano de Gestão, as ações prioritárias em que ela atuou. Descreva o que foi feito, informe produtos e parcerias e envie fotos. Leva cerca de 30 minutos.</p>
+  <button type="button" class="gbtn" id="gdOpen" hidden>Ver o guia de preenchimento</button>
 </div></header>
 
 <style>
@@ -70,6 +76,10 @@ textarea{min-height:96px;resize:vertical;line-height:1.5}
 .btn.x{border-color:var(--line);color:var(--mut)}
 .unitInfo{margin-top:14px;padding:12px 14px;background:var(--g2);border-radius:10px;font-size:15px;display:none}
 .unitInfo.on{display:block}
+.gq{float:right;margin:0 0 10px 14px;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 12px 5px 7px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--g);font-size:14px;font-weight:600;cursor:pointer}
+.gq:hover{background:var(--g2)}
+.gq::before{background:var(--g);color:var(--paper);width:20px;height:20px;font-size:12px}
+@media(max-width:600px){.gq{float:none;margin:0 0 12px}}
 </style>
 <nav class="nav" aria-label="Blocos do formulário"><div class="wrap">
   <a href="#b-id">Identificação</a><a href="#b1">1 · Ações prioritárias</a><a href="#b2">2 · Produtos</a><a href="#b3">3 · Parcerias</a><a href="#b4">4 · Apresentação e destaques</a><a href="#b5">5 · Perspectivas 2027</a><a href="#b6">6 · Anexos</a>
@@ -242,6 +252,49 @@ details.ex>summary>span:first-of-type{flex:1}
   <div class="prog" id="ovProg"><i></i></div>
   <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="ovClose" hidden>Fechar</button></div>
 </div></div>
+
+<style>
+/* Guia de preenchimento: um passo por parte do formulário, com o destino de cada informação no relatório. */
+html:has(dialog.gd[open]){overflow:hidden}
+dialog.gd{width:min(660px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:16px;background:var(--paper);color:var(--ink);box-shadow:0 24px 70px rgb(0 0 0/.38)}
+dialog.gd[open]{display:flex;flex-direction:column;animation:gdIn .22s ease-out}
+dialog.gd::backdrop{background:rgb(0 18 45/.62)}
+.gdh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 0 22px}
+.gdk{font-size:13px;font-weight:700;color:var(--g);letter-spacing:.03em}
+.gdx{width:44px;height:44px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.gdx:hover{background:var(--g2);color:var(--ink)}
+.gds{display:flex;gap:5px;list-style:none;margin:6px 22px 0;padding:0}
+.gds li{flex:1}
+.gds button{display:flex;align-items:center;width:100%;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+.gds button::before{content:"";display:block;width:100%;height:6px;border-radius:99px;background:var(--line)}
+.gds button.done::before{background:color-mix(in srgb,var(--g) 40%,var(--line))}
+.gds button[aria-current]::before{background:var(--g)}
+.gdb{padding:16px 22px 6px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.gdc{animation:gdIn .22s ease-out}
+.gdc h3{font-size:clamp(21px,3.2vw,26px);margin:0 0 8px}
+.gdl{margin:0 0 14px;font-size:16px}
+.gdli{margin:0 0 16px;padding-left:20px}
+.gdli li{margin-bottom:8px;font-size:15px}
+.gdli li::marker{color:var(--g)}
+.gdr{background:var(--g2);border-left:4px solid var(--g);border-radius:8px;padding:11px 14px;font-size:15px;margin:0 0 14px}
+.gdr strong{display:block;color:var(--h);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.gdmt{font-weight:700;color:var(--h);font-size:15px;margin:0 0 8px}
+.gdmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;list-style:none;margin:0 0 16px;padding:0}
+.gdmap button{width:100%;min-height:40px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.gdmap button:hover{border-color:var(--g);color:var(--g)}
+.gdf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 22px 16px;border-top:1px solid var(--line)}
+.gdf .sp{flex:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes gdIn{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.gdh{padding-left:16px}.gds{margin-inline:16px}.gdb{padding-inline:16px}.gdf{padding-inline:16px}.gdmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<dialog class="gd" id="guia" aria-labelledby="gdK">
+  <div class="gdh"><span class="gdk" id="gdK">Guia de preenchimento</span><button type="button" class="gdx" id="gdX" aria-label="Fechar o guia">×</button></div>
+  <ol class="gds" id="gdS" aria-label="Passos do guia"></ol>
+  <div class="gdb" id="gdB"></div>
+  <p class="sr" id="gdLive" aria-live="polite"></p>
+  <div class="gdf"><button type="button" class="btn sm x" id="gdSkip">Pular o guia</button><span class="sp"></span><button type="button" class="btn" id="gdPrev">Voltar</button><button type="button" class="btn pri" id="gdNext" autofocus>Próximo</button></div>
+</dialog>
 
 <script>
 {
@@ -525,6 +578,102 @@ function applyDraft(d){const i=d.identificacao||{};$("#resp").value=i.responsave
   $("#apres").value=d.apresentacao||"";(d.destaques||[]).forEach((t,i)=>{$("#d"+(i+1)).value=t||""});$$(".cnt").forEach(c=>c._up());$("#obs").value=d.observacoes||""}
 $("#frm").addEventListener("input",save);$("#frm").addEventListener("change",save);
 try{const last=localStorage.getItem(KEY+"last");if(last&&UNAME[last]){$("#unidade").value=last;const d=loadDraftFor(last);renderActs();if(d)applyDraft(d)}}catch(e){}
+
+/* ---- guia de preenchimento (abre sozinho na primeira visita; "Como preencher" reabre no bloco) ---- */
+const GUIA=[
+ {k:"Início",t:"Como funciona este formulário",map:1,
+  lead:"Cada unidade do CJF escreve aqui o seu capítulo do Relatório de Gestão de agosto a dezembro de 2026. Este guia mostra o que vai em cada parte do formulário e onde a informação aparece no relatório.",
+  li:["Só a <b>unidade</b> e o <b>responsável pelo preenchimento</b> são obrigatórios. Preencha o que se aplica à sua unidade e deixe o resto em branco.",
+      "O rascunho é salvo neste navegador a cada alteração: você pode parar e voltar depois. Os arquivos anexados não ficam no rascunho; anexe-os pouco antes de enviar.",
+      "A barra no alto da página leva direto a cada bloco, e o botão <b>Como preencher</b> de cada bloco reabre este guia na parte certa."],
+  relT:"Como o relatório é montado",
+  rel:"Encerrado o prazo, as respostas viram um único documento: os destaques abastecem a mensagem do dirigente, as ações prioritárias são reunidas num quadro geral, as perspectivas para 2027 ganham uma seção própria e cada unidade tem o seu capítulo, na ordem do organograma."},
+ {k:"Identificação",go:"b-id",goL:"Ir para a Identificação",t:"Identificação",
+  lead:"Quem responde e por qual unidade.",
+  li:["Escolha a unidade na lista. Se a sua secretaria tiver subunidades, cada uma pode enviar o próprio relatório.",
+      "Informe o responsável pelo preenchimento. Cargo, e-mail e telefone são opcionais e ajudam a equipe a tirar dúvidas.",
+      "Escolhida a unidade, as ações do Plano de Gestão aparecem no bloco 1."],
+  rel:"Aparece no início do documento da unidade, com o protocolo e a data do envio."},
+ {k:"1 · Ações prioritárias",go:"b1",goL:"Ir para o bloco 1",t:"1 · Ações Prioritárias do Plano de Gestão",
+  lead:"O centro do relatório: o que a unidade fez nas ações prioritárias do Plano de Gestão 2026–2028.",
+  li:["Abra um eixo e marque as ações em que a unidade atuou entre agosto e dezembro. Para cada ação marcada abre-se uma ficha logo abaixo da lista.",
+      "Na ficha, conte o que foi feito e registre os marcos com data, os resultados em números, os próximos passos e o processo SEI.",
+      "Marcou por engano? Use <b>Desmarcar esta ação</b>: a ficha sai do envio.",
+      "Iniciativas que não constam do Plano vão em <b>Outros programas e projetos</b>, no fim do bloco, com a origem da demanda."],
+  rel:"Seção 1 do capítulo, organizada por eixo, com o quadro Data | Marco de cada ação. No relatório consolidado, um quadro geral mostra quais unidades informaram cada ação."},
+ {k:"2 · Produtos",go:"b2",goL:"Ir para o bloco 2",t:"2 · Produtos",
+  lead:"As entregas concretas do período.",
+  li:["Normativos, sistemas, painéis, eventos, cursos, publicações e contratações: insira um produto de cada vez.",
+      "Informe o tipo e o mês de entrega e, se houver, a ação do Plano a que o produto se vincula, o processo SEI e um link."],
+  rel:"Seção 2 do capítulo, em quadro com o produto, o tipo, a entrega, a ação, o processo SEI e o link."},
+ {k:"3 · Parcerias",go:"b3",goL:"Ir para o bloco 3",t:"3 · Parcerias e relações externas",
+  lead:"A atuação da unidade com outras instituições.",
+  li:["Acordos, termos de cooperação, redes, visitas e articulações com TRFs, CNJ, STJ e organismos internacionais.",
+      "Indique a natureza, a situação, o objeto e os resultados obtidos."],
+  rel:"Seção 3 do capítulo, em quadro com cada parceria."},
+ {k:"4 · Apresentação e destaques",go:"b4",goL:"Ir para o bloco 4",t:"4 · Apresentação e destaques",
+  lead:"Deixe este bloco para o fim: ele resume o que foi informado nos demais.",
+  li:["<b>Apresentação</b>: até 1.500 caracteres sobre o que a unidade priorizou, as principais entregas e como o trabalho está organizado.",
+      "<b>Destaques</b>: até três resultados, com 300 caracteres cada. Escreva o resultado e o seu efeito, com número quando houver."],
+  rel:"A apresentação abre o capítulo da unidade. Os destaques formam a seção 4 e abastecem a mensagem do dirigente."},
+ {k:"5 · Perspectivas 2027",go:"b5",goL:"Ir para o bloco 5",t:"5 · Perspectivas para 2027",
+  lead:"A visão de conjunto da unidade para o próximo ano.",
+  li:["Registre cada frente de trabalho no formato “frente: o que se pretende”. Ex.: “Implantação do sistema nos TRFs: concluir a implantação em todos os tribunais.”",
+      "Os próximos passos de cada ação continuam no bloco 1. Aqui entram as grandes frentes da unidade."],
+  rel:"Seção 5 do capítulo. No relatório consolidado, as perspectivas de todas as unidades são reunidas numa seção própria."},
+ {k:"6 · Anexos",go:"b6",goL:"Ir para o bloco 6",t:"6 · Anexos",
+  lead:"O material que ilustra e sustenta o que foi informado.",
+  li:["<b>Fotos</b> do período, com legenda (o que, onde e quando) e crédito.",
+      "A <b>planilha de gráficos e indicadores</b> e, para cada gráfico, uma descrição ligada à ação, ao projeto ou à parceria a que ele se refere.",
+      "<b>Outros documentos</b> de apoio e <b>observações</b> para a equipe que consolida o relatório."],
+  rel:"Seção 6 do capítulo: as fotos com legenda, os links dos arquivos e o quadro dos gráficos descritos. As observações aparecem no fim do capítulo."},
+ {k:"Envio",t:"Enviar e guardar o protocolo",
+  lead:"Quando terminar, use o botão <b>Enviar relatório</b>, no rodapé da página.",
+  li:["Se faltar algum item obrigatório, o formulário avisa antes de enviar.",
+      "Com muitas fotos, o envio pode levar alguns minutos. Não feche a página até ver o protocolo.",
+      "O protocolo confirma que o relatório foi recebido. Guarde-o."],
+  relT:"Dúvidas durante o preenchimento",
+  rel:"O botão <b>Como preencher</b>, no alto de cada bloco, reabre este guia na parte correspondente."}
+];
+const gd=$("#guia"),GKEY=KEY+"guia-visto";let gi=0,gdAlvo=null;
+function gdRender(anunciar){
+  const s=GUIA[gi],n=GUIA.length;
+  $("#gdK").textContent=`Guia de preenchimento · passo ${gi+1} de ${n}`;
+  $("#gdS").innerHTML=GUIA.map((x,i)=>`<li><button type="button" data-gdi="${i}" aria-label="Passo ${i+1}: ${esc(x.k)}"${i===gi?' aria-current="step"':""}${i<gi?' class="done"':""}></button></li>`).join("");
+  const c=document.createElement("div");c.className="gdc";
+  c.innerHTML=`<h3>${esc(s.t)}</h3><p class="gdl">${s.lead}</p>`
+   +(s.map?`<p class="gdmt">As partes do formulário</p><ol class="gdmap">${GUIA.slice(1).map((x,i)=>`<li><button type="button" data-gdi="${i+1}">${esc(x.k)}</button></li>`).join("")}</ol>`:"")
+   +`<ul class="gdli">${s.li.map(x=>`<li>${x}</li>`).join("")}</ul>`
+   +`<div class="gdr"><strong>${esc(s.relT||"No relatório")}</strong>${s.rel}</div>`
+   +(s.go?`<p style="margin:0 0 8px"><button type="button" class="btn sm" data-gdgo="${s.go}">${esc(s.goL)} →</button></p>`:"");
+  $("#gdB").replaceChildren(c);$("#gdB").scrollTop=0;
+  $("#gdPrev").hidden=gi===0;$("#gdSkip").hidden=gi===n-1;$("#gdNext").textContent=gi===n-1?"Começar a preencher":"Próximo";
+  if(anunciar)$("#gdLive").textContent=`Passo ${gi+1} de ${n}: ${s.t}`;
+  if(gd.open&&!gd.contains(document.activeElement))$("#gdNext").focus();
+}
+function gdStep(i){gi=Math.max(0,Math.min(GUIA.length-1,i));gdRender(true)}
+function abrirGuia(i){gi=i||0;$("#gdLive").textContent="";gdRender(false);if(!gd.open)gd.showModal();$("#gdNext").focus()}
+gd.addEventListener("click",e=>{
+  const p=e.target.closest("[data-gdi]");if(p){gdStep(+p.dataset.gdi);return}
+  const g=e.target.closest("[data-gdgo]");if(g){gdAlvo=g.dataset.gdgo;gd.close();return}
+  if(e.target===gd){const r=gd.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)gd.close()}});/* clique no fundo, fora da caixa */
+gd.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&gi<GUIA.length-1){e.preventDefault();gdStep(gi+1)}else if(e.key==="ArrowLeft"&&gi>0){e.preventDefault();gdStep(gi-1)}});
+$("#gdNext").addEventListener("click",()=>{if(gi<GUIA.length-1)gdStep(gi+1);else{gdAlvo=$("#unidade").value?null:"b-id";gd.close()}});
+$("#gdPrev").addEventListener("click",()=>gdStep(gi-1));
+$("#gdSkip").addEventListener("click",()=>gd.close());
+$("#gdX").addEventListener("click",()=>gd.close());
+gd.addEventListener("close",()=>{try{localStorage.setItem(GKEY,"1")}catch(e){}
+  const id=gdAlvo;gdAlvo=null;if(!id)return;
+  setTimeout(()=>{const s=document.getElementById(id);if(!s)return;
+    const f=id==="b-id"&&!$("#unidade").value?$("#unidade"):s.querySelector("h2");
+    if(f.tagName==="H2")f.tabIndex=-1;
+    s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});f.focus({preventScroll:true})},0)});
+/* botão no cabeçalho e "Como preencher" em cada bloco */
+$("#gdOpen").hidden=false;$("#gdOpen").addEventListener("click",()=>abrirGuia(0));
+GUIA.forEach((x,i)=>{const s=x.go&&document.getElementById(x.go),h=s&&s.querySelector("h2");if(!h)return;
+  const b=document.createElement("button");b.type="button";b.className="gq";b.textContent="Como preencher";b.setAttribute("aria-label","Como preencher: "+h.textContent);
+  b.addEventListener("click",()=>abrirGuia(i));h.before(b)});
+try{if(!localStorage.getItem(GKEY))abrirGuia(0)}catch(e){}
 
 
 /* ---- envio ---- */
