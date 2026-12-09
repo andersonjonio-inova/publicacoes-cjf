@@ -12,6 +12,8 @@
 
 const TITULO = 'Relatório de Gestão CJF — Ago-Dez 2026';
 const ORDEM_UNIDADES = ['ASI','SG','SPO','SGO','STI','DG','SGP','SAD','AJ','SE','SPI','SGI','DPJ','SA','COM','SSI','SRI','CER','OUV','CEJ','CG','TNU','CESEGI'];
+/** Sigla reservada aos envios de teste (formulário aberto com ?teste=1). Fica marcada e não entra no consolidado. */
+const SIGLA_TESTE = 'TESTE';
 
 const ABAS = {
   'Respostas':   ['Data/hora','Protocolo','Macrounidade','Sigla','Unidade','Responsável','Cargo','E-mail','Telefone','Titular que validou','Destaque 1','Destaque 2','Destaque 3','Observações','Relatório (Google Doc)','Pasta de anexos','Dados completos (JSON)'],
@@ -78,8 +80,11 @@ function pastaEnvio_(c, sigla, protocolo) {
 }
 
 /* ============ Web app ============ */
+/** Verificação de funcionamento: não expõe dados, só informa se o recebimento está configurado. */
 function doGet() {
-  return ContentService.createTextOutput(JSON.stringify({ ok: true, servico: TITULO }))
+  const p = PropertiesService.getScriptProperties();
+  const configurado = !!(p.getProperty('ACCESS_CODE') && p.getProperty('SHEET_ID'));
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, servico: TITULO, configurado: configurado }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -98,21 +103,74 @@ function doPost(e) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Código de acesso guardado em Propriedades do script (ACCESS_CODE). Sem código definido, não exige. */
+/**
+ * Código de acesso guardado em Propriedades do script (ACCESS_CODE).
+ * Sem código configurado, o serviço recusa todos os envios: nunca fica aberto por falta de configuração.
+ */
 function verificarCodigo_(codigo) {
   const esperado = PropertiesService.getScriptProperties().getProperty('ACCESS_CODE');
-  if (esperado && String(codigo || '').trim() !== esperado) throw new Error('Código de acesso inválido.');
+  if (!esperado) throw new Error('O recebimento ainda não foi configurado. Nenhuma informação foi gravada.');
+  if (!iguais_(normalizarCodigo_(codigo), normalizarCodigo_(esperado))) throw new Error('Código de acesso inválido. Nenhuma informação foi gravada.');
+}
+function normalizarCodigo_(v) { return String(v || '').trim().toUpperCase(); }
+/** Comparação em tempo constante, para não revelar o código pelo tempo de resposta. */
+function iguais_(a, b) {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+/** Gera um código no formato CJF-XXXX-XXXX, sem caracteres ambíguos (0/O, 1/I/L). */
+function gerarCodigo_() {
+  const alfabeto = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+  const bytes = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, Utilities.getUuid() + Utilities.getUuid() + Date.now());
+  let s = '';
+  for (let i = 0; i < 8; i++) s += alfabeto.charAt((bytes[i] + 256) % alfabeto.length);
+  return 'CJF-' + s.slice(0, 4) + '-' + s.slice(4);
 }
 
-/** Rode uma vez, trocando o texto, para definir o código de acesso enviado às unidades. */
-function definirCodigoAcesso() {
-  PropertiesService.getScriptProperties().setProperty('ACCESS_CODE', 'TROQUE-ESTE-CODIGO');
-  Logger.log('Código definido.');
+/**
+ * Rode uma vez no editor (Executar → configurar): cria a pasta, a planilha e as abas e,
+ * se ainda não houver, define o código de acesso. O código fica em
+ * Configurações do projeto → Propriedades do script → ACCESS_CODE. Não o publique no GitHub.
+ */
+function configurar() {
+  const r = setup();
+  const props = PropertiesService.getScriptProperties();
+  if (!props.getProperty('ACCESS_CODE')) {
+    // CODIGO_INICIAL_ só existe se um arquivo local, fora do repositório, for enviado junto na primeira configuração.
+    const inicial = (typeof CODIGO_INICIAL_ === 'string' && CODIGO_INICIAL_) ? normalizarCodigo_(CODIGO_INICIAL_) : gerarCodigo_();
+    props.setProperty('ACCESS_CODE', inicial);
+    Logger.log('Código de acesso definido. Consulte-o em Configurações do projeto → Propriedades do script.');
+  } else {
+    Logger.log('Código de acesso já existente: mantido.');
+  }
+  return r;
+}
+
+/** Troca o código de acesso (use se ele vazar). O novo código aparece no registro de execução. */
+function gerarNovoCodigoAcesso() {
+  const novo = gerarCodigo_();
+  PropertiesService.getScriptProperties().setProperty('ACCESS_CODE', novo);
+  Logger.log('Novo código de acesso: ' + novo + ' (envie às unidades; o anterior deixou de valer).');
+}
+
+/** Aceita só as siglas do organograma e a sigla de teste; o protocolo precisa começar pela sigla. */
+function validarEnvio_(sigla, protocolo) {
+  const s = String(sigla || '');
+  if (ORDEM_UNIDADES.indexOf(s) < 0 && s !== SIGLA_TESTE) throw new Error('Unidade inválida.');
+  if (!/^[A-Z]+-\d{8}-\d{6}$/.test(String(protocolo || '')) || String(protocolo).indexOf(s + '-') !== 0) throw new Error('Protocolo inválido.');
+  return s;
+}
+function ehTeste_(sigla, protocolo) {
+  return sigla === SIGLA_TESTE || String(protocolo || '').indexOf(SIGLA_TESTE + '-') === 0;
 }
 
 /** Recebe um arquivo por vez (evita o limite de tamanho por chamada). */
 function uploadFile(m) {
-  if (!m || !m.protocolo || !/^[A-Z]+-\d{8}-\d{6}$/.test(m.protocolo)) throw new Error('Protocolo inválido.');
+  if (!m) throw new Error('Arquivo não informado.');
+  validarEnvio_(m.sigla, m.protocolo);
+  if (!m.data) throw new Error('Arquivo vazio.');
   const c = cfg_();
   const pasta = pastaEnvio_(c, m.sigla, m.protocolo);
   const nome = (m.tipo === 'Foto' ? 'foto-' : '') + String(m.name || 'arquivo').replace(/[\\/:*?"<>|]/g, '_');
@@ -126,6 +184,8 @@ function uploadFile(m) {
 /** Grava as respostas na planilha, salva o JSON e gera o Google Doc da unidade. */
 function submitReport(p) {
   if (!p || !p.unidade || !p.unidade.sigla) throw new Error('Unidade não informada.');
+  validarEnvio_(p.unidade.sigla, p.protocolo);
+  p.destaques = p.destaques || [];
   const c = cfg_();
   const pasta = pastaEnvio_(c, p.unidade.sigla, p.protocolo);
   const json = pasta.createFile(Utilities.newBlob(JSON.stringify(p, null, 2), 'application/json', 'dados-' + p.protocolo + '.json'));
@@ -163,7 +223,13 @@ function append_(ss, aba, rows) {
   if (!rows.length) return;
   const sh = ss.getSheetByName(aba);
   sh.getRange(sh.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows.map(function (r) {
-    return r.map(function (v) { return v == null ? '' : v; }); }));
+    return r.map(celula_); }));
+}
+/** Texto vindo do formulário nunca vira fórmula na planilha (=, +, -, @ iniciais são gravados como texto). */
+function celula_(v) {
+  if (v == null) return '';
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(v)) return "'" + v;
+  return v;
 }
 function num_(v) { return v === '' || v == null || isNaN(Number(v)) ? '' : Number(v); }
 function temConteudoAcao_(a) { return a.status || a.feito || a.numeros || a.proximos || Number(a.pct) > 0; }
@@ -173,7 +239,8 @@ const COR = '#004164';      // azul dos títulos do portal cjf.jus.br
 const COR_TAB = '#002f6c';  // azul-marinho do rodapé do portal
 
 function gerarDocUnidade_(p, c) {
-  const doc = DocumentApp.create('Relatório ' + p.unidade.sigla + ' — Ago-Dez 2026 — ' + p.protocolo);
+  const doc = DocumentApp.create((ehTeste_(p.unidade.sigla, p.protocolo) ? '[TESTE — dados sintéticos] ' : '') +
+    'Relatório ' + p.unidade.sigla + ' — Ago-Dez 2026 — ' + p.protocolo);
   const body = doc.getBody();
   body.setMarginLeft(56).setMarginRight(56);
   escreverUnidade_(body, p, true);
@@ -286,6 +353,7 @@ function consolidar() {
   const ultimo = {};
   dados.forEach(function (r) {
     const sigla = r[3], quando = new Date(r[0]);
+    if (!sigla || ehTeste_(sigla, r[1])) return; // envios de teste nunca entram no consolidado
     if (!ultimo[sigla] || quando > ultimo[sigla].quando) ultimo[sigla] = { quando: quando, json: r[16] };
   });
   const siglas = Object.keys(ultimo).sort(function (a, b) {
@@ -327,4 +395,36 @@ function consolidar() {
   f.moveTo(c.root);
   Logger.log('Consolidado: ' + f.getUrl());
   return f.getUrl();
+}
+
+/* ============ Limpeza dos envios de teste (opcional) ============ */
+/**
+ * Remove das abas apenas as linhas com sigla TESTE e move para a lixeira (recuperável por 30 dias)
+ * a pasta Anexos/TESTE e os documentos de teste. Respostas das unidades não são tocadas.
+ */
+function limparTestes() {
+  const c = cfg_();
+  let linhas = 0;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    Object.keys(ABAS).forEach(function (nome) {
+      const sh = c.ss.getSheetByName(nome);
+      if (!sh || sh.getLastRow() < 2) return;
+      const iSigla = ABAS[nome].indexOf('Sigla'), iProt = ABAS[nome].indexOf('Protocolo');
+      const vals = sh.getRange(2, 1, sh.getLastRow() - 1, ABAS[nome].length).getValues();
+      for (let k = vals.length - 1; k >= 0; k--) {
+        if (ehTeste_(vals[k][iSigla], vals[k][iProt])) { sh.deleteRow(k + 2); linhas++; }
+      }
+    });
+  } finally { lock.releaseLock(); }
+  let arquivos = 0;
+  const pastas = c.anexos.getFoldersByName(SIGLA_TESTE);
+  while (pastas.hasNext()) { pastas.next().setTrashed(true); arquivos++; }
+  const docs = c.docs.getFiles();
+  while (docs.hasNext()) {
+    const f = docs.next();
+    if (f.getName().indexOf('[TESTE') === 0) { f.setTrashed(true); arquivos++; }
+  }
+  Logger.log('Envios de teste removidos: ' + linhas + ' linha(s); ' + arquivos + ' pasta(s)/documento(s) na lixeira.');
 }

@@ -315,19 +315,23 @@ const ACOES=[
 ["C.3","Encontros periódicos da Presidência com equipes","Diálogo direto da alta liderança com servidores de diferentes áreas.",["SG"],["CER","COM"]],
 ["C.4","Série de vídeos curtos institucionais","Conteúdo audiovisual sobre a estrutura e competências de ambos os órgãos.",["COM"],["SPI"]]
 ];
+/* Modo de teste (?teste=1): só a unidade sintética TESTE, que o serviço marca e exclui do consolidado. */
+const TESTE=new URLSearchParams(location.search).get("teste")==="1";
+if(TESTE)UNITS.splice(0,UNITS.length,["Teste técnico",[["TESTE","Envio de teste — dados sintéticos"]]]);
 const UNAME={},UMACRO={};UNITS.forEach(([g,us])=>us.forEach(([c,n])=>{UNAME[c]=n;UMACRO[c]=g}));
 const AMAP={};ACOES.forEach(a=>AMAP[a[0]]=a);
 const STATUS=["","Concluída","Em andamento — no prazo","Em andamento — com atraso","Não iniciada","Suspensa / cancelada","Sem atuação da unidade no período"];
 const MESES=["ago","set","out","nov","dez"];
 /* ===== Configuração para o GitHub Pages =====
    Cole aqui a URL do app da Web do Apps Script (termina em /exec). Vazia = modo de pré-visualização. */
-const API_URL="";
+const API_URL="https://script.google.com/macros/s/AKfycbyeyXFrH22SF7RFxGbBIePXGBLfmDF9ZerHRa71UxmLRrWYxpWUEVAc2iPnFgM8cri_/exec";
 const IS_GAS=typeof google!=="undefined"&&google.script&&google.script.run;
 const LIVE=IS_GAS||!!API_URL;
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const siglas=l=>l.map(c=>UNAME[c]?c:c).join(", ")||"—";
 if(!LIVE){$("#demoBar").classList.add("on");$("#enviar").textContent="Envio ainda não habilitado";}
+else if(TESTE){$("#demoBar .wrap").textContent="Modo de teste: os envios usam a unidade sintética TESTE, ficam marcados como teste e não entram no relatório consolidado.";$("#demoBar").classList.add("on")}
 
 /* ---- seletor de unidades ---- */
 $("#unidade").insertAdjacentHTML("beforeend",UNITS.map(([g,us])=>`<optgroup label="${esc(g)}">${us.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join("")}</optgroup>`).join(""));
@@ -486,7 +490,8 @@ const call=async(fn,arg)=>{
   if(IS_GAS)return new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](arg,$("#codigo").value.trim()));
   if(!API_URL)throw new Error("O recebimento de respostas ainda não foi habilitado. Nenhuma informação foi enviada.");
   // text/plain evita a pré-verificação CORS; o Apps Script responde com JSON
-  const r=await fetch(API_URL,{method:"POST",body:JSON.stringify({fn,arg,codigo:$("#codigo").value.trim()}),redirect:"follow"});
+  let r;try{r=await fetch(API_URL,{method:"POST",body:JSON.stringify({fn,arg,codigo:$("#codigo").value.trim()}),redirect:"follow"})}
+  catch(e){throw new Error("Não foi possível conectar ao serviço de recebimento. Verifique a conexão e tente de novo; nada foi confirmado como recebido.")}
   let j;try{j=await r.json()}catch(e){throw new Error("Resposta inesperada do servidor ("+r.status+").")}
   if(!j.ok)throw new Error(j.erro||"Falha no envio.");return j.resultado};
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(f)});
