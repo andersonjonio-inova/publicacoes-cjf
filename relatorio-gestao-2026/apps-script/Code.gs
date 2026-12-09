@@ -24,11 +24,12 @@ const ABAS = {
   'Parcerias':   ['Protocolo','Sigla','Instituição','Natureza','Situação','Objeto','Mês','Ação vinculada','Resultados','Processo SEI'],
   'Marcos':      ['Protocolo','Sigla','Tipo','Ação ou projeto','Data','Marco'],
   'Perspectivas': ['Protocolo','Sigla','Frente','O que se pretende em 2027','Ação vinculada'],
+  'Gráficos':    ['Protocolo','Sigla','Gráfico','Programa, projeto ou parceria','O que mostra'],
   'Destaques':   ['Protocolo','Macrounidade','Sigla','Unidade','Nº','Destaque','Caracteres'],
   'Anexos':      ['Protocolo','Sigla','Tipo','Arquivo','Legenda','Crédito','Ação vinculada','Link','ID do arquivo']
 };
 /** Mude quando ABAS mudar: o serviço acrescenta sozinho as abas e colunas novas na planilha existente. */
-const VERSAO_ABAS = '2';
+const VERSAO_ABAS = '3';
 
 /* ============ Configuração (rode uma vez) ============ */
 function setup() {
@@ -198,7 +199,8 @@ function submitReport(p) {
     const acoes = (p.acoes || []).filter(temConteudoAcao_);
     const projetos = (p.projetos || []).filter(function (x) { return x.nome; });
     append_(c.ss, 'Ações', acoes.map(function (a) {
-      return [pr, sg, a.id, a.titulo, a.eixo, a.papel, a.status, Number(a.pct || 0) / 100, a.feito, a.numeros, a.proximos, a.sei]; }));
+      // Papel, situação e % de execução não são mais perguntados; as colunas ficam para os envios antigos.
+      return [pr, sg, a.id, a.titulo, a.eixo, a.papel, a.status, Number(a.pct) > 0 ? Number(a.pct) / 100 : '', a.feito, a.numeros, a.proximos, a.sei]; }));
     append_(c.ss, 'Outros projetos', projetos.map(function (x) {
       return [pr, sg, x.nome, x.eixo, x.status, x.descricao, x.origem, x.origemDet, x.sei]; }));
     append_(c.ss, 'Produtos', (p.produtos || []).filter(function (x) { return x.nome; }).map(function (x) {
@@ -213,6 +215,8 @@ function submitReport(p) {
     append_(c.ss, 'Marcos', marcos);
     append_(c.ss, 'Perspectivas', listaPerspectivas_(p.perspectivas).map(function (x) {
       return [pr, sg, x.frente, x.pretende, acao(x.acao)]; }));
+    append_(c.ss, 'Gráficos', listaGraficos_(p.graficos).map(function (x) {
+      return [pr, sg, x.titulo, x.vinculo, x.descricao]; }));
     append_(c.ss, 'Destaques', (p.destaques || []).map(function (d, i) {
       return [pr, p.unidade.macro, sg, p.unidade.nome, i + 1, d, String(d || '').length]; })
       .filter(function (r) { return r[5]; })); // destaques são opcionais: só grava os preenchidos
@@ -248,6 +252,11 @@ function listaMarcos_(l) {
 function listaPerspectivas_(l) {
   return (Array.isArray(l) ? l : []).filter(function (x) { return x && (x.frente || x.pretende); });
 }
+function listaGraficos_(l) {
+  return (Array.isArray(l) ? l : []).filter(function (x) { return x && (x.titulo || x.descricao); });
+}
+/** Planilha anexada: o nome do tipo mudou ('Planilha de dados' nos envios antigos). */
+const TIPOS_DOC = ['Planilha de gráficos e indicadores', 'Planilha de dados', 'Documento'];
 /** 'aaaa-mm-dd' do formulário → data da planilha (meio-dia, para não virar o dia em outro fuso). */
 function data_(s) {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
@@ -355,14 +364,16 @@ function escreverUnidade_(body, p, completo) {
     paragrafos_(body, p.apresentacao);
   }
 
-  h_(body, '0. Programas e projetos', H2);
+  h_(body, '1. Ações prioritárias do Plano de Gestão', H2);
   const comConteudo = (p.acoes || []).filter(temConteudoAcao_);
   const semRegistro = (p.acoes || []).filter(function (a) { return !temConteudoAcao_(a); });
+  if (!comConteudo.length) body.appendParagraph('Nenhuma ação prioritária informada.');
   let eixo = '';
   comConteudo.forEach(function (a) {
     if (a.eixo !== eixo) { eixo = a.eixo; h_(body, eixo, H3); }
-    h_(body, a.id + ' ' + a.titulo + ' — ' + a.papel.toLowerCase(), H4);
-    rot_(body, 'Situação', (a.status || 'não informada') + ' · execução acumulada ' + (a.pct || 0) + '%');
+    h_(body, a.id + ' ' + a.titulo + (a.papel ? ' — ' + String(a.papel).toLowerCase() : ''), H4);
+    // Situação e execução só existem em envios feitos antes da mudança do formulário.
+    if (a.status || Number(a.pct) > 0) rot_(body, 'Situação', (a.status || 'não informada') + ' · execução acumulada ' + (a.pct || 0) + '%');
     rot_(body, 'O que foi feito', a.feito);
     marcos_(body, a.marcos);
     rot_(body, 'Resultados em números', a.numeros);
@@ -384,37 +395,44 @@ function escreverUnidade_(body, p, completo) {
     });
   }
 
-  h_(body, '1. Produtos', H2);
+  h_(body, '2. Produtos', H2);
   const prods = (p.produtos || []).filter(function (x) { return x.nome; });
   if (prods.length) tabela_(body, ['Produto', 'Tipo', 'Entrega', 'Ação / SEI', 'Descrição', 'Link'],
     prods.map(function (x) { return [x.nome, x.tipo, x.data, vinculo_(x), x.descricao, x.link]; }));
   else body.appendParagraph('Nenhum produto informado.');
 
-  h_(body, '2. Parcerias e relações externas', H2);
+  h_(body, '3. Parcerias e relações externas', H2);
   const parcs = (p.parcerias || []).filter(function (x) { return x.instituicao; });
   if (parcs.length) tabela_(body, ['Instituição', 'Natureza', 'Situação', 'Objeto', 'Ação / SEI', 'Resultados'],
     parcs.map(function (x) { return [x.instituicao, x.tipo, x.situacao, x.objeto, vinculo_(x), x.resultados]; }));
   else body.appendParagraph('Nenhuma parceria informada.');
 
-  h_(body, '3. Destaques do semestre', H2);
+  h_(body, '4. Destaques do semestre', H2);
   const dest = (p.destaques || []).filter(String);
   dest.forEach(function (d) { body.appendListItem(d).setGlyphType(DocumentApp.GlyphType.NUMBER); });
   if (!dest.length) body.appendParagraph('Nenhum destaque informado.');
 
-  h_(body, '4. Perspectivas para 2027', H2);
+  h_(body, '5. Perspectivas para 2027', H2);
   if (!perspectivas_(body, p.perspectivas)) body.appendParagraph('Nenhuma perspectiva informada.');
 
-  h_(body, '5. Anexos', H2);
+  h_(body, '6. Anexos', H2);
   (p.fotos || []).forEach(function (f) {
     if (!f.arquivoId) return;
     imagem_(body, f.arquivoId, 380);
     const legenda = [f.legenda, f.credito ? 'Foto: ' + f.credito : ''].filter(String).join(' — ');
     if (legenda) body.appendParagraph(legenda).editAsText().setFontSize(9).setItalic(true);
   });
-  (p.anexos || []).filter(function (a) { return a.tipo === 'Planilha de dados' || a.tipo === 'Documento'; }).forEach(function (a) {
+  (p.anexos || []).filter(function (a) { return TIPOS_DOC.indexOf(a.tipo) >= 0; }).forEach(function (a) {
     const par = body.appendParagraph(a.tipo + ': ');
     par.appendText(a.nome).setLinkUrl(a.url);
   });
+  const grafs = listaGraficos_(p.graficos);
+  if (grafs.length) {
+    const par = body.appendParagraph('');
+    par.appendText('Gráficos da planilha:').setBold(true);
+    tabela_(body, ['Gráfico', 'Programa, projeto ou parceria', 'O que mostra'],
+      grafs.map(function (x) { return [x.titulo, x.vinculo, x.descricao]; }));
+  }
   if (p.observacoes) { h_(body, 'Observações da unidade', H3); body.appendParagraph(p.observacoes); }
 }
 
@@ -454,13 +472,17 @@ function consolidar() {
     dest.forEach(function (d) { body.appendListItem(d); });
   });
 
-  h_(body, 'Execução das ações do Plano de Gestão', DocumentApp.ParagraphHeading.HEADING1);
-  const linhas = [];
+  h_(body, 'Ações prioritárias com registro no período', DocumentApp.ParagraphHeading.HEADING1);
+  const porAcao = {};
   envios.forEach(function (p) {
-    (p.acoes || []).filter(temConteudoAcao_).forEach(function (a) { linhas.push([a.id, a.titulo, p.unidade.sigla, a.papel, a.status, (a.pct || 0) + '%']); });
+    (p.acoes || []).filter(temConteudoAcao_).forEach(function (a) {
+      (porAcao[a.id] = porAcao[a.id] || { titulo: a.titulo, unidades: [] }).unidades.push(p.unidade.sigla);
+    });
   });
-  linhas.sort(function (a, b) { return a[0].localeCompare(b[0], 'pt', { numeric: true }); });
-  tabela_(body, ['Nº', 'Ação', 'Unidade', 'Papel', 'Situação', 'Execução'], linhas);
+  const linhas = Object.keys(porAcao).sort(function (a, b) { return a.localeCompare(b, 'pt', { numeric: true }); })
+    .map(function (n) { return [n, porAcao[n].titulo, porAcao[n].unidades.join(', ')]; });
+  if (linhas.length) tabela_(body, ['Nº', 'Ação', 'Unidades que informaram'], linhas, [44]);
+  else body.appendParagraph('Nenhuma ação prioritária informada.');
 
   h_(body, 'Perspectivas para 2027', DocumentApp.ParagraphHeading.HEADING1);
   let comPerspectivas = 0;

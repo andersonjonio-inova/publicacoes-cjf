@@ -1,6 +1,8 @@
 # Formulário — Relatório de Gestão CJF (agosto a dezembro de 2026)
 
-Formulário para as unidades do Conselho da Justiça Federal informarem o que foi feito no período, a partir das ações da matriz de execução e responsabilidade do Plano de Gestão 2026–2028.
+Formulário para as unidades do Conselho da Justiça Federal informarem o que foi feito no período, a partir das ações prioritárias do Plano de Gestão 2026–2028.
+
+O formulário tem a Identificação e seis blocos: **1 · Ações prioritárias do Plano de Gestão** (a unidade abre cada eixo e marca as ações em que atuou; para cada ação marcada abrem-se os campos de preenchimento; logo abaixo, "Outros programas e projetos"), **2 · Produtos**, **3 · Parcerias e relações externas**, **4 · Apresentação e destaques**, **5 · Perspectivas para 2027** e **6 · Anexos** (fotos, planilha de gráficos e indicadores com a descrição de cada gráfico, outros documentos e observações). As ações não vêm mais pré-atribuídas a cada unidade: qualquer unidade pode marcar qualquer ação do Plano, o que evita vincular a unidade a ações pelas quais ela não responde.
 
 ## Acesso web e localização
 
@@ -47,21 +49,23 @@ Se usar um repositório dedicado com a estrutura desta pasta local, configure **
 ```
 Relatório de Gestão CJF — Ago-Dez 2026/          (no Drive de quem implantou o Apps Script)
 ├─ Respostas — Relatório de Gestão CJF   abas: Respostas, Ações, Outros projetos, Produtos,
-│                                         Parcerias, Marcos, Perspectivas, Destaques, Anexos
+│                                         Parcerias, Marcos, Perspectivas, Gráficos, Destaques, Anexos
 ├─ Relatórios por unidade/               um Google Doc por envio, com as fotos
 ├─ Anexos/<SIGLA>/<protocolo>/           fotos, planilhas, documentos e o JSON completo do envio
 └─ Relatório de Gestão … consolidado     gerado pela função consolidar()
 ```
-Ao encerrar o prazo, execute **`consolidar`** no Apps Script: sai um Google Doc com os destaques de todas as unidades (insumo para a mensagem do dirigente), a tabela de execução das ações, as perspectivas para 2027 de todas as unidades e o relatório de cada unidade na ordem do organograma. O capítulo de cada unidade abre com a apresentação do período e traz, em cada ação ou projeto, o quadro "Data | Marco" e o processo SEI. Reenvios são aceitos; vale o mais recente de cada unidade. Envios de teste (sigla `TESTE`) nunca entram no consolidado.
+Ao encerrar o prazo, execute **`consolidar`** no Apps Script: sai um Google Doc com os destaques de todas as unidades (insumo para a mensagem do dirigente), o quadro das ações prioritárias com registro no período (cada ação com as unidades que a informaram), as perspectivas para 2027 de todas as unidades e o relatório de cada unidade na ordem do organograma. O capítulo de cada unidade abre com a apresentação do período e traz, em cada ação ou projeto, o quadro "Data | Marco" e o processo SEI. Reenvios são aceitos; vale o mais recente de cada unidade. Envios de teste (sigla `TESTE`) nunca entram no consolidado.
 
-Campos de rastreio: processo SEI (ações, outros projetos, produtos e parcerias), marcos com data (ações e outros projetos, gravados um por linha na aba Marcos) e origem dos outros projetos. A aba Perspectivas tem uma linha por frente informada.
+Campos de rastreio: processo SEI (ações, outros projetos, produtos e parcerias), marcos com data (ações e outros projetos, gravados um por linha na aba Marcos) e origem dos outros projetos. A aba Perspectivas tem uma linha por frente informada, e a aba Gráficos uma linha por gráfico descrito (título, programa, projeto ou parceria a que se refere e o que mostra); no documento da unidade, os gráficos aparecem em quadro no bloco 6.
+
+Na aba Ações, as colunas "Papel da unidade", "Situação" e "% execução" foram mantidas para não deslocar as demais, mas ficam vazias nos envios novos: o formulário não pergunta mais o papel da unidade, a situação nem a execução acumulada. Envios antigos continuam exibindo esses dados no documento.
 
 ### Envios de teste
 - Abra o formulário com `?teste=1`: só a unidade sintética **TESTE** aparece. O serviço aceita essa sigla, grava com a marca TESTE em todas as abas e cria o documento com o prefixo “[TESTE — dados sintéticos]”.
 - Para retirar os testes antes de abrir a coleta, execute **`limparTestes`** no editor: remove só as linhas com sigla TESTE e manda para a lixeira (recuperável por 30 dias) a pasta `Anexos/TESTE` e os documentos de teste. Respostas das unidades não são tocadas.
 
 ## Manutenção
-- **Unidades e ações**: constantes `UNITS` e `ACOES` no início do `<script>` de `docs/index.html` (`[nº, título, descrição, [responsáveis], [participantes]]`).
+- **Unidades e ações**: constantes `UNITS`, `EIXOS` e `ACOES` no início do `<script>` de `docs/index.html` (`ACOES`: `[nº, título, descrição, [responsáveis], [participantes]]`). O eixo sai do número da ação (1.3 → eixo 1). As listas de responsáveis e participantes ficaram só como referência da matriz: o formulário não as usa mais.
 - **Ordem no consolidado**: `ORDEM_UNIDADES` em `apps-script/Code.gs`.
 - **Alterou o `Code.gs`?** Publique uma nova versão na **mesma implantação**, para a URL não mudar: no editor, **Implantar → Gerenciar implantações → Editar → Nova versão**; pelo terminal, `clasp push` e `clasp create-deployment -i AKfycbyeyXFrH22SF7RFxGbBIePXGBLfmDF9ZerHRa71UxmLRrWYxpWUEVAc2iPnFgM8cri_ -d "descrição"`. Não crie uma implantação nova: ela teria outra URL.
 - **Unidade nova?** Inclua a sigla em `UNITS` (formulário) **e** em `ORDEM_UNIDADES` (serviço): o serviço recusa siglas fora dessa lista.
