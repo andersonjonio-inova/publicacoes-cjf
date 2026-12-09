@@ -11,7 +11,10 @@
  */
 
 const TITULO = 'Relatório de Gestão CJF — Ago-Dez 2026';
-const ORDEM_UNIDADES = ['ASI','SG','SPO','SGO','STI','DG','SGP','SAD','AJ','CESEGI','SE','SPI','SGI','DPJ','SA','CG','CEJ','TNU'];
+/** Siglas aceitas e ordem no consolidado (organograma do CJF de 24/8/2026). */
+const ORDEM_UNIDADES = ['SG','ASESG','ASSES','ASINT','ASIJF','SPO','SGO','STI',
+  'DG','ASJUR','CESEGI','CEGDOC','CEREVI','SGP','SAD',
+  'SE','SPI','SGI','DPJ','SA','CG','CEJ','TNU'];
 /** Sigla reservada aos envios de teste (formulário aberto com ?teste=1). Fica marcada e não entra no consolidado. */
 const SIGLA_TESTE = 'TESTE';
 

@@ -298,14 +298,13 @@ dialog.gd::backdrop{background:rgb(0 18 45/.62)}
 
 <script>
 {
-/* ======== Dados: unidades (reunião de 60 dias) e ações (matriz + plano) ======== */
+/* ======== Dados: unidades (organograma do CJF de 24/8/2026) e ações (matriz + plano) ======== */
 const UNITS=[
- ["Assessoria de Segurança Institucional da JF",[["ASI","Assessoria de Segurança Institucional da Justiça Federal"]]],
- ["Secretaria-Geral",[["SG","Secretaria-Geral (gabinete)"],["SPO","Secretaria de Planejamento, Orçamento e Finanças da JF"],["SGO","Secretaria de Gestão de Obras da JF"],["STI","Secretaria de Tecnologia da Informação"]]],
- ["Diretoria-Geral",[["DG","Diretoria-Geral (gabinete)"],["SGP","Secretaria de Gestão de Pessoas"],["SAD","Secretaria de Administração"],["AJ","Assessoria Jurídica"],["CESEGI","DG/CESEGI"]]],
- ["Secretaria de Estratégia e Projetos",[["SE","Secretaria de Estratégia e Projetos (gabinete)"],["SPI","Secretaria de Projetos e Inovação (inclui Ipê-Lab)"],["SGI","Secretaria de Governança e Inteligência Analítica"],["DPJ","Departamento de Pesquisas Judiciárias"]]],
+ ["Secretaria-Geral",[["SG","Secretaria-Geral"],["ASESG","Assessoria Especial"],["ASSES","Assessoria de Apoio às Sessões"],["ASINT","Assessoria de Assuntos Institucionais"],["ASIJF","Assessoria de Segurança Institucional da Justiça Federal"],["SPO","Secretaria de Planejamento, Orçamento e Finanças da Justiça Federal"],["SGO","Secretaria de Gestão de Obras da Justiça Federal"],["STI","Secretaria de Tecnologia da Informação"]]],
+ ["Diretoria-Geral",[["DG","Diretoria-Geral"],["ASJUR","Assessoria Jurídica"],["CESEGI","Centro de Segurança Institucional e Transporte"],["CEGDOC","Centro de Gestão Documental"],["CEREVI","Centro de Revisão de Documentos e Publicações"],["SGP","Secretaria de Gestão de Pessoas"],["SAD","Secretaria de Administração"]]],
+ ["Secretaria de Estratégia e Projetos",[["SE","Secretaria de Estratégia e Projetos"],["SPI","Secretaria de Projetos e Inovação"],["SGI","Secretaria de Governança e Inteligência Analítica"],["DPJ","Departamento de Pesquisas Judiciárias"]]],
  ["Secretaria de Auditoria",[["SA","Secretaria de Auditoria"]]],
- ["Corregedoria-Geral da Justiça Federal",[["CG","Corregedoria-Geral da Justiça Federal (gabinete)"],["CEJ","Centro de Estudos Judiciários (CEJ)"],["TNU","Turma Nacional de Uniformização"]]]
+ ["Corregedoria-Geral da Justiça Federal",[["CG","Corregedoria-Geral da Justiça Federal"],["CEJ","Centro de Estudos Judiciários"],["TNU","Turma Nacional de Uniformização dos Juizados Especiais Federais"]]]
 ];
 const EIXOS={"1":"Eixo 1 — Coordenação Integrada e Governança Baseada em Evidências","2":"Eixo 2 — Transformação Digital e Integração Tecnológica","3":"Eixo 3 — Gestão da Litigiosidade e Articulação Interinstitucional","4":"Eixo 4 — Capital Humano e Gestão do Conhecimento","5":"Eixo 5 — Inovação, Pesquisa e Rede Nacional da JF","6":"Eixo 6 — Justiça Federal mais próxima à sociedade","P":"Pilar — Recursos, Infraestrutura e Governança","C":"Identidade e Cultura Institucional CJF–STJ"};
 // [nº, título, descrição, responsáveis, participantes]
@@ -414,7 +413,7 @@ if(!LIVE){$("#demoBar").classList.add("on");$("#enviar").textContent="Envio aind
 else if(TESTE){$("#demoBar .wrap").textContent="Modo de teste: os envios usam a unidade sintética TESTE, ficam marcados como teste e não entram no relatório consolidado.";$("#demoBar").classList.add("on")}
 
 /* ---- seletor de unidades ---- */
-$("#unidade").insertAdjacentHTML("beforeend",UNITS.map(([g,us])=>`<optgroup label="${esc(g)}">${us.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join("")}</optgroup>`).join(""));
+$("#unidade").insertAdjacentHTML("beforeend",UNITS.map(([g,us])=>`<optgroup label="${esc(g)}">${us.map(([c,n])=>`<option value="${c}">${esc(n)} (${c})</option>`).join("")}</optgroup>`).join(""));
 /* Ações prioritárias: a unidade escolhe livremente, por eixo, as ações do Plano em que atuou (sem vínculo prévio com a matriz). */
 function actCard(a){
   const [n,t,d]=a;
@@ -577,6 +576,8 @@ function applyDraft(d){const i=d.identificacao||{};$("#resp").value=i.responsave
   (d.projetos||[]).forEach(v=>addRow("projs",v));(d.produtos||[]).forEach(v=>addRow("prods",v));(d.parcerias||[]).forEach(v=>addRow("parcs",v));(d.indicadores||[]).forEach(v=>addRow("inds",v));(d.fotos||[]).forEach(v=>addRow("fotos",v));(d.graficos||[]).forEach(v=>addRow("grafs",v));(d.perspectivas||[]).forEach(v=>addRow("persp",v));
   $("#apres").value=d.apresentacao||"";(d.destaques||[]).forEach((t,i)=>{$("#d"+(i+1)).value=t||""});$$(".cnt").forEach(c=>c._up());$("#obs").value=d.observacoes||""}
 $("#frm").addEventListener("input",save);$("#frm").addEventListener("change",save);
+/* Siglas que mudaram com o organograma de 24/8/2026 (ASI → ASIJF, AJ → ASJUR): o rascunho salvo com a sigla antiga passa para a nova. */
+if(!TESTE)try{[["ASI","ASIJF"],["AJ","ASJUR"]].forEach(([v,n])=>{const d=localStorage.getItem(KEY+v);if(d){if(!localStorage.getItem(KEY+n))localStorage.setItem(KEY+n,d);localStorage.removeItem(KEY+v)}if(localStorage.getItem(KEY+"last")===v)localStorage.setItem(KEY+"last",n)})}catch(e){}
 try{const last=localStorage.getItem(KEY+"last");if(last&&UNAME[last]){$("#unidade").value=last;const d=loadDraftFor(last);renderActs();if(d)applyDraft(d)}}catch(e){}
 
 /* ---- guia de preenchimento (abre sozinho na primeira visita; "Como preencher" reabre no bloco) ---- */
