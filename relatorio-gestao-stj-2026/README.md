@@ -19,6 +19,7 @@ O **guia de preenchimento** tem nove passos curtos (boas-vindas, Identificação
 - **Formulário**: https://andersonjonio-inova.github.io/publicacoes-cjf/relatorio-gestao-stj-2026/
 - **Modo de teste**: https://andersonjonio-inova.github.io/publicacoes-cjf/relatorio-gestao-stj-2026/?teste=1 — a unidade fica fixa como TESTE; os envios ficam marcados e não entram no consolidado.
 - **Código no GitHub**: https://github.com/andersonjonio-inova/publicacoes-cjf/tree/main/relatorio-gestao-stj-2026
+- **Situação do recebimento**: habilitado desde 10/12/2026, depois da autorização do proprietário. Não há código de acesso: qualquer pessoa com o link do formulário pode enviar. O protocolo só aparece depois que o serviço confirma a gravação no Drive.
 - **Serviço (app da Web do Apps Script)**: https://script.google.com/macros/s/AKfycbxBolZZTS_LPjLF73ih9vSnffgpk8HlwL2iat7iXFtTBJsWsZX2huTAH4gPNB2Ljt8S/exec. Uma chamada GET devolve só `{ok, servico, configurado, recebendo}`, sem dados.
 - **Projeto do Apps Script**: "Relatório de Gestão STJ — formulário Ago-Dez 2026", em https://script.google.com/d/1epxHTWLQoBDVtHMm8SYlt5LtH-1HC-_5XeuC4rmZaE-pFhBcbt4FhebP/edit
 - O formulário está em uma subpasta do mesmo repositório de publicações do formulário do CJF, ao lado dele, sem alterar as demais páginas. Este repositório reúne materiais de trabalho e não é um portal oficial do STJ.
@@ -37,13 +38,13 @@ Navegador da unidade ──(GitHub Pages)──POST──▶ Apps Script do STJ 
 ## 1. Serviço no Google Apps Script
 O projeto foi criado e publicado como **App da Web** (*executar como*: proprietário; *acesso*: qualquer pessoa). Essa é uma exigência do formulário público, que não tem login. As respostas e os anexos ficam privados no Drive do proprietário.
 
-**Passo que só o proprietário pode fazer (uma vez):**
+**Autorização inicial** (feita pelo proprietário em 10/12/2026; repita só se recriar o projeto em outra conta):
 1. Abra o projeto no editor (link acima).
 2. Escolha a função **`configurar`** no seletor e clique em **Executar**.
 3. Em "Autorização necessária", clique em **Revisar permissões** e escolha a conta. Aparece "O Google não verificou este app", o aviso normal para scripts próprios: clique em **Avançado → Acessar … (não seguro) → Permitir**. As permissões pedidas são Drive, Planilhas e Documentos.
 4. O registro de execução mostra os links da **Pasta** e da **Planilha**. A pasta exclusiva "Relatório de Gestão STJ — Ago-Dez 2026" é criada na raiz do seu Drive.
 
-Até essa autorização, o serviço responde "Acesso negado" e o formulário não consegue enviar.
+Sem essa autorização, o serviço responde "Acesso negado" e o formulário não consegue enviar.
 
 ### Abrir e encerrar o recebimento
 - O recebimento fica aberto a partir da autorização.
