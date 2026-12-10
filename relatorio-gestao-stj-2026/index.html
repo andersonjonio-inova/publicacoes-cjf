@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de Gestão STJ</title>
+<meta name="claude:search" content="Formulário para as unidades do Superior Tribunal de Justiça informarem o que fizeram entre agosto e dezembro de 2026. A unidade digita o próprio nome e marca, por eixo do Plano de Gestão do STJ (biênio 2026–2028), as ações prioritárias em que atuou e descreve cada uma, com marcos com data e processo SEI, além de produtos, parcerias, apresentação do período, destaques, perspectivas para 2027, fotos e a planilha de gráficos e indicadores com a descrição de cada gráfico. Um guia de preenchimento explica cada parte do formulário e onde a informação aparece no relatório. Coleta de dados para relatório de gestão semestral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOZ: formal, institucional, serena — um formulário oficial bem composto.
+   IDEIA: o caderno de prestação de contas do Plano de Gestão do STJ, preenchido por eixo.
+   IMAGEM: o próprio formulário; as ações marcadas surgem como fichas numeradas por eixo.
+   COR E TIPO: identidade do portal stj.jus.br — faixa branca com o logotipo, azul-marinho #004164 na barra e no cabeçalho,
+   azul #0a608f nas ações e o dourado #f5af00 do portal no botão de envio; Ubuntu, a fonte do portal.
+   LEIAUTE: uma coluna calma de até 860px, navegação de blocos em linha, rodapé fixo com envio. */
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fa,#0b1520);--paper:light-dark(#ffffff,#122131);--ink:light-dark(#323f4b,#e6ebf2);--mut:light-dark(#5b6873,#9aabbb);--line:light-dark(#cbd2d9,#253a4f);--g:light-dark(#0a608f,#62b2e3);--h:light-dark(#004164,#9fd0f0);--g2:light-dark(#e6eff5,#15293b);--nav:#004164;--top:#003c5f;--ouro:#f5af00;--acc:light-dark(#b3261e,#f2867e);--ok:light-dark(#1d7a46,#6fd39f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Ubuntu,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Ubuntu,system-ui,sans-serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0;color:var(--h)}
+.wrap{max-width:880px;margin:0 auto;padding:0 max(4vw,16px)}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tbar{background:var(--nav);color:#fff;font-size:13px}
+.tbar .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:7px}
+/* faixa do logotipo: branca nos dois temas, como no portal do STJ (o logotipo colorido foi feito para fundo branco) */
+.marca{background:#fff;border-bottom:1px solid #dfe7ed}
+.marca .wrap{padding-block:clamp(12px,2vw,18px)}
+.marca img{height:clamp(34px,5.4vw,46px);width:auto;display:block}
+.top{background:var(--nav);color:#fff;padding:clamp(24px,4vw,40px) 0 clamp(26px,4vw,42px);border-bottom:4px solid var(--ouro)}
+.top .k{font-size:14px;color:#ffd07b;margin-bottom:8px}
+.top h1{font-size:clamp(28px,4.6vw,42px);color:#fff}
+.top p{max-width:64ch;margin:14px 0 0;color:#dbe8f1}
+.demo{display:none;background:#fff3c4;color:#4a3b00;font-size:14px;padding:8px 0}
+.demo.on{display:block}
+.gbtn{margin-top:20px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 18px 10px 12px;border-radius:9px;border:1px solid #8fc1df;background:transparent;color:#fff;font-weight:600;cursor:pointer}
+.gbtn:hover{background:rgb(255 255 255/.08)}
+.gbtn::before,.gq::before{content:"?";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:700;flex:none}
+.gbtn::before{background:var(--ouro);color:#1a1a1a}
+</style>
+<div class="demo" id="demoBar" role="status"><div class="wrap">Formulário em preparação: o recebimento de respostas ainda não foi habilitado. O rascunho fica salvo apenas neste navegador, sem os arquivos anexos.</div></div>
+<div class="tbar"><div class="wrap"><span>Superior Tribunal de Justiça</span><span>Plano de Gestão · biênio 2026–2028</span></div></div>
+<div class="marca"><div class="wrap"><img alt="STJ — Superior Tribunal de Justiça" width="268" height="46" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJMYXllcl8yIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjUuNDMgOTcuMjgiPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojMmY2NTg2O30uY2xzLTEsLmNscy0yLC5jbHMtMywuY2xzLTQsLmNscy01LC5jbHMtNntzdHJva2Utd2lkdGg6MHB4O30uY2xzLTJ7ZmlsbDojNDM3ODU3O30uY2xzLTN7ZmlsbDojZmRiNTE1O30uY2xzLTR7ZmlsbDojZmZkMDdiO30uY2xzLTV7ZmlsbDojMDAzYzVmO30uY2xzLTZ7ZmlsbDojMDA0YzIzO308L3N0eWxlPjwvZGVmcz48ZyBpZD0idG9kYXNfYXNfdmVyc8O1ZXMiPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTUwNS40LDEyLjE2Yy0xMi40MywwLTIxLjUyLDkuMzktMjEuNTIsMjEuNDNzOS4wOSwyMS45NiwyMS41MiwyMS45NiwyMS41Mi05LjYzLDIxLjUyLTIxLjk2LTkuMDktMjEuNDMtMjEuNTItMjEuNDNabTAsMzRjLTYuMTYsMC0xMS4xLTUuNC0xMS4xLTEyLjU3czQuOTUtMTIuMDQsMTEuMS0xMi4wNCwxMS4xLDUuMTcsMTEuMSwxMi4wNC00Ljk0LDEyLjU3LTExLjEsMTIuNTdaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtMjkwLjMzLDQxLjA0bC02LjAyLDcuNzJzNy4xNSw2Ljc5LDE3LjQ4LDYuNzksMTUuNS02LjExLDE1LjUtMTMuMTZjMC0xMi42Ni0yMC4wNy0xMi40Ni0yMC4wNy0xNy43OSwwLTIuNjksMy4wNi0zLjUxLDUuMjctMy41MSw1LjI5LDAsOS41OCwyLjU3LDkuNTgsMi41N2w0LjMtOC4wOHMtNS4xNy0zLjg1LTE0LjEtMy44NS0xNS41Niw1LjE2LTE1LjU2LDEyLjk4YzAsMTMuMDUsMTkuODEsMTIuMzgsMTkuODEsMTcuOTEsMCwyLjU1LTIuNCwzLjM4LTQuNjIsMy4zOC01LjU0LDAtMTEuNTktNC45Ni0xMS41OS00Ljk2WiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTMyMS4yNSwzOS40YzAsOS40NSw2LjIsMTYuMTUsMTYuODgsMTYuMTVzMTYuNzYtNi43LDE2Ljc2LTE2LjE1VjEyLjg2aC0xMC4yN3YyNi41NGMwLDQuNC0yLjE1LDYuNzUtNi41NSw2Ljc1cy02LjU2LTIuMzUtNi41Ni02Ljc1VjEyLjg2aC0xMC4yN3YyNi41NFoiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Im0zNzkuNTUsMTIuODZoLTE4LjE1djQxLjk5aDEwLjI3di0xMS45aDcuODhjOC4xNiwwLDEzLjg1LTYuNjUsMTMuODUtMTUuMTFzLTUuNy0xNC45OC0xMy44NS0xNC45OFptLTIuMTEsMjEuMjhoLTUuNzd2LTEyLjQ3aDUuOTVjMy40LDAsNS4zNCwyLjgzLDUuMzQsNi4xN3MtMS45NCw2LjMtNS41Miw2LjNaIi8+PHBvbHlnb24gY2xhc3M9ImNscy01IiBwb2ludHM9IjQwNy44OSA0Ni4wMyA0MDcuODkgMzguMTEgNDE5Ljk1IDM4LjExIDQxOS45NSAyOS4zIDQwNy44OSAyOS4zIDQwNy44OSAyMS42NyA0MjMuOSAyMS42NyA0MjMuOSAxMi44NiAzOTcuNjIgMTIuODYgMzk3LjYyIDU0Ljg0IDQyNC43MiA1NC44NCA0MjQuNzIgNDYuMDMgNDA3Ljg5IDQ2LjAzIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtNDYzLjk1LDU0Ljg0bC03Ljg5LTE0LjU4YzQuMTMtMi40OCw2LjY5LTcuMTQsNi42OS0xMi44LDAtOC40NS01LjctMTQuNi0xMy44NS0xNC42aC0xOC4xNXY0MS45OWgxMC4yN3YtMTIuNjZoNS43MWw2LjE2LDEyLjY2aDExLjA4Wm0tMjIuOTQtMzMuMTdoNS45NWMzLjQsMCw1LjM0LDIuNDUsNS4zNCw1Ljc5cy0xLjk0LDUuOTEtNS41Miw1LjkxaC01Ljc3di0xMS43MVoiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Im01NjUuNDMsNTQuODRsLTcuODktMTQuNThjNC4xMy0yLjQ4LDYuNjktNy4xNCw2LjY5LTEyLjgsMC04LjQ1LTUuNy0xNC42LTEzLjg1LTE0LjZoLTE4LjE1djQxLjk5aDEwLjI3di0xMi42Nmg1LjcxbDYuMTYsMTIuNjZoMTEuMDhabS0yMi45NC0zMy4xN2g1Ljk1YzMuNCwwLDUuMzQsMi40NSw1LjM0LDUuNzlzLTEuOTQsNS45MS01LjUyLDUuOTFoLTUuNzd2LTExLjcxWiIvPjxyZWN0IGNsYXNzPSJjbHMtNSIgeD0iNDY4LjQzIiB5PSIxMi44NiIgd2lkdGg9IjEwLjI3IiBoZWlnaHQ9IjQxLjk4Ii8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtMjg5LjczLDY4LjIyaC01LjQydi0zLjAxaDE0LjF2My4wMWgtNS4yMnYxNi4yMmgtMy40NnYtMTYuMjJaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtNTEyLjEyLDY4LjIyaC01LjI2di0zLjAxaDEzLjk2djMuMDFoLTUuMjR2MTYuMjJoLTMuNDZ2LTE2LjIyWiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTMwMS4yNSw2NS4yMWg2LjE0YzIuMDYsMCwzLC4xNiwzLjgzLjU0LDEuOS44NywzLjExLDIuNzEsMy4xMSw1LjI1LDAsMi4zLTEuMjEsNC40NS0zLjIyLDUuMjZ2LjA1cy4yNy4yOC42NC45NWwzLjkxLDcuMThoLTMuODZsLTMuNzgtNy4xOGgtMy4zMnY3LjE4aC0zLjQ2di0xOS4yM1ptNi41Niw5LjAyYzEuODUsMCwzLTEuMTEsMy0zLjA0cy0uNzgtMi45OC0zLjQ4LTIuOThoLTIuNjN2Ni4wMWgzLjExWiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTMxOC41Niw2NS4yMWgzLjQ2djE5LjIzaC0zLjQ2di0xOS4yM1oiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Im0zMjYuNjIsNjUuMjFoNi44MWMzLjQzLDAsNS44NywxLjc5LDUuODcsNC45NiwwLDEuNzktLjg2LDMuMzMtMi4zLDQuMTJ2LjA1YzIuMDkuNjIsMy4wOCwyLjU3LDMuMDgsNC41MiwwLDMuODUtMy4wNSw1LjU4LTYuNTcsNS41OGgtNi44OXYtMTkuMjNabTYuODEsNy44NWMxLjUsMCwyLjM2LTEuMDgsMi4zNi0yLjQ2cy0uOC0yLjM4LTIuNDEtMi4zOGgtMy4zdjQuODVoMy4zNVptLjM1LDguMzdjMS43NywwLDIuNzYtMS4xNiwyLjc2LTIuNzlzLTEuMDItMi43Ni0yLjc2LTIuNzZoLTMuN3Y1LjU1aDMuN1oiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Im0zNDMuMyw2NS4yMWgzLjQ2djEyLjMyYzAsMi41OCwxLjAyLDQuMDQsMy41Niw0LjA0czMuNTktMS40NiwzLjU5LTQuMDZ2LTEyLjNoMy40NnYxMi4zMmMwLDQuMzEtMi40NCw3LjIzLTcuMDIsNy4yM3MtNy4wNS0yLjkzLTcuMDUtNy4yM3YtMTIuMzJaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtMzYxLjQ2LDY1LjIxaDMuNDZsNy4yMSwxMS4xYy43MiwxLjExLDEuNTgsMi45OCwxLjU4LDIuOThoLjA1cy0uMTktMS44NC0uMTktMi45OHYtMTEuMWgzLjQzdjE5LjIzaC0zLjQzbC03LjIxLTExLjA4Yy0uNzItMS4xMS0xLjU4LTIuOTgtMS41OC0yLjk4aC0uMDVzLjE5LDEuODQuMTksMi45OHYxMS4wOGgtMy40NnYtMTkuMjNaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtMzkxLjA0LDc5LjloLTYuOTdsLTEuNDUsNC41NWgtMy41Nmw2LjctMTkuMjNoMy42Mmw2LjcsMTkuMjNoLTMuNTdsLTEuNDctNC41NVptLTMuNDgtMTEuMzVzLS40MywxLjktLjgsMi45OGwtMS44NSw1LjUzaDUuMjhsLTEuODItNS41M2MtLjM1LTEuMDgtLjc1LTIuOTgtLjc1LTIuOThoLS4wNVoiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Im01NjAuMzksNzkuOWgtNi45N2wtMS40NSw0LjU1aC0zLjU2bDYuNy0xOS4yM2gzLjYybDYuNywxOS4yM2gtMy41N2wtMS40Ny00LjU1Wm0tMy40OC0xMS4zNXMtLjQzLDEuOS0uOCwyLjk4bC0xLjg1LDUuNTNoNS4yOGwtMS44Mi01LjUzYy0uMzUtMS4wOC0uNzUtMi45OC0uNzUtMi45OGgtLjA1WiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTM5OC4xNCw2NS4yMWgzLjQ2djE2LjIyaDcuODZ2My4wMWgtMTEuMzJ2LTE5LjIzWiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTQxOS45OCw2NS4yMWg1Ljg4YzUuODcsMCw5LjcsMy41Miw5LjcsOS41OXMtMy44Myw5LjY0LTkuNyw5LjY0aC01Ljg4di0xOS4yM1ptNS42OSwxNi4yMmMzLjg2LDAsNi4zMy0yLjMsNi4zMy02LjYzcy0yLjUyLTYuNTgtNi4zMy02LjU4aC0yLjI0djEzLjIyaDIuMjRaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtNDM4LjUyLDY1LjIxaDExLjM5djMuMDFoLTcuOTN2NS4wNGg2LjR2M2gtNi40djUuMTdoOC4zNnYzLjAxaC0xMS44MnYtMTkuMjNaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtNDU5LjU4LDc3LjY1aDMuNDN2Ljg5YzAsMi4yNywxLjIzLDMuMDMsMi41MiwzLjAzczIuNDQtLjc5LDIuNDQtMi44N3YtMTAuNDhoLTIuNjd2LTMuMDFoNi4xM3YxMy41NGMwLDQuMi0zLDYuMDEtNS45NSw2LjAxcy01LjktMS44Ny01LjktNi4wMXYtMS4xMVoiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Im00NzUuMzksNjUuMjFoMy40NnYxMi4zMmMwLDIuNTgsMS4wMiw0LjA0LDMuNTYsNC4wNHMzLjU5LTEuNDYsMy41OS00LjA2di0xMi4zaDMuNDZ2MTIuMzJjMCw0LjMxLTIuNDQsNy4yMy03LjAyLDcuMjNzLTcuMDUtMi45My03LjA1LTcuMjN2LTEyLjMyWiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTQ5NC4yOSw3OS40NHMyLjIyLDIuMSw0LjksMi4xYzEuNDUsMCwyLjc2LS43NiwyLjc2LTIuMzMsMC0zLjQ0LTguOTgtMi44NS04Ljk4LTguNzUsMC0zLjE5LDIuNzMtNS41OCw2LjM4LTUuNTgsMy4yOCwwLDUuMjIsMS43NSw1LjIyLDEuNzVsLTEuNDIsMi42OHMtMS42Ny0xLjIxLTMuODItMS4yMWMtMS42MSwwLTIuODcuOTUtMi44NywyLjMsMCwzLjQxLDguOTUsMi41Nyw4Ljk1LDguNzIsMCwzLjA2LTIuMyw1LjYzLTYuMjcsNS42My00LjIzLDAtNi44Ny0yLjg0LTYuODctMi44NGwyLjAzLTIuNDlaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtNTIzLjk4LDY1LjIxaDMuNDZ2MTkuMjNoLTMuNDZ2LTE5LjIzWiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTU0MC4wOCw2NC44OWM0LjYzLDAsNy4wMiwyLjYyLDcuMDIsMi42MmwtMS42NiwyLjZzLTIuMTctMi4wMy01LjItMi4wM2MtNC4wMiwwLTYuMTMsMy4wMy02LjEzLDYuNjFzMi4yLDYuODgsNi4xNiw2Ljg4YzMuMywwLDUuNTItMi40NCw1LjUyLTIuNDRsMS44MiwyLjUycy0yLjQ2LDIuOS02Ljk5LDMuMDlsLS4xOS44OWMxLjEuMTQsMS45Ni43OSwxLjk2LDIuMDYsMCwxLjc5LTEuMzMsMi4zMi0yLjc4LDIuMzItLjkxLDAtMS41Ni0uMjktMS41Ni0uMjl2LTEuNTJzLjM3LjA5Ljk2LjA5Yy42NCwwLDEuMTgtLjI4LDEuMTgtLjg0LDAtLjUyLS41Ni0uNzMtMS4yOS0uNzMtLjMsMC0uNTYuMDUtLjU2LjA1bC41Ni0yLjA5Yy01LjE0LS41NC04LjM2LTQuNjgtOC4zNi05Ljk0LDAtNS41OCwzLjk0LTkuODYsOS41NC05Ljg2WiIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0ibTM2LjA1LDUyLjYzYzAsMTguMDYtOC4zOCwzNC4xNi0yMS40NSw0NC42NWgtLjg3Yy03LjU1LDAtMTMuNzMtNi4xOC0xMy43My0xMy43M1YwaDEuMjhjMjAuNDQsOC43MiwzNC43NywyOSwzNC43Nyw1Mi42M2gwWiIvPjxwYXRoIGNsYXNzPSJjbHMtNCIgZD0ibTIyLjYzLDBjMTAuOTcsMTEuNzksMTcuNjgsMjcuNTksMTcuNjgsNDQuOTcsMCwyMS4xNi05Ljk1LDM5Ljk5LTI1LjQ0LDUyLjA4LDEyLjkyLTEwLjQ5LDIxLjE4LTI2LjQ4LDIxLjE4LTQ0LjQyQzM2LjA1LDI5LjAxLDIxLjcxLDguNzMsMS4yNywwaDIxLjM2WiIvPjxwYXRoIGNsYXNzPSJjbHMtNSIgZD0ibTc2LjQ2LDU4LjExYzIuODItNy41Myw0LjM3LTE1LjY5LDQuMzctMjQuMiwwLTEyLjMyLTMuMjQtMjMuODktOC45LTMzLjkxaDExLjYyYzcuNTUsMCwxMy43Myw2LjE4LDEzLjczLDEzLjczdjgxLjU2bC0yMC44Mi0zNy4xOFoiLz48cGF0aCBjbGFzcz0iY2xzLTYiIGQ9Im03NS4xNSw2MS4zNWMtNi45OCwxNi4wOS0xOS45MywyOC45OS0zNi4wNCwzNS45M2g1Ni4xN2wtMjAuMTItMzUuOTNaIi8+PHBhdGggY2xhc3M9ImNscy0xIiBkPSJtNzYuNDYsNTguMTFjMi44Mi03LjUzLDQuMzctMTUuNjgsNC4zNy0yNC4yLDAtMTIuMzItMy4yNC0yMy44OS04LjktMzMuOTFoLTI4bDMyLjU0LDU4LjExWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0ibTQwLjgsMGgtMTQuNDhjMTAuNDIsMTIuMDYsMTYuNzIsMjcuNzgsMTYuNzIsNDQuOTcsMCwyMC45My05LjM0LDM5LjY4LTI0LjA4LDUyLjNoMjAuMTVjMTYuMTItNi45NCwyOS4wNi0xOS44NCwzNi4wNC0zNS45M0w0MC44LDBaIi8+PHBhdGggY2xhc3M9ImNscy01IiBkPSJtMjU4LjQyLDEyLjg1aC0zMS44M3YxMC43NmgxOC44N3YzNC40OWMwLDExLjgyLTMuNzIsMTQuNzctMTEuMDksMTQuNzdoLTE1Ljc0djExLjU3aDE2LjI2YzE0LjAxLDAsMjMuNTItNi40OCwyMy41Mi0yNS45M1YxMi44NVoiLz48cG9seWdvbiBjbGFzcz0iY2xzLTUiIHBvaW50cz0iMTk3LjIxIDIzLjYxIDIxOC42NCAyMy42MSAyMTguNjQgMTIuODUgMTYyLjk1IDEyLjg1IDE2Mi45NSAyMy42MSAxODQuMjYgMjMuNjEgMTg0LjI2IDg0LjQ0IDE5Ny4yMSA4NC40NCAxOTcuMjEgMjMuNjEiLz48cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Im0xMzYuNDEsMzAuNzJjMC0zLjU3LDIuMDgtNy4xMiw5Ljc1LTcuMTIsNi42NCwwLDguODMuMDEsOC44My4wMXYtMTAuNzZoLTguNTdjLTE0Ljg4LDAtMjMuMTgsNy41Mi0yMy4xOCwxOS4xMiwwLDEwLjE0LDcuNDgsMTYuMywxOS4yOCwyMC40OCw4Ljk1LDMuMjQsMTIuNTQsNi4zOCwxMi41NCwxMS43MXMtMy45MSw4LjcxLTExLjUsOC43MWgtMjAuMzh2MTEuNThoMTguMTljMTguMjIsMCwyNi44Ni05LjgzLDI2Ljg2LTIxLjIyLDAtMTAuMTQtNS45LTE2LjMxLTE4LjIyLTIwLjktOS40OC0zLjY2LTEzLjU4LTYuMTctMTMuNTgtMTEuNmgwWiIvPjwvZz48L3N2Zz4="></div></div>
+<header class="top"><div class="wrap">
+  <div class="k">Relatório de Gestão · coleta junto às unidades do STJ</div>
+  <h1>Relatório de Gestão — agosto a dezembro de 2026</h1>
+  <p>Informe a sua unidade e marque, por eixo do Plano de Gestão do STJ, as ações prioritárias em que ela atuou. Descreva o que foi feito, informe produtos e parcerias e envie fotos. Leva cerca de 30 minutos.</p>
+  <button type="button" class="gbtn" id="gdOpen" hidden>Ver o guia de preenchimento</button>
+</div></header>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:3px solid var(--g)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--g2);outline:none}
+main{padding:24px 0 140px}
+section.blk{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);margin-bottom:20px;scroll-margin-top:64px}
+section.blk>h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
+.hint{color:var(--mut);font-size:15px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.grid .full{grid-column:1/-1}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+label.f small{font-weight:400;color:var(--mut)}
+.req::after{content:" *";color:var(--acc)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=month],input[type=date],input[type=url],select,textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-weight:400}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--g) 55%,transparent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:9px;border:1px solid var(--g);background:transparent;color:var(--g);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--g);color:#fff}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.x{border-color:var(--line);color:var(--mut)}
+.gq{float:right;margin:0 0 10px 14px;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:5px 12px 5px 7px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--g);font-size:14px;font-weight:600;cursor:pointer}
+.gq:hover{background:var(--g2)}
+.gq::before{background:var(--g);color:var(--paper);width:20px;height:20px;font-size:12px}
+@media(max-width:600px){.gq{float:none;margin:0 0 12px}}
+</style>
+<nav class="nav" aria-label="Blocos do formulário"><div class="wrap">
+  <a href="#b-id">Identificação</a><a href="#b1">1 · Ações prioritárias</a><a href="#b2">2 · Produtos</a><a href="#b3">3 · Parcerias</a><a href="#b4">4 · Apresentação e destaques</a><a href="#b5">5 · Perspectivas 2027</a><a href="#b6">6 · Anexos</a>
+</div></nav>
+
+<main><div class="wrap">
+<form id="frm" novalidate>
+
+<section class="blk" id="b-id">
+  <h2>Identificação</h2>
+  <p class="hint">Quem responde e por qual unidade. Se a sua secretaria tiver subunidades, cada uma pode enviar o próprio relatório.</p>
+  <div class="grid">
+    <label class="f full"><span class="req">Unidade</span><small>Escreva o nome completo da unidade, seguido da sigla. Se precisar reenviar, use o mesmo nome: a versão mais recente de cada unidade é a que entra no relatório consolidado.</small>
+      <input type="text" id="unidade" name="unidade" required aria-required="true" maxlength="150" autocomplete="off" placeholder="Ex.: Secretaria de Tecnologia da Informação e Comunicação (STI)">
+    </label>
+    <label class="f"><span class="req">Responsável pelo preenchimento</span><input type="text" id="resp" required autocomplete="name"></label>
+    <label class="f"><span>Cargo ou função</span><input type="text" id="cargo"></label>
+    <label class="f"><span>E-mail institucional</span><input type="email" id="email" autocomplete="email"></label>
+    <label class="f"><span>Telefone / ramal</span><input type="tel" id="tel"></label>
+  </div>
+</section>
+
+<style>
+.eixoH{font:700 14px/1.3 Ubuntu,sans-serif;color:var(--h);margin:22px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+details.ac{border:1px solid var(--line);border-radius:11px;margin-bottom:10px;background:var(--paper)}
+details.ac>summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+details.ac>summary::-webkit-details-marker{display:none}
+.num{font:700 15px/1.4 Ubuntu,sans-serif;color:var(--g);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tt{font-weight:600}
+.tt small{display:block;font-weight:400;color:var(--mut);font-size:14px;margin-top:2px}
+.tag{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;white-space:nowrap;background:var(--g2);color:var(--g)}
+.tag.p{background:transparent;border:1px solid var(--line);color:var(--mut)}
+.st{grid-column:2/-1;font-size:13px;color:var(--mut)}
+.st.done{color:var(--ok);font-weight:600}
+.acb{padding:4px 16px 18px;border-top:1px dashed var(--line)}
+.who{font-size:14px;color:var(--mut);margin:12px 0}
+.empty{padding:22px;border:1px dashed var(--line);border-radius:11px;color:var(--mut);text-align:center}
+.pick{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+details.ex{border-top:1px solid var(--line)}
+details.ex:first-child{border-top:0}
+details.ex>summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:13px 14px;font-weight:700;color:var(--h);font-size:15px;background:var(--g2)}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary::before{content:"▸";color:var(--g);flex:none}
+details.ex[open]>summary::before{content:"▾"}
+details.ex>summary>span:first-of-type{flex:1}
+.exn{font-size:13px;font-weight:600;color:var(--g);white-space:nowrap}
+.pi{display:grid;grid-template-columns:24px auto minmax(0,1fr);gap:4px 12px;align-items:start;padding:11px 14px;cursor:pointer;border-top:1px solid var(--line)}
+.pi:hover{background:var(--paper)}
+.pi input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--g)}
+.pi:has(input:checked){background:var(--paper)}
+.pt{font-weight:500;font-size:15px}.pt small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.pickN{margin:16px 0 10px;font-weight:600;color:var(--h);font-size:15px}
+.dest{display:flex;gap:10px;align-items:baseline;margin:-6px 0 18px;padding:12px 16px;background:var(--g2);border-left:4px solid var(--g);border-radius:8px;color:var(--h);font-size:16px;line-height:1.4}
+.dest>span{color:var(--g);font-weight:700;font-size:18px;flex:none}
+</style>
+<section class="blk" id="b1">
+  <h2>1 · Ações Prioritárias do Plano de Gestão</h2>
+  <p class="hint">Abra cada eixo do Plano de Gestão do STJ (biênio 2026–2028) e marque as ações prioritárias em que a unidade atuou entre agosto e dezembro.</p>
+  <p class="dest"><span aria-hidden="true">↓</span><strong>Cada ação marcada aparecerá logo abaixo da lista para preenchimento.</strong></p>
+  <div id="acoes"><div class="empty">Carregando as ações do Plano de Gestão…</div></div>
+  <h3 style="font-size:19px;margin:26px 0 6px">Outros programas e projetos da unidade</h3>
+  <p class="hint">Iniciativas relevantes do período que não constam do Plano de Gestão.</p>
+  <div class="rows" id="projs" data-empty="Nenhum outro programa ou projeto inserido."></div>
+  <button type="button" class="btn sm" data-add="projs">+ Inserir programa ou projeto</button>
+</section>
+
+<style>
+.rows>.row{border:1px solid var(--line);border-radius:11px;padding:16px;margin-bottom:12px;position:relative;background:var(--paper)}
+.row .rm{position:absolute;top:10px;right:10px}
+.rows:empty::before{content:attr(data-empty);display:block;padding:16px;border:1px dashed var(--line);border-radius:11px;color:var(--mut);font-size:15px;margin-bottom:12px}
+.row h4{margin:0 0 12px;font-size:15px;color:var(--h);padding-right:90px}
+.mk{display:flex;flex-direction:column;gap:8px}
+.mkh{font-weight:600;font-size:15px}
+.mk>small{color:var(--mut);font-size:14px;margin-top:-4px}
+.mkl{display:flex;flex-direction:column;gap:8px}
+.mkr{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:8px;align-items:center}
+.mk>.btn{align-self:flex-start}
+@media(max-width:600px){.mkr{grid-template-columns:minmax(0,1fr) auto}.mkr [data-m=marco]{grid-column:1/-1;grid-row:2}}
+</style>
+<section class="blk" id="b2">
+  <h2>2 · Produtos</h2>
+  <p class="hint">Entregas concretas do período: normativos, sistemas, painéis, eventos, cursos, publicações, contratos.</p>
+  <div class="rows" id="prods" data-empty="Nenhum produto inserido. Use o botão abaixo para registrar cada entrega."></div>
+  <button type="button" class="btn sm" data-add="prods">+ Inserir produto</button>
+</section>
+
+<section class="blk" id="b3">
+  <h2>3 · Parcerias e relações externas</h2>
+  <p class="hint">Acordos, termos de cooperação, redes, visitas e articulações com instituições externas: tribunais, CJF, CNJ, órgãos do sistema de justiça, grandes litigantes, instituições de ensino e organismos internacionais.</p>
+  <div class="rows" id="parcs" data-empty="Nenhuma parceria inserida. Use o botão abaixo para registrar cada uma."></div>
+  <button type="button" class="btn sm" data-add="parcs">+ Inserir parceria</button>
+</section>
+
+
+<style>
+.cnt{font-size:13px;color:var(--mut);text-align:right;font-weight:400;font-variant-numeric:tabular-nums}
+.cnt.over{color:var(--acc)}
+</style>
+<section class="blk" id="b4">
+  <h2>4 · Apresentação e destaques</h2>
+  <p class="hint">Preencha por último, depois dos blocos anteriores.</p>
+  <div class="grid">
+    <label class="f full"><span>Apresentação do período</span><small>Texto corrido de até 3.000 caracteres que abre o capítulo da unidade no relatório: o que a unidade priorizou entre agosto e dezembro, as principais entregas e como o trabalho está organizado.</small><textarea id="apres" maxlength="3000" style="min-height:220px"></textarea><span class="cnt" data-for="apres">0/3.000</span></label>
+  </div>
+  <h3 style="font-size:19px;margin:26px 0 6px">Destaques do semestre</h3>
+  <p class="hint">Até três principais resultados da unidade, em até 2.000 caracteres cada. Os destaques abastecem a mensagem do dirigente: escreva o resultado e o seu efeito, com número quando houver.</p>
+  <div class="grid">
+    <label class="f full"><span>Destaque 1</span><textarea id="d1" maxlength="2000" style="min-height:150px"></textarea><span class="cnt" data-for="d1">0/2.000</span></label>
+    <label class="f full"><span>Destaque 2</span><textarea id="d2" maxlength="2000" style="min-height:150px"></textarea><span class="cnt" data-for="d2">0/2.000</span></label>
+    <label class="f full"><span>Destaque 3</span><textarea id="d3" maxlength="2000" style="min-height:150px"></textarea><span class="cnt" data-for="d3">0/2.000</span></label>
+  </div>
+</section>
+
+<style>
+.thumb{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-top:8px;display:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--g)}
+.files{font-size:14px;color:var(--mut);margin-top:6px}
+</style>
+<section class="blk" id="b5">
+  <h2>5 · Perspectivas para 2027</h2>
+  <p class="hint">As principais frentes de trabalho da unidade para o próximo ano, cada uma no formato "frente: o que se pretende". Os próximos passos de cada ação continuam no bloco 1; aqui vai a visão de conjunto da unidade.</p>
+  <div class="rows" id="persp" data-empty="Nenhuma frente inserida."></div>
+  <button type="button" class="btn sm" data-add="persp">+ Inserir frente</button>
+</section>
+
+<section class="blk" id="b6">
+  <h2>6 · Anexos</h2>
+  <p class="hint">Insira as fotos do período, de preferência com legenda e crédito; a planilha de gráficos e indicadores, com a descrição de cada gráfico; e outros documentos de apoio. As fotos são reduzidas a 1600 px antes do envio.</p>
+  <h3 style="font-size:19px;margin:0 0 10px">Fotos</h3>
+  <div class="rows" id="fotos" data-empty="Nenhuma foto inserida."></div>
+  <button type="button" class="btn sm" data-add="fotos">+ Inserir foto</button>
+  <h3 style="font-size:19px;margin:28px 0 10px">Planilha de gráficos e indicadores</h3>
+  <div class="grid">
+    <label class="f full"><span>Arquivo da planilha</span><small>Planilha com os gráficos e os dados dos indicadores informados. Formatos .xlsx, .xls, .ods ou .csv, até 20 MB por arquivo.</small>
+      <input type="file" id="planilhas" multiple accept=".xlsx,.xls,.ods,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"><span class="files" id="planilhasL"></span></label>
+  </div>
+  <p class="hint" style="margin:18px 0 12px">Descreva cada gráfico da planilha e indique a ação prioritária, o programa, o projeto ou a parceria listados nos blocos anteriores a que ele se refere.</p>
+  <div class="rows" id="grafs" data-empty="Nenhum gráfico descrito."></div>
+  <button type="button" class="btn sm" data-add="grafs">+ Descrever gráfico</button>
+  <div class="grid" style="margin-top:24px">
+    <label class="f full"><span>Outros documentos</span><small>PDF, Word ou apresentações — até 20 MB por arquivo</small>
+      <input type="file" id="docs" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.odt"><span class="files" id="docsL"></span></label>
+    <label class="f full"><span>Observações para a equipe que consolida o relatório</span><textarea id="obs"></textarea></label>
+  </div>
+</section>
+
+</form>
+</div></main>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);z-index:6}
+.bar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-block:10px;flex-wrap:wrap}
+.bar .msg{font-size:14px;color:var(--mut)}
+.bar #enviar{background:var(--ouro);border-color:#d99a00;color:#1a1a1a}
+.bar #enviar:hover{background:#ffc21a}
+.ov{position:fixed;inset:0;background:rgb(0 0 0/.55);display:none;place-items:center;z-index:9;padding:16px}
+.ov.on{display:grid}
+.card{background:var(--paper);border-radius:14px;padding:26px;max-width:520px;width:100%}
+.card h3{font-size:24px;margin-bottom:10px}
+.prog{height:10px;background:var(--g2);border-radius:99px;overflow:hidden;margin:16px 0 8px}
+.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.errs{color:var(--acc);font-size:15px;padding-left:18px}
+.proto{font:700 20px/1.3 Ubuntu,sans-serif;color:var(--g);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+</style>
+<div class="bar"><div class="wrap">
+  <span class="msg" id="draftMsg">Rascunho salvo neste navegador (sem os arquivos).</span>
+  <button type="button" class="btn pri" id="enviar">Enviar relatório</button>
+</div></div>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="card">
+  <h3 id="ovT">Enviando…</h3>
+  <div id="ovBody"></div>
+  <div class="prog" id="ovProg"><i></i></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn" id="ovClose" hidden>Fechar</button></div>
+</div></div>
+
+<style>
+/* Guia de preenchimento: um passo por parte do formulário, com o destino de cada informação no relatório. */
+/* A caixa abre junto ao bloco escolhido: a página rola até ele, o título e a orientação ficam iluminados e a caixa aponta para eles. */
+html{scrollbar-gutter:stable}
+html:has(dialog.gd[open]){overflow:hidden}
+dialog.gd{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden}
+dialog.gd[open]{display:block}
+dialog.gd::backdrop{background:transparent}
+.gdspot{position:absolute;left:50%;top:50%;width:0;height:0;border-radius:14px;box-shadow:0 0 0 200vmax rgb(0 32 52/.62);pointer-events:none;transition:left .25s ease,top .25s ease,width .25s ease,height .25s ease}
+.gdspot.on{outline:3px solid var(--g);outline-offset:2px}
+.gdcard{position:absolute;left:12px;top:12px;width:min(560px,calc(100% - 24px));display:flex;flex-direction:column;background:var(--paper);border-radius:16px;box-shadow:0 24px 70px rgb(0 0 0/.38);animation:gdIn .22s ease-out}
+.gdcard[data-seta]::before{content:"";position:absolute;left:var(--seta,44px);width:16px;height:16px;background:var(--paper);transform:translateX(-50%) rotate(45deg)}
+.gdcard[data-seta=cima]::before{top:-7px}
+.gdcard[data-seta=baixo]::before{bottom:-7px}
+.gdh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 0 22px}
+.gdk{font-size:13px;font-weight:700;color:var(--g);letter-spacing:.03em}
+.gdx{width:44px;height:44px;border:0;border-radius:9px;background:transparent;color:var(--mut);font-size:26px;line-height:1;cursor:pointer;flex:none}
+.gdx:hover{background:var(--g2);color:var(--ink)}
+.gds{display:flex;gap:5px;list-style:none;margin:6px 22px 0;padding:0}
+.gds li{flex:1}
+.gds button{display:flex;align-items:center;width:100%;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+.gds button::before{content:"";display:block;width:100%;height:6px;border-radius:99px;background:var(--line)}
+.gds button.done::before{background:color-mix(in srgb,var(--g) 40%,var(--line))}
+.gds button[aria-current]::before{background:var(--g)}
+.gdb{padding:16px 22px 6px;overflow-y:auto;flex:1;overscroll-behavior:contain}
+.gdc{animation:gdIn .22s ease-out}
+.gdc h3{font-size:clamp(21px,3.2vw,26px);margin:0 0 8px}
+.gdl{margin:0 0 14px;font-size:16px}
+.gdli{margin:0 0 16px;padding-left:20px}
+.gdli li{margin-bottom:8px;font-size:15px}
+.gdli li::marker{color:var(--g)}
+.gdr{background:var(--g2);border-left:4px solid var(--g);border-radius:8px;padding:11px 14px;font-size:15px;margin:0 0 14px}
+.gdr strong{display:block;color:var(--h);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.gdmt{font-weight:700;color:var(--h);font-size:15px;margin:0 0 8px}
+.gdmt span{font-weight:400;color:var(--mut)}
+.gdmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;list-style:none;margin:0 0 16px;padding:0}
+.gdmap button{width:100%;min-height:40px;text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}
+.gdmap button:hover{border-color:var(--g);color:var(--g)}
+.gdf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 22px 16px;border-top:1px solid var(--line)}
+.gdf .sp{flex:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes gdIn{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:600px){.gdh{padding-left:16px}.gds{margin-inline:16px}.gdb{padding-inline:16px}.gdf{padding-inline:16px}.gdmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+<dialog class="gd" id="guia" aria-labelledby="gdK">
+ <div class="gdspot" id="gdSpot" aria-hidden="true"></div>
+ <div class="gdcard" id="gdCard">
+  <div class="gdh"><span class="gdk" id="gdK">Guia de preenchimento</span><button type="button" class="gdx" id="gdX" aria-label="Fechar o guia">×</button></div>
+  <ol class="gds" id="gdS" aria-label="Passos do guia"></ol>
+  <div class="gdb" id="gdB"></div>
+  <p class="sr" id="gdLive" aria-live="polite"></p>
+  <div class="gdf"><button type="button" class="btn sm x" id="gdSkip">Pular o guia</button><span class="sp"></span><button type="button" class="btn" id="gdPrev">Voltar</button><button type="button" class="btn pri" id="gdNext" autofocus>Próximo</button></div>
+ </div>
+</dialog>
+
+<script>
+{
+/* ======== Dados: eixos e ações prioritárias do Plano de Gestão do STJ, biênio 2026–2028
+   (anexo "Matriz de execução e responsabilidade", com as unidades do organograma aprovado em 20/8/2026) ======== */
+const EIXOS={"1": "Eixo 1 — Consolidar o STJ como Corte de Precedentes", "2": "Eixo 2 — Racionalização da Litigiosidade", "3": "Eixo 3 — Revolução Tecnológica com Governança Auditável", "4": "Eixo 4 — Capital Humano Capacitado, Saudável e Inovador", "5": "Eixo 5 — Desjudicialização e Articulação Interinstitucional", "6": "Eixo 6 — Qualidade Decisória, Transparência e Acesso ao Cidadão", "P": "Pilar de Sustentação — Recursos, Infraestrutura e Governança"};
+// [nº, título, descrição]
+const ACOES=[
+["1.1", "Relevância da questão federal", "Implementação do filtro de relevância da questão federal (EC 125/2022)."],
+["1.2", "Previsibilidade jurisdicional", "Painel de monitoramento com identificação precoce e indicação de controvérsias, contribuindo para a uniformização e a previsibilidade jurisdicional."],
+["1.3", "Reestruturação da Secretaria de Admissibilidade da Presidência", "Aumentar a capacidade de produção da unidade e prestar suporte à Presidência na elaboração das decisões em agravos internos e regimentais."],
+["1.4", "Monitoramento de precedentes qualificados", "Publicar radar de identificação e sinalização precoce de possíveis controvérsias sujeitas à sistemática dos precedentes qualificados."],
+["1.5", "Integração precedentes–desjudicialização", "Integrar a política de precedentes à política de desjudicialização."],
+["1.6", "Difusão de precedentes vinculantes", "Estruturar fluxo e forma de comunicação adequados dos precedentes vinculantes para aplicação nos gabinetes."],
+["1.7", "Reformulação do setor de Jurisprudência", "Identificar divergências, promover o alinhamento com os precedentes e empregar IA na detecção de assimetrias decisórias."],
+["1.8", "Fortalecimento do sistema de precedentes qualificados", "Aprimorar a seleção, a afetação e a devolução de recursos sob o regime dos repetitivos, IAC e relevância."],
+["2.1", "Governança ativa do acervo", "Mapear distorções sistêmicas dos 10 maiores litigantes do STJ e dos 5 tribunais de origem com maior remessa, para pactuar medidas de redução da litigiosidade, e criar plataforma de governança de dados, transparência ativa e visualização da atividade jurisdicional do STJ."],
+["2.2", "Comissão de Inteligência sobre Litigância Abusiva", "Instituir critério objetivo, multidimensional e auditável (não apenas volume)."],
+["2.3", "Estudos acadêmicos", "Estudo e cruzamento de dados externos (IBGE, CGU, TCU, CNJ) relacionados à atividade jurisdicional do STJ, com divulgação sistemática dos dados e análises para os usuários externos."],
+["2.4", "Canal estruturado de integração entre gabinetes e áreas técnicas", "Criar fórum permanente de integração para alinhamento de fluxos de trabalho e qualificação do processo decisório."],
+["2.5", "Política de gestão do plantão judicial", "Endereçar a situação dos HCs e RHCs no STJ e nos plantões, com fluxo específico para a classe de maior sensibilidade e volume."],
+["2.6", "Modernização do fluxo de julgamento da Corte Especial", "Prioridade às melhorias do ambiente virtual, racionalização das sessões presenciais e compilação das questões de ordem."],
+["3.1", "Apoio técnico aos gabinetes", "Destacamento de servidores de TI para auxílio direto aos gabinetes e aprimoramento contínuo do Sistema Justiça."],
+["3.2", "Triagem automatizada no recebimento de processos", "Automatizar a classificação e a distribuição inicial dos recursos, com identificação precisa da controvérsia suscitada no recurso especial e etapas intermediárias de revisão pelo usuário."],
+["3.3", "IA de suporte decisório (não substitutiva)", "Usar a inteligência artificial como apoio à decisão judicial, com intervenção humana efetiva em todo o ciclo de uso e preservação da ética, da responsabilidade e da autonomia decisória humana."],
+["3.4", "Automação robótica de processos administrativos", "Modernizar sistemas e automatizar tarefas repetitivas, aumentando a eficiência operacional da gestão administrativa."],
+["3.5", "Estrutura de governança", "Registro público de modelos, métricas de acurácia e viés e auditoria periódica (Resolução CNJ n. 615/2025); regulamentação do uso institucional da inteligência artificial, com estratégias de capacitação e medidas de governança."],
+["3.6", "Oficina de Inteligência Artificial e Tecnologia da Informação", "Equipe permanente para experimentar e avaliar soluções tecnológicas e ferramentas de IA e para identificar, documentar e disseminar boas práticas do uso responsável da IA."],
+["3.7", "Auditoria e avaliação de impacto algorítmico", "Mecanismo sistemático de auditoria algorítmica para prevenir e mitigar vieses, com análise de dados e dos impactos nos sistemas."],
+["3.8", "Segurança cibernética", "Fortalecer a capacidade de defesa cibernética do Tribunal, ampliando a resiliência institucional diante de ameaças digitais cada vez mais sofisticadas e recorrentes."],
+["3.9", "Modernização da infraestrutura tecnológica do STJ", "Atualizar sistemas e equipamentos, com monitoramento contínuo e transparente, maior desempenho e confiabilidade operacional."],
+["3.10", "Sistema padrão de folha de pagamento e gestão de pessoas (SGP)", "Implantar sistema integrado e padronizado de gestão de pessoas e folha de pagamento, com mais eficiência, transparência e controle."],
+["4.1", "Programa de capacitação em inteligência artificial do STJ", "Trilha obrigatória escalonada por perfil (ministro, assessor, servidor de área-fim e de área-meio): alfabetização, uso supervisionado e uso autônomo crítico."],
+["4.2", "Política de Sucessão Institucional e Retenção do Conhecimento", "Identificar funções críticas e potenciais vacâncias de cargos gerenciais, com trilhas de sucessão e mecanismos de captura de conhecimento."],
+["4.3", "Programa de Saúde Organizacional", "Monitoramento mensal de indicadores de saúde mental, prevenção de assédio, ergonomia e teletrabalho."],
+["4.4", "Retenção de especialistas de TI", "Revisão do modelo de trabalho e crescimento técnico, com programas de capacitação, propósito e ambiente."],
+["4.5", "iLab STJ", "Internalização da cultura de práticas de inovação com os servidores do STJ."],
+["4.6", "Reestruturação da carreira e política de gestão de pessoas", "Plano de valorização do quadro de servidores do STJ, incluindo a reestruturação da carreira."],
+["4.7", "Centro de Formação de Assessores (CEFOR)", "Plano de capacitação específico para assessores."],
+["4.8", "Bolsa de mestrado com cotas", "Programa de bolsas com reserva por gênero e raça."],
+["4.9", "Promoção da saúde e qualidade de vida", "Saúde e qualidade de vida de servidores e terceirizados, observados os limites da relação contratual, e melhorias nos espaços de convivência e de trabalho dos colaboradores terceirizados."],
+["5.1", "Mesas Permanentes de Diálogo Interinstitucional", "Instâncias de articulação com órgãos do sistema de justiça para identificar de forma proativa controvérsias repetitivas e resolver conflitos de forma extrajudicial."],
+["5.2", "Acordos com grandes litigantes públicos", "Ampliar os acordos com grandes litigantes, com metas de redução da remessa ao STJ de recursos com baixa probabilidade de êxito."],
+["5.3", "Comunicação institucional ativa", "Política de comunicação proativa com canais por público de interesse (sociedade, OAB, MP, mídia e demais Poderes), para tornar visível e compreensível o papel do STJ."],
+["5.4", "Cumbre Judicial Ibero-Americana", "Conduzir os preparativos institucionais para a Cumbre Judicial Ibero-Americana."],
+["5.5", "Observatório da Reforma Tributária", "Criação do Observatório da Reforma Tributária."],
+["6.1", "Programa de Linguagem Clara para o Jurisdicionado", "Versão acessível dos julgados, em linguagem cidadã, ampliando a compreensão social do que o Tribunal decide."],
+["6.2", "Observatório de Macrotendências Jurídicas", "Monitoramento contínuo (saúde, IA, dados, meio ambiente, envelhecimento) com notas técnicas prospectivas."],
+["6.3", "Transparência ativa qualificada", "Dados utilizáveis (APIs abertas, dicionário de dados e exemplos de uso), e não apenas publicados; aperfeiçoamento do conteúdo do Portal da Transparência."],
+["6.4", "Comunicação institucional e difusão", "Difusão de decisões relevantes em tempo real, uso da grande mídia e da TV Justiça, assessoramento aos Ministros nas demandas jornalísticas e reformulação da linguagem e das editorias para as redes sociais."],
+["6.5", "Revisão das Ouvidorias", "Transformar as Ouvidorias do STJ e do CJF em canais qualificados de escuta e acesso, mapeando as demandas mais recorrentes para orientar a comunicação institucional."],
+["6.6", "Políticas de memória, cultura e acesso ao conhecimento", "Preservação e difusão do patrimônio cultural do Tribunal, série de processos históricos, valorização do acervo histórico, das obras raras e da memória institucional e implantação do Centro Cultural do STJ."],
+["P.1", "Reestruturação organizacional (organograma)", "AGE transformada em Secretaria e vinculada à Secretaria-Geral da Presidência; STI vinculada à Secretaria-Geral; interlocução da Assessoria de IA com a STI; Assessoria de Sustentabilidade, Inclusão e Equidade; incorporação das unidades do CJF de Comunicação, Segurança Institucional e Cerimonial; reestruturação e unificação da Ouvidoria."],
+["P.2", "Governança orçamentária e financeira", "Receita pela folha e pelos depósitos judiciais, com revisão de contratos; reajuste das custas e criação do fundo especial do STJ; planejamento orçamentário articulado com o Colégio de Diretores-Gerais e a Comunicação."],
+["P.3", "Segurança institucional e cibernética", "Aperfeiçoar a política de segurança cibernética e física do STJ, incluindo a regulamentação do uso da IA e das redes sociais, e estruturar a segurança dos ministros nos Estados."],
+["P.4", "Infraestrutura física e logística", "Sustentabilidade como ponto de partida de projetos, obras e intervenções no STJ, incluindo as obras do Bloco G, e reaparelhamento da frota."],
+["P.5", "Governança da gestão e marco normativo", "Consolidar o programa de gestão com metas e prazos e atualizar o Regimento Interno (RISTJ), em articulação com comissão específica."],
+["P.6", "Cerimonial e relações institucionais", "Aperfeiçoar a estrutura do Cerimonial para assessorar os Ministros no STJ e em missões externas e para realizar os eventos institucionais."]
+];
+/* Modo de teste (?teste=1): a unidade fica fixa como TESTE e o protocolo começa por TESTE; o serviço marca o envio e o exclui do consolidado. */
+const TESTE=new URLSearchParams(location.search).get("teste")==="1";
+const UNIDADE_TESTE="TESTE — envio de teste (dados sintéticos)";
+const AMAP={};ACOES.forEach(a=>AMAP[a[0]]=a);
+const STATUS=["","Concluída","Em andamento — no prazo","Em andamento — com atraso","Não iniciada","Suspensa / cancelada","Sem atuação da unidade no período"];
+const MESES=["ago","set","out","nov","dez"];
+/* ===== Configuração para o GitHub Pages =====
+   Cole aqui a URL do app da Web do Apps Script (termina em /exec). Vazia = modo de pré-visualização. */
+const API_URL="https://script.google.com/macros/s/AKfycbxBolZZTS_LPjLF73ih9vSnffgpk8HlwL2iat7iXFtTBJsWsZX2huTAH4gPNB2Ljt8S/exec";
+const IS_GAS=typeof google!=="undefined"&&google.script&&google.script.run;
+const LIVE=IS_GAS||!!API_URL;
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---- campos comuns: processo SEI e lista de marcos com data (ações e projetos) ---- */
+const ORIGENS=["","Eixo do Plano de Gestão","Demanda da Presidência ou da Secretaria-Geral da Presidência","Pedido de outra unidade","Normativo (resolução, portaria etc.)","Herdado de unidade anterior","Iniciativa da própria unidade","Outra"];
+const seiF=()=>`<label class="f"><span>Processo SEI</span><small>Se houver mais de um, separe com ponto e vírgula.</small><input type="text" data-f="sei" placeholder="Número do processo no SEI"></label>`;
+const mkRow=(v={})=>`<div class="mkr"><input type="date" data-m="data" aria-label="Data do marco" value="${esc(v.data||"")}"><input type="text" data-m="marco" aria-label="Descrição do marco" placeholder="O que aconteceu nessa data" value="${esc(v.marco||"")}"><button type="button" class="btn sm x mkx">Remover</button></div>`;
+const mkBox=()=>`<div class="full mk"><div class="mkh">Marcos com data</div><small>Etapas datadas: recebimento, entrega, assinatura, publicação. Para um período, use a data de início e cite o intervalo no texto.</small><div class="mkl" data-mk></div><button type="button" class="btn sm" data-addmk>+ Inserir marco</button></div>`;
+const mkVals=el=>$$(".mkr",el).map(r=>({data:r.querySelector("[data-m=data]").value,marco:r.querySelector("[data-m=marco]").value.trim()})).filter(m=>m.data||m.marco);
+const fillMk=(el,list)=>{const l=el.querySelector("[data-mk]");if(l)l.innerHTML=(list||[]).map(mkRow).join("")};
+if(!LIVE){$("#demoBar").classList.add("on");$("#enviar").textContent="Envio ainda não habilitado";}
+else if(TESTE){$("#demoBar .wrap").textContent="Modo de teste: os envios usam a unidade sintética TESTE, ficam marcados como teste e não entram no relatório consolidado.";$("#demoBar").classList.add("on")}
+if(TESTE){const u=$("#unidade");u.value=UNIDADE_TESTE;u.readOnly=true}
+
+/* Ações prioritárias: a unidade escolhe livremente, por eixo, as ações do Plano em que atuou (sem vínculo prévio com a matriz). */
+function actCard(a){
+  const [n,t,d]=a;
+  return `<details class="ac" data-id="${n}" open hidden>
+  <summary><span class="num">${n}</span><span class="tt">${esc(t)}<small>${esc(EIXOS[n.split(".")[0]])}</small></span><span class="st" data-st>Sem registro</span></summary>
+  <div class="acb">
+   <p class="who">${esc(d)}</p>
+   <div class="grid">
+    <label class="f full"><span>O que foi feito entre agosto e dezembro</span><small>Entregas, reuniões, atos publicados, decisões. As datas principais vão em "Marcos com data", logo abaixo.</small><textarea data-f="feito"></textarea></label>
+    ${mkBox()}
+    <label class="f full"><span>Resultados em números</span><small>Ex.: 1.240 servidores capacitados; 3 fluxos redesenhados; redução de 18% no prazo.</small><textarea data-f="numeros" style="min-height:70px"></textarea></label>
+    <label class="f full"><span>Próximos passos, riscos e dificuldades</span><textarea data-f="proximos" style="min-height:70px"></textarea></label>
+    ${seiF()}
+   </div>
+   <p style="margin:12px 0 0"><button type="button" class="btn sm x" data-rmac>Desmarcar esta ação</button></p>
+  </div></details>`;
+}
+function renderActs(){
+  const box=$("#acoes");
+  const grupos=Object.keys(EIXOS).map(e=>{const l=ACOES.filter(a=>a[0].split(".")[0]===e);return l.length?`<details class="ex" data-eixo="${e}"><summary><span>${esc(EIXOS[e])}</span><span class="exn" data-exn></span></summary>${l.map(a=>`<label class="pi"><input type="checkbox" data-pick="${a[0]}"><span class="num">${a[0]}</span><span class="pt">${esc(a[1])}<small>${esc(a[2])}</small></span></label>`).join("")}</details>`:""}).join("");
+  box.innerHTML=`<div class="pick" role="group" aria-label="Ações do Plano de Gestão por eixo">${grupos}</div>
+   <p class="pickN" id="pickN" aria-live="polite"></p><div id="acSel">${ACOES.map(a=>actCard(a)).join("")}</div>`;
+  pickCount();refreshActSelects();
+}
+function showAct(id,on){const d=$(`details.ac[data-id="${id}"]`),cb=$(`[data-pick="${id}"]`);if(!d)return;d.hidden=!on;if(cb){cb.checked=on;if(on)cb.closest("details.ex").open=true}if(on)d.open=true;pickCount()}
+function pickCount(){const n=$$("details.ac:not([hidden])").length,el=$("#pickN");if(el)el.textContent=n?`${n} ação(ões) marcada(s). Preencha os campos de cada uma logo abaixo.`:"Nenhuma ação marcada. Abra um eixo e marque as ações em que a unidade atuou.";
+  $$("details.ex").forEach(g=>{const k=$$("[data-pick]:checked",g).length;g.querySelector("[data-exn]").textContent=k?`${k} marcada${k>1?"s":""}`:""})}
+$("#acoes").addEventListener("change",e=>{const cb=e.target.closest("[data-pick]");if(!cb)return;showAct(cb.dataset.pick,cb.checked);refreshActSelects();save()});
+$("#acoes").addEventListener("click",e=>{const b=e.target.closest("[data-rmac]");if(!b)return;const id=b.closest("details.ac").dataset.id;showAct(id,false);const cb=$(`[data-pick="${id}"]`);if(cb)cb.focus();refreshActSelects();save()});
+$("#acoes").addEventListener("input",e=>{const d=e.target.closest("details.ac");if(d)markAct(d)});
+function markAct(d){const has=$$("textarea",d).some(t=>t.value.trim())||d.querySelector("[data-f=sei]").value.trim()||mkVals(d).length;const s=d.querySelector("[data-st]");s.textContent=has?"Preenchida":"Sem registro";s.classList.toggle("done",!!has)}
+
+/* ---- seleção de ação vinculada (produtos, parcerias, fotos, perspectivas) ---- */
+function actOptions(){let h='<option value="">Não vinculado a ação do Plano</option>';const mine=$$("details.ac:not([hidden])").map(d=>AMAP[d.dataset.id]);h+=(mine.length?`<optgroup label="Ações marcadas no bloco 1">${mine.map(a=>`<option value="${a[0]}">${a[0]} ${esc(a[1])}</option>`).join("")}</optgroup>`:"");
+  h+=`<optgroup label="Todas as ações do Plano">${ACOES.map(a=>`<option value="${a[0]}">${a[0]} ${esc(a[1])}</option>`).join("")}</optgroup>`;return h}
+function refreshActSelects(){const o=actOptions();$$("select[data-f=acao]").forEach(s=>{const v=s.value;s.innerHTML=o;s.value=v})}
+/* ---- gráficos: vínculo com os itens listados nos blocos anteriores (atualizado ao abrir a lista) ---- */
+function vincOptions(cur){
+  const g=(lab,l)=>l.length?`<optgroup label="${esc(lab)}">${l.map(x=>`<option>${esc(x)}</option>`).join("")}</optgroup>`:"";
+  const nomes=(sel,f)=>$$(sel).map(r=>r.querySelector(`[data-f=${f}]`).value.trim()).filter(Boolean);
+  const acs=$$("details.ac:not([hidden])").map(d=>{const a=AMAP[d.dataset.id];return "Ação "+a[0]+" — "+a[1]});
+  const pjs=nomes("#projs .row","nome").map(n=>"Programa ou projeto — "+n),pcs=nomes("#parcs .row","instituicao").map(n=>"Parceria — "+n);
+  return '<option value="">Escolha um item listado nos blocos anteriores…</option>'+(cur&&![...acs,...pjs,...pcs].includes(cur)?`<option>${esc(cur)}</option>`:"")+g("Ações prioritárias",acs)+g("Outros programas e projetos",pjs)+g("Parcerias",pcs);
+}
+document.addEventListener("focusin",e=>{const s=e.target;if(s.matches&&s.matches("select[data-vinc]")){const v=s.value;s.innerHTML=vincOptions(v);s.value=v}});
+
+/* ---- blocos repetíveis ---- */
+const opt=l=>l.map(x=>`<option>${esc(x)}</option>`).join("");
+const T={
+ projs:()=>`<h4>Programa ou projeto</h4><div class="grid"><label class="f full"><span>Nome</span><input type="text" data-f="nome"></label>
+  <label class="f"><span>Eixo relacionado</span><select data-f="eixo"><option></option>${Object.values(EIXOS).map(e=>`<option>${esc(e)}</option>`).join("")}</select></label>
+  <label class="f"><span>Situação</span><select data-f="status">${opt(STATUS.slice(0,6))}</select></label>
+  <label class="f"><span>Origem</span><select data-f="origem">${opt(ORIGENS)}</select></label>
+  <label class="f"><span>Detalhe da origem</span><input type="text" data-f="origemDet" placeholder="Ex.: Secretaria-Geral da Presidência; ato normativo de referência"></label>
+  <label class="f full"><span>O que foi feito e resultados</span><textarea data-f="descricao"></textarea></label>
+  ${mkBox()}
+  ${seiF()}</div>`,
+ prods:()=>`<h4>Produto</h4><div class="grid"><label class="f full"><span>Nome do produto</span><input type="text" data-f="nome"></label>
+  <label class="f"><span>Tipo</span><select data-f="tipo">${opt(["","Ato normativo","Sistema ou plataforma","Painel / dashboard","Evento","Curso ou capacitação","Publicação ou estudo","Contratação","Processo redesenhado","Outro"])}</select></label>
+  <label class="f"><span>Mês de entrega</span><input type="month" data-f="data" min="2026-08" max="2026-12"></label>
+  <label class="f full"><span>Ação vinculada</span><select data-f="acao"></select></label>
+  <label class="f full"><span>Descrição e público beneficiado</span><textarea data-f="descricao" style="min-height:70px"></textarea></label>
+  ${seiF()}
+  <label class="f"><span>Link (portal, painel, documento)</span><input type="url" data-f="link" placeholder="https://"></label></div>`,
+ parcs:()=>`<h4>Parceria ou relação externa</h4><div class="grid"><label class="f full"><span>Instituição(ões) parceira(s)</span><input type="text" data-f="instituicao"></label>
+  <label class="f"><span>Natureza</span><select data-f="tipo">${opt(["","Acordo de cooperação técnica","Termo de cooperação","Convênio","Protocolo de intenções","Rede ou comitê interinstitucional","Visita ou missão","Evento conjunto","Relação internacional","Outra"])}</select></label>
+  <label class="f"><span>Situação</span><select data-f="situacao">${opt(["","Assinada / vigente","Em negociação","Em execução","Concluída","Articulação sem instrumento formal"])}</select></label>
+  <label class="f full"><span>Objeto</span><textarea data-f="objeto" style="min-height:70px"></textarea></label>
+  <label class="f"><span>Mês de referência</span><input type="month" data-f="data" min="2026-01" max="2026-12"></label>
+  <label class="f"><span>Ação vinculada</span><select data-f="acao"></select></label>
+  <label class="f full"><span>Resultados obtidos</span><textarea data-f="resultados" style="min-height:70px"></textarea></label>
+  ${seiF()}</div>`,
+ grafs:()=>`<h4>Gráfico</h4><div class="grid"><label class="f full"><span>Título do gráfico</span><small>Como aparece na planilha.</small><input type="text" data-f="titulo" placeholder="Ex.: Servidores capacitados por mês"></label>
+  <label class="f full"><span>Programa, projeto ou parceria a que se refere</span><select data-f="vinculo" data-vinc></select></label>
+  <label class="f full"><span>O que o gráfico mostra</span><small>Período, unidade de medida e a leitura principal do resultado.</small><textarea data-f="descricao" style="min-height:70px"></textarea></label></div>`,
+ persp:()=>`<h4>Frente de trabalho em 2027</h4><div class="grid"><label class="f full"><span>Frente</span><input type="text" data-f="frente" placeholder="Ex.: Implantação do novo painel"></label>
+  <label class="f full"><span>O que se pretende</span><textarea data-f="pretende" style="min-height:70px"></textarea></label>
+  <label class="f full"><span>Ação vinculada</span><select data-f="acao"></select></label></div>`,
+ inds:()=>`<h4>Indicador</h4><div class="grid"><label class="f full"><span>Nome do indicador</span><input type="text" data-f="nome" placeholder="Ex.: Servidores capacitados em IA"></label>
+  <label class="f"><span>Unidade de medida</span><input type="text" data-f="medida" placeholder="pessoas, %, R$, dias…"></label>
+  <label class="f"><span>Ação vinculada</span><select data-f="acao"></select></label>
+  <label class="f"><span>Linha de base</span><input type="number" step="any" data-f="base"></label>
+  <label class="f"><span>Meta</span><input type="number" step="any" data-f="meta"></label>
+  <div class="full"><div style="font-weight:600;font-size:15px;margin-bottom:6px">Valores mensais em 2026</div><div class="mon">${MESES.map(m=>`<label>${m}<input type="number" step="any" data-f="m_${m}"></label>`).join("")}</div></div>
+  <label class="f"><span>Resultado do período</span><small>Total ou último valor, se não houver série mensal</small><input type="number" step="any" data-f="total"></label>
+  <label class="f"><span>Gráfico</span><select data-f="grafico"><option value="barras">Barras</option><option value="linha">Linha</option></select></label>
+  <label class="f full"><span>Fonte dos dados</span><input type="text" data-f="fonte" placeholder="Sistema, planilha, painel"></label>
+  <label class="f full"><span>Leitura do resultado</span><textarea data-f="analise" style="min-height:70px"></textarea></label></div>
+  <div class="fig" aria-label="Pré-visualização do gráfico"><svg></svg></div>`,
+ fotos:()=>`<h4>Foto</h4><div class="grid"><label class="f full"><span>Arquivo de imagem</span><input type="file" accept="image/jpeg,image/png,image/webp" data-f="arquivo"><img class="thumb" alt=""></label>
+  <label class="f full"><span>Legenda</span><input type="text" data-f="legenda" placeholder="O que, onde e quando"></label>
+  <label class="f"><span>Crédito</span><input type="text" data-f="credito" placeholder="Nome do fotógrafo / unidade"></label>
+  <label class="f"><span>Ação vinculada</span><select data-f="acao"></select></label></div>`
+};
+function addRow(k,vals){const box=$("#"+k);if(!box)return null;/* bloco fora da página (ex.: indicadores) */if(!box.classList.contains("rows"))box.classList.add("rows");const d=document.createElement("div");d.className="row";d.dataset.k=k;d.innerHTML=T[k]()+'<button type="button" class="btn sm x rm">Remover</button>';box.appendChild(d);
+  $$("select[data-f=acao]",d).forEach(s=>s.innerHTML=actOptions());
+  $$("select[data-vinc]",d).forEach(s=>s.innerHTML=vincOptions(vals&&vals.vinculo));
+  if(vals)$$("[data-f]",d).forEach(el=>{const v=vals[el.dataset.f];if(v==null||el.type==="file")return;if(el.type==="checkbox")el.checked=!!v;else el.value=v});
+  if(vals&&vals.marcos)fillMk(d,vals.marcos);
+  if(k==="inds")watchChart(d);return d}
+document.addEventListener("click",e=>{
+  const am=e.target.closest("[data-addmk]");if(am){const l=am.parentElement.querySelector("[data-mk]");l.insertAdjacentHTML("beforeend",mkRow());l.lastElementChild.querySelector("input").focus();save();return}
+  const mx=e.target.closest(".mkx");if(mx){const ac=mx.closest("details.ac"),box=mx.closest(".mk");mx.closest(".mkr").remove();if(ac)markAct(ac);box.querySelector("[data-addmk]").focus();save();return}
+  const a=e.target.closest("[data-add]");if(a){const r=addRow(a.dataset.add);r.querySelector("input,select,textarea")?.focus();save()}
+  const rm=e.target.closest(".rm");if(rm){rm.closest(".row").remove();save()}});
+
+/* ---- gráfico dos indicadores ---- */
+function indVals(d){return MESES.map(m=>{const v=d.querySelector(`[data-f=m_${m}]`).value;return v===""?null:+v})}
+function chartSVG(name,medida,vals,tipo,meta,W,H,forPng){
+  const ink=forPng?"#18211e":getComputedStyle(document.body).color,g=forPng?"#0a608f":getComputedStyle(document.documentElement).getPropertyValue("--g").trim()||"#0a608f",mut=forPng?"#5a6662":"#888";
+  const pts=vals.map((v,i)=>({v,i})).filter(p=>p.v!=null);
+  const top=forPng?54:16,bot=34,l=46,r=16,ph=H-top-bot,pw=W-l-r;
+  let s=forPng?`<rect width="${W}" height="${H}" fill="#fff"/><text x="${l}" y="26" font-size="17" font-weight="700" fill="#004164" font-family="Ubuntu, Arial">${esc(name||"Indicador")}</text><text x="${l}" y="44" font-size="12" fill="${mut}" font-family="Arial">${esc(medida||"")} · ago–dez 2026</text>`:"";
+  if(!pts.length)return s+`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="${mut}" font-family="Arial">Preencha os valores mensais para ver o gráfico</text>`;
+  const mx=Math.max(...pts.map(p=>p.v),meta??-Infinity,0)*1.12||1,mn=Math.min(0,...pts.map(p=>p.v));
+  const y=v=>top+ph-(v-mn)/(mx-mn)*ph,bw=pw/5;
+  for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4;s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="${mut}" stroke-opacity=".25"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="${mut}" font-family="Arial">${fmt(v)}</text>`}
+  MESES.forEach((m,i)=>s+=`<text x="${l+bw*i+bw/2}" y="${H-12}" text-anchor="middle" font-size="12" fill="${mut}" font-family="Arial">${m}</text>`);
+  if(meta!=null&&!isNaN(meta))s+=`<line x1="${l}" x2="${W-r}" y1="${y(meta)}" y2="${y(meta)}" stroke="#b3261e" stroke-dasharray="5 4"/><text x="${W-r}" y="${y(meta)-5}" text-anchor="end" font-size="11" fill="#b3261e" font-family="Arial">meta ${fmt(meta)}</text>`;
+  if(tipo==="linha"){s+=`<polyline fill="none" stroke="${g}" stroke-width="2.5" points="${pts.map(p=>`${l+bw*p.i+bw/2},${y(p.v)}`).join(" ")}"/>`;pts.forEach(p=>s+=`<circle cx="${l+bw*p.i+bw/2}" cy="${y(p.v)}" r="4" fill="${g}"/>`)}
+  else pts.forEach(p=>{const h=Math.abs(y(p.v)-y(0));s+=`<rect x="${l+bw*p.i+bw*.22}" y="${Math.min(y(p.v),y(0))}" width="${bw*.56}" height="${Math.max(h,1)}" rx="3" fill="${g}"/>`});
+  pts.forEach(p=>s+=`<text x="${l+bw*p.i+bw/2}" y="${y(p.v)-7}" text-anchor="middle" font-size="11" font-weight="700" fill="${ink}" font-family="Arial">${fmt(p.v)}</text>`);
+  return s}
+const fmt=v=>Number(v).toLocaleString("pt-BR",{maximumFractionDigits:1});
+function watchChart(d){const svg=d.querySelector("svg");const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const meta=d.querySelector("[data-f=meta]").value;svg.innerHTML=chartSVG("", "",indVals(d),d.querySelector("[data-f=grafico]").value,meta===""?null:+meta,W,H,false)};
+  const ro=new ResizeObserver(draw);ro.observe(svg);d.addEventListener("input",draw);d.addEventListener("change",draw);draw()}
+function chartPNG(ind){return new Promise(res=>{const W=900,H=420;const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${chartSVG(ind.nome,ind.medida,MESES.map(m=>ind["m_"+m]===""?null:+ind["m_"+m]),ind.grafico,ind.meta===""?null:+ind.meta,W,H,true)}</svg>`;
+  const img=new Image();img.onload=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;c.getContext("2d").drawImage(img,0,0);res(c.toDataURL("image/png").split(",")[1])};img.onerror=()=>res(null);img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)})}
+
+/* ---- fotos: miniatura ---- */
+document.addEventListener("change",e=>{const f=e.target;if(f.matches('[data-k=fotos] input[type=file]')){const im=f.parentElement.querySelector(".thumb");if(f.files[0]){im.src=URL.createObjectURL(f.files[0]);im.style.display="block"}else im.style.display="none"}
+  if(f.id==="planilhas"||f.id==="docs")$("#"+f.id+"L").textContent=[...f.files].map(x=>`${x.name} (${(x.size/1048576).toFixed(1)} MB)`).join(" · ")});
+
+/* ---- contador da apresentação e dos destaques ---- */
+$$(".cnt").forEach(c=>{const t=$("#"+c.dataset.for),mx=t.maxLength,n=v=>v.toLocaleString("pt-BR");const up=()=>{c.textContent=n(t.value.length)+"/"+n(mx);c.classList.toggle("over",t.value.length>=mx)};t.addEventListener("input",up);c._up=up});
+
+/* ---- coleta ---- */
+const rowVals=r=>{const o={};$$("[data-f]",r).forEach(el=>{if(el.type==="file")return;o[el.dataset.f]=el.type==="checkbox"?el.checked:el.value.trim()});return o};
+function collect(){return{
+  unidade:{nome:$("#unidade").value.replace(/\s+/g," ").trim()},
+  identificacao:{responsavel:$("#resp").value.trim(),cargo:$("#cargo").value.trim(),email:$("#email").value.trim(),telefone:$("#tel").value.trim()},
+  acoes:$$("details.ac:not([hidden])").map(d=>{const a=AMAP[d.dataset.id];return{id:a[0],titulo:a[1],eixo:EIXOS[a[0].split(".")[0]],...rowVals(d),marcos:mkVals(d)}}),
+  projetos:$$("#projs .row").map(r=>({...rowVals(r),marcos:mkVals(r)})),produtos:$$("#prods .row").map(rowVals),parcerias:$$("#parcs .row").map(rowVals),
+  indicadores:$$("#inds .row").map(rowVals),fotos:$$("#fotos .row").map(rowVals),graficos:$$("#grafs .row").map(rowVals),
+  apresentacao:$("#apres").value.trim(),destaques:[1,2,3].map(i=>$("#d"+i).value.trim()),
+  perspectivas:$$("#persp .row").map(rowVals),observacoes:$("#obs").value.trim()}}
+/* Restaura as ações marcadas no rascunho (todas as que estavam abertas para preenchimento). */
+function applyActs(list){(list||[]).forEach(v=>{const d=$(`details.ac[data-id="${v.id}"]`);if(!d)return;showAct(v.id,true);$$("[data-f]",d).forEach(el=>{if(v[el.dataset.f]!=null)el.value=v[el.dataset.f]});fillMk(d,v.marcos);markAct(d)})}
+
+/* ---- rascunho local (sem arquivos) ---- */
+const KEY="stj-relgestao-2026-",RASC=KEY+(TESTE?"teste":"rascunho");let tm;
+function save(){clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(RASC,JSON.stringify(collect()));$("#draftMsg").textContent="Rascunho salvo neste navegador às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+" (sem os arquivos)."}catch(e){$("#draftMsg").textContent="Este navegador não guarda rascunho: envie ao terminar."}},600)}
+function loadDraft(){try{return JSON.parse(localStorage.getItem(RASC)||"null")}catch(e){return null}}
+function applyDraft(d){const i=d.identificacao||{};if(!TESTE)$("#unidade").value=(d.unidade&&d.unidade.nome)||"";$("#resp").value=i.responsavel||"";$("#cargo").value=i.cargo||"";$("#email").value=i.email||"";$("#tel").value=i.telefone||"";
+  applyActs(d.acoes);["projs","prods","parcs","inds","fotos","grafs","persp"].forEach(k=>{const b=$("#"+k);if(b)b.innerHTML=""});
+  (d.projetos||[]).forEach(v=>addRow("projs",v));(d.produtos||[]).forEach(v=>addRow("prods",v));(d.parcerias||[]).forEach(v=>addRow("parcs",v));(d.indicadores||[]).forEach(v=>addRow("inds",v));(d.fotos||[]).forEach(v=>addRow("fotos",v));(d.graficos||[]).forEach(v=>addRow("grafs",v));(d.perspectivas||[]).forEach(v=>addRow("persp",v));
+  $("#apres").value=d.apresentacao||"";(d.destaques||[]).forEach((t,i)=>{$("#d"+(i+1)).value=t||""});$$(".cnt").forEach(c=>c._up());$("#obs").value=d.observacoes||""}
+$("#frm").addEventListener("input",save);$("#frm").addEventListener("change",save);
+/* As ações aparecem desde o início; o rascunho salvo neste navegador é restaurado em seguida. */
+renderActs();
+try{const d=loadDraft();if(d)applyDraft(d)}catch(e){}
+
+/* ---- guia de preenchimento (abre pelo botão do cabeçalho ou pelo "Como preencher" de cada bloco) ---- */
+const GUIA=[
+ {k:"Início",t:"Como funciona este formulário",map:1,
+  lead:"Cada unidade do STJ escreve aqui o seu capítulo do Relatório de Gestão de agosto a dezembro de 2026. Este guia mostra o que vai em cada parte do formulário e onde a informação aparece no relatório.",
+  li:["Só a <b>unidade</b> e o <b>responsável pelo preenchimento</b> são obrigatórios. Preencha o que se aplica à sua unidade e deixe o resto em branco.",
+      "O rascunho é salvo neste navegador a cada alteração: você pode parar e voltar depois. Os arquivos anexados não ficam no rascunho; anexe-os pouco antes de enviar.",
+      "A barra no alto da página leva direto a cada bloco, e o botão <b>Como preencher</b> de cada bloco reabre este guia na parte certa."],
+  relT:"Como o relatório é montado",
+  rel:"Encerrado o prazo, as respostas viram um único documento: os destaques abastecem a mensagem do dirigente, as ações prioritárias são reunidas num quadro geral, as perspectivas para 2027 ganham uma seção própria e cada unidade tem o seu capítulo, em ordem alfabética."},
+ {k:"Identificação",go:"b-id",goL:"Preencher a Identificação",t:"Identificação",
+  lead:"Quem responde e por qual unidade.",
+  li:["Escreva o nome completo da unidade, seguido da sigla. Se a sua secretaria tiver subunidades, cada uma pode enviar o próprio relatório.",
+      "Informe o responsável pelo preenchimento. Cargo, e-mail e telefone são opcionais e ajudam a equipe a tirar dúvidas.",
+      "Precisou corrigir algo depois de enviar? Envie de novo com o mesmo nome de unidade: a versão mais recente é a que entra no relatório consolidado."],
+  rel:"Aparece no início do documento da unidade, com o protocolo e a data do envio."},
+ {k:"1 · Ações prioritárias",go:"b1",ate:".dest",goL:"Preencher o bloco 1",t:"1 · Ações Prioritárias do Plano de Gestão",
+  lead:"O centro do relatório: o que a unidade fez nas ações prioritárias do Plano de Gestão do STJ para o biênio 2026–2028.",
+  li:["Abra um eixo (são seis, além do Pilar de Sustentação) e marque as ações em que a unidade atuou entre agosto e dezembro. Para cada ação marcada abre-se uma ficha logo abaixo da lista.",
+      "Na ficha, conte o que foi feito e registre os marcos com data, os resultados em números, os próximos passos e o processo SEI.",
+      "Marcou por engano? Use <b>Desmarcar esta ação</b>: a ficha sai do envio.",
+      "Iniciativas que não constam do Plano vão em <b>Outros programas e projetos</b>, no fim do bloco, com a origem da demanda."],
+  rel:"Seção 1 do capítulo, organizada por eixo, com o quadro Data | Marco de cada ação. No relatório consolidado, um quadro geral mostra quais unidades informaram cada ação."},
+ {k:"2 · Produtos",go:"b2",goL:"Preencher o bloco 2",t:"2 · Produtos",
+  lead:"As entregas concretas do período.",
+  li:["Normativos, sistemas, painéis, eventos, cursos, publicações e contratações: insira um produto de cada vez.",
+      "Informe o tipo e o mês de entrega e, se houver, a ação do Plano a que o produto se vincula, o processo SEI e um link."],
+  rel:"Seção 2 do capítulo, em quadro com o produto, o tipo, a entrega, a ação, o processo SEI e o link."},
+ {k:"3 · Parcerias",go:"b3",goL:"Preencher o bloco 3",t:"3 · Parcerias e relações externas",
+  lead:"A atuação da unidade com outras instituições.",
+  li:["Acordos, termos de cooperação, redes, visitas e articulações com tribunais, CJF, CNJ, órgãos do sistema de justiça e organismos internacionais.",
+      "Indique a natureza, a situação, o objeto e os resultados obtidos."],
+  rel:"Seção 3 do capítulo, em quadro com cada parceria."},
+ {k:"4 · Apresentação e destaques",go:"b4",goL:"Preencher o bloco 4",t:"4 · Apresentação e destaques",
+  lead:"Deixe este bloco para o fim: ele resume o que foi informado nos demais.",
+  li:["<b>Apresentação</b>: até 3.000 caracteres sobre o que a unidade priorizou, as principais entregas e como o trabalho está organizado.",
+      "<b>Destaques</b>: até três resultados, com até 2.000 caracteres cada. Escreva o resultado e o seu efeito, com número quando houver."],
+  rel:"A apresentação abre o capítulo da unidade. Os destaques formam a seção 4 e abastecem a mensagem do dirigente."},
+ {k:"5 · Perspectivas 2027",go:"b5",goL:"Preencher o bloco 5",t:"5 · Perspectivas para 2027",
+  lead:"A visão de conjunto da unidade para o próximo ano.",
+  li:["Registre cada frente de trabalho no formato “frente: o que se pretende”. Ex.: “Implantação do novo painel: concluir a implantação em todas as unidades.”",
+      "Os próximos passos de cada ação continuam no bloco 1. Aqui entram as grandes frentes da unidade."],
+  rel:"Seção 5 do capítulo. No relatório consolidado, as perspectivas de todas as unidades são reunidas numa seção própria."},
+ {k:"6 · Anexos",go:"b6",goL:"Preencher o bloco 6",t:"6 · Anexos",
+  lead:"O material que ilustra e sustenta o que foi informado.",
+  li:["<b>Fotos</b> do período, com legenda (o que, onde e quando) e crédito.",
+      "A <b>planilha de gráficos e indicadores</b> e, para cada gráfico, uma descrição ligada à ação, ao projeto ou à parceria a que ele se refere.",
+      "<b>Outros documentos</b> de apoio e <b>observações</b> para a equipe que consolida o relatório."],
+  rel:"Seção 6 do capítulo: as fotos com legenda, os links dos arquivos e o quadro dos gráficos descritos. As observações aparecem no fim do capítulo."},
+ {k:"Envio",alvo:"#enviar",t:"Enviar e guardar o protocolo",
+  lead:"Quando terminar, use o botão <b>Enviar relatório</b>, no rodapé da página.",
+  li:["Se faltar algum item obrigatório, o formulário avisa antes de enviar.",
+      "Com muitas fotos, o envio pode levar alguns minutos. Não feche a página até ver o protocolo.",
+      "O protocolo confirma que o relatório foi recebido. Guarde-o."],
+  relT:"Dúvidas durante o preenchimento",
+  rel:"O botão <b>Como preencher</b>, no alto de cada bloco, reabre este guia na parte correspondente."}
+];
+const gd=$("#guia"),gdCard=$("#gdCard"),gdSpot=$("#gdSpot");let gi=0,gdAlvo=null,gdY=0;
+function gdRender(anunciar){
+  const s=GUIA[gi],n=GUIA.length;
+  $("#gdK").textContent=`Guia de preenchimento · passo ${gi+1} de ${n}`;
+  $("#gdS").innerHTML=GUIA.map((x,i)=>`<li><button type="button" data-gdi="${i}" aria-label="Passo ${i+1}: ${esc(x.k)}"${i===gi?' aria-current="step"':""}${i<gi?' class="done"':""}></button></li>`).join("");
+  const c=document.createElement("div");c.className="gdc";
+  c.innerHTML=`<h3>${esc(s.t)}</h3><p class="gdl">${s.lead}</p>`
+   +(s.map?`<p class="gdmt">As partes do formulário <span>· escolha uma para vê-la no formulário</span></p><ol class="gdmap">${GUIA.slice(1).map((x,i)=>`<li><button type="button" data-gdi="${i+1}">${esc(x.k)}</button></li>`).join("")}</ol>`:"")
+   +`<ul class="gdli">${s.li.map(x=>`<li>${x}</li>`).join("")}</ul>`
+   +`<div class="gdr"><strong>${esc(s.relT||"No relatório")}</strong>${s.rel}</div>`
+   +(s.go?`<p style="margin:0 0 8px"><button type="button" class="btn sm" data-gdgo>${esc(s.goL)} →</button></p>`:"");
+  $("#gdB").replaceChildren(c);$("#gdB").scrollTop=0;
+  $("#gdPrev").hidden=gi===0;$("#gdSkip").hidden=gi===n-1;$("#gdNext").textContent=gi===n-1?"Começar a preencher":"Próximo";
+  if(anunciar)$("#gdLive").textContent=`Passo ${gi+1} de ${n}: ${s.t}`;
+  if(gd.open&&!gd.contains(document.activeElement))$("#gdNext").focus();
+}
+/* Área iluminada do passo: o título do bloco até a orientação (ou o elemento indicado em "alvo"); com pouco espaço na tela, só o título. */
+function gdRect(s,curto){
+  if(s.alvo)return $(s.alvo).getBoundingClientRect();
+  const sec=document.getElementById(s.go),a=sec.getBoundingClientRect(),b=((!curto&&sec.querySelector(s.ate||".hint"))||sec.querySelector("h2")).getBoundingClientRect();
+  return{left:a.left,right:a.right,top:a.top,bottom:Math.min(b.bottom+(curto?6:14),a.bottom)}}
+/* Rola a página até o bloco do passo, ilumina-o e põe a caixa logo abaixo (ou acima, se faltar espaço), com a seta apontando para ele. */
+function gdPosiciona(rolar){
+  const s=GUIA[gi],vw=document.documentElement.clientWidth,vh=window.innerHeight,M=12,P=6,G=14;
+  gdCard.style.width=Math.min(560,vw-2*M)+"px";
+  if(!s.go&&!s.alvo){/* passo geral: caixa centralizada, sem foco */
+    Object.assign(gdSpot.style,{left:vw/2+"px",top:vh/2+"px",width:"0px",height:"0px"});gdSpot.classList.remove("on");gdCard.removeAttribute("data-seta");
+    gdCard.style.maxHeight=(vh-2*M)+"px";gdCard.style.left=(vw-gdCard.offsetWidth)/2+"px";gdCard.style.top=Math.max(M,(vh-gdCard.offsetHeight)/2)+"px";gdY=scrollY;return}
+  if(rolar&&s.go){const sec=document.getElementById(s.go),nav=$(".nav").getBoundingClientRect().height;window.scrollTo(0,Math.max(0,scrollY+sec.getBoundingClientRect().top-nav-G))}
+  gdY=scrollY;
+  let r=gdRect(s);if(!s.alvo&&vh-r.bottom-P-G-M<380)r=gdRect(s,true);
+  const sp={l:r.left-P,t:r.top-P,w:r.right-r.left+2*P,h:r.bottom-r.top+2*P};
+  Object.assign(gdSpot.style,{left:sp.l+"px",top:sp.t+"px",width:sp.w+"px",height:sp.h+"px"});gdSpot.classList.add("on");
+  const abaixo=vh-(sp.t+sp.h)-G-M,acima=sp.t-G-M,emBaixo=abaixo>=acima||abaixo>=320;
+  gdCard.style.maxHeight=Math.max(220,emBaixo?abaixo:acima)+"px";
+  const cw=gdCard.offsetWidth,ch=gdCard.offsetHeight,left=Math.min(Math.max(M,s.alvo?r.right-cw:r.left),vw-cw-M);
+  gdCard.style.left=left+"px";gdCard.style.top=(emBaixo?sp.t+sp.h+G:sp.t-G-ch)+"px";gdCard.dataset.seta=emBaixo?"cima":"baixo";
+  gdCard.style.setProperty("--seta",Math.min(Math.max(28,(s.alvo?(r.left+r.right)/2:r.left+44)-left),cw-28)+"px")}
+function gdStep(i){gi=Math.max(0,Math.min(GUIA.length-1,i));gdRender(true);gdPosiciona(true)}
+function abrirGuia(i){gi=i||0;$("#gdLive").textContent="";gdRender(false);if(!gd.open)gd.showModal();gdPosiciona(true);$("#gdNext").focus()}
+addEventListener("resize",()=>{if(gd.open)gdPosiciona(false)});
+gd.addEventListener("click",e=>{
+  const p=e.target.closest("[data-gdi]");if(p){gdStep(+p.dataset.gdi);return}
+  if(e.target.closest("[data-gdgo]")){gdAlvo="campo";gd.close();return}
+  if(e.target.closest(".gdcard"))return;
+  /* clique fora da caixa fecha o guia; no bloco iluminado, leva ao primeiro campo dele */
+  const r=gdSpot.getBoundingClientRect();if(gdSpot.classList.contains("on")&&e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)gdAlvo="campo";
+  gd.close()});
+gd.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&gi<GUIA.length-1){e.preventDefault();gdStep(gi+1)}else if(e.key==="ArrowLeft"&&gi>0){e.preventDefault();gdStep(gi-1)}});
+$("#gdNext").addEventListener("click",()=>{if(gi<GUIA.length-1)gdStep(gi+1);else{gdAlvo=$("#unidade").value.trim()?null:"inicio";gd.close()}});
+$("#gdPrev").addEventListener("click",()=>gdStep(gi-1));
+$("#gdSkip").addEventListener("click",()=>gd.close());
+$("#gdX").addEventListener("click",()=>gd.close());
+/* Ao fechar, a página fica no bloco mostrado pelo guia e o foco vai para ele (ou para o primeiro campo, em "Preencher"). */
+gd.addEventListener("close",()=>{
+  const s=GUIA[gi];let alvo=gdAlvo;gdAlvo=null;
+  setTimeout(()=>{
+    if(alvo==="inicio"){const sec=$("#b-id"),nav=$(".nav").getBoundingClientRect().height;window.scrollTo(0,Math.max(0,scrollY+sec.getBoundingClientRect().top-nav-14));$("#unidade").focus({preventScroll:true});return}
+    window.scrollTo(0,gdY);if(!s.go)return;
+    const sec=document.getElementById(s.go);
+    const f=(alvo==="campo"&&sec.querySelector("select,input:not([type=hidden]),textarea,details.ex>summary,button[data-add]"))||sec.querySelector("h2");
+    if(f.tagName==="H2")f.tabIndex=-1;f.focus({preventScroll:true})},0)});
+/* botão no cabeçalho e "Como preencher" em cada bloco */
+$("#gdOpen").hidden=false;$("#gdOpen").addEventListener("click",()=>abrirGuia(0));
+GUIA.forEach((x,i)=>{const s=x.go&&document.getElementById(x.go),h=s&&s.querySelector("h2");if(!h)return;
+  const b=document.createElement("button");b.type="button";b.className="gq";b.textContent="Como preencher";b.setAttribute("aria-label","Como preencher: "+h.textContent);
+  b.addEventListener("click",()=>abrirGuia(i));h.before(b)});
+
+
+/* ---- envio ---- */
+const ov=$("#ov"),ovT=$("#ovT"),ovB=$("#ovBody"),bar=$("#ovProg i");
+function dlg(t,html,pct,close){ovT.textContent=t;ovB.innerHTML=html;bar.parentElement.style.display=pct==null?"none":"block";bar.style.width=(pct||0)+"%";$("#ovClose").hidden=!close;ov.classList.add("on")}
+$("#ovClose").addEventListener("click",()=>ov.classList.remove("on"));
+const call=async(fn,arg)=>{
+  if(IS_GAS)return new Promise((ok,ko)=>google.script.run.withSuccessHandler(ok).withFailureHandler(ko)[fn](arg));
+  if(!API_URL)throw new Error("O recebimento de respostas ainda não foi habilitado. Nenhuma informação foi enviada.");
+  // text/plain evita a pré-verificação CORS; o Apps Script responde com JSON
+  let r;try{r=await fetch(API_URL,{method:"POST",body:JSON.stringify({fn,arg}),redirect:"follow"})}
+  catch(e){throw new Error("Não foi possível conectar ao serviço de recebimento. Verifique a conexão e tente de novo; nada foi confirmado como recebido.")}
+  let j;try{j=await r.json()}catch(e){throw new Error("Resposta inesperada do servidor ("+r.status+").")}
+  if(!j.ok)throw new Error(j.erro||"Falha no envio.");return j.resultado};
+const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=ko;r.readAsDataURL(f)});
+function shrink(f){return new Promise(ok=>{if(!/^image\/(jpeg|png|webp)$/.test(f.type)){b64(f).then(d=>ok({data:d,mime:f.type,name:f.name}));return}
+  const img=new Image();img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);ok({data:c.toDataURL("image/jpeg",.84).split(",")[1],mime:"image/jpeg",name:f.name.replace(/\.\w+$/,"")+".jpg"})};img.onerror=()=>b64(f).then(d=>ok({data:d,mime:f.type,name:f.name}));img.src=URL.createObjectURL(f)})}
+function validate(p){const e=[];if(!p.unidade.nome)e.push("Informe a unidade.");if(!p.identificacao.responsavel)e.push("Informe o responsável pelo preenchimento.");
+  if(p.identificacao.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.identificacao.email))e.push("Confira o e-mail: o formato não é válido (ou deixe o campo em branco).");
+  [...$("#planilhas").files,...$("#docs").files].forEach(f=>{if(f.size>20*1048576)e.push(`${f.name} passa de 20 MB.`)});return e}
+$("#enviar").addEventListener("click",async()=>{
+  if(!LIVE){dlg("Envio ainda não habilitado","<p>O recebimento de respostas está em preparação. Nenhuma informação foi enviada.</p><p class=\"hint\">Seu rascunho continua salvo apenas neste navegador, sem os arquivos anexos. Aguarde a habilitação do envio para encaminhar o relatório.</p>",null,true);return}
+  const p=collect(),errs=validate(p);
+  if(errs.length){dlg("Faltam alguns itens",`<ul class="errs">${errs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`,null,true);return}
+  const now=new Date(),pad=n=>String(n).padStart(2,"0");
+  p.protocolo=`${TESTE?"TESTE":"STJ"}-${now.getFullYear()}${pad(now.getMonth()+1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  p.enviadoEm=now.toLocaleString("pt-BR");
+  // monta a fila de arquivos
+  const q=[];
+  $$("#fotos .row").forEach((r,i)=>{const f=r.querySelector("input[type=file]").files[0];if(f)q.push({tipo:"Foto",file:f,idx:i})});
+  p.indicadores.forEach((ind,i)=>{if(MESES.some(m=>ind["m_"+m]!==""))q.push({tipo:"Gráfico",ind,idx:i})});
+  [...$("#planilhas").files].forEach(f=>q.push({tipo:"Planilha de gráficos e indicadores",file:f}));
+  [...$("#docs").files].forEach(f=>q.push({tipo:"Documento",file:f}));
+  p.anexos=[];
+  try{
+    for(let k=0;k<q.length;k++){const it=q[k];dlg("Enviando arquivos…",`<p>${k+1} de ${q.length}: ${esc(it.file?.name||"gráfico — "+(it.ind.nome||"indicador"))}</p>`,k/(q.length+1)*100);
+      let data,mime,name;
+      if(it.tipo==="Gráfico"){data=await chartPNG(it.ind);mime="image/png";name=`grafico-${it.idx+1}-${(it.ind.nome||"indicador").slice(0,40)}.png`;if(!data)continue}
+      else if(it.tipo==="Foto"){const s=await shrink(it.file);data=s.data;mime=s.mime;name=s.name}
+      else{data=await b64(it.file);mime=it.file.type||"application/octet-stream";name=it.file.name}
+      const meta=it.tipo==="Foto"?p.fotos[it.idx]:{};
+      const up=await call("uploadFile",{protocolo:p.protocolo,unidade:p.unidade.nome,tipo:it.tipo,name,mimeType:mime,data,legenda:meta.legenda||"",credito:meta.credito||""});
+      const ref={tipo:it.tipo,nome:up.name||name,id:up.id,url:up.url};
+      if(it.tipo==="Foto")Object.assign(p.fotos[it.idx],{arquivoId:up.id,arquivoUrl:up.url,arquivo:ref.nome});
+      if(it.tipo==="Gráfico")Object.assign(p.indicadores[it.idx],{graficoId:up.id,graficoUrl:up.url});
+      p.anexos.push(ref)}
+    p.fotos=p.fotos.filter(f=>f.arquivoId);
+    dlg("Gerando o relatório da unidade…","<p>Gravando as respostas na planilha e montando o documento no Google Docs.</p>",95);
+    const res=await call("submitReport",p);
+    clearTimeout(tm);try{localStorage.removeItem(RASC)}catch(e){}
+    dlg("Relatório recebido",`<p>Obrigado. Guarde o protocolo:</p><p class="proto">${esc(res.protocolo||p.protocolo)}</p>${LIVE?"":'<p class="hint">Pré-visualização: nada foi gravado.</p>'}`,100,true);
+  }catch(err){const m=String(err&&err.message||err);dlg("Não foi possível enviar",`<p>${esc(m)}</p><p class="hint">Seu rascunho continua salvo neste navegador. Tente de novo em instantes.</p>`,null,true)}
+});
+}
+</script>
+</body>
+</html>
