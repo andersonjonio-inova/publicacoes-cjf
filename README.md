@@ -19,6 +19,11 @@
 - Fonte e orientações: [`relatorio-gestao-2026/`](./relatorio-gestao-2026/README.md).
 - **Recebimento ainda não habilitado**: o formulário permite consultar e preparar rascunhos locais, mas não envia respostas nem emite confirmação até a configuração do serviço Google Apps Script.
 
+## Plano de Gestão do CJF — biênio 2026–2028
+
+- Documento: [`plano-de-gestao-cjf-2026-2028.pdf`](https://andersonjonio-inova.github.io/publicacoes-cjf/plano-de-gestao-cjf-2026-2028.pdf).
+- É o endereço do QR Code da página 5 do Relatório de Gestão do CJF (agosto a dezembro de 2026). Não mude o nome nem o local do arquivo, ou o QR Code deixa de funcionar.
+
 ## Atualização
 
 1. Atualizar a fonte canônica.
